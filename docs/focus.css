@@ -1,0 +1,262 @@
+/* Application styling around the installed glass components. */
+#catalog::backdrop {
+ background:rgba(1,5,15,.76);
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+#catalog {
+ --edge:rgba(187,222,255,.25);
+ color:#f7fbff;
+ background:linear-gradient(135deg,#d9f4ff18,transparent 36%,#2b65b124),
+             radial-gradient(ellipse at 42% -20%,#2a5a9a54,transparent 78%),#091629cc;
+ border:1px solid var(--edge);
+ backdrop-filter:blur(8px) saturate(138%);-webkit-backdrop-filter:blur(8px) saturate(138%);
+ box-shadow:inset 0 1px 0 #e6f9ff55,inset 0 -1px 1px #8abeff24,inset 1px 0 1px #b1dbff12,0 30px 90px #0008;
+}
+#catalog .viewerHead {background:linear-gradient(168deg,#95bfe514,#03142c12),#08132740;backdrop-filter:blur(6px);border:0}
+#catalog .toolFocus{margin-top:3px;background:linear-gradient(128deg,#589bf62b,#80c4ff0a);box-shadow:inset 0 1px 0 #d9eaff33,0 9px 24px #02061720}
+#catalog #toolList button{border-radius:16px;background:linear-gradient(140deg,#d2eaff0b,#cee5ff03);border-color:#b3d9ff23}
+#catalog #toolList button:is(:hover,:focus-visible){background-color:#b1d5ff18}
+#catalog #toolList button[aria-pressed=true]{color:white;border-color:#95d3ff91;background:linear-gradient(145deg,#65b7ff4a,#1357b35c);box-shadow:inset 0 1px 2px #e1faff4a,inset 0 -2px 6px #95d5ff1c,0 4px 14px #03173550}
+#catalog #related{max-width:275px;min-height:44px}
+#navigation .down[data-glass-host],.bar .lang[data-glass-host]{position:relative;isolation:isolate;border-radius:999px}
+.bar .drop .popover[data-glass-popup]{
+ animation:none;border:0;box-shadow:none;background:transparent;
+ -webkit-backdrop-filter:none;backdrop-filter:none;top:calc(100% + 13px);padding:0;border-radius:24px;
+}
+.bar .drop .popover[data-glass-popup]>:is(canvas,span){padding:0;pointer-events:none}
+.bar .drop .popover[data-glass-popup]>[data-glass-list]{
+ display:grid;padding:7px;border-radius:inherit;color:#e5f0ff;background:linear-gradient(145deg,#4f78b342,#14264736),#061427ba;
+ box-shadow:inset 0 1px 1px #e4faff4d,inset 0 0 0 1px #c4e7ff2e,0 15px 40px #0106135c;
+}
+.bar .popover [data-glass-item]{padding:10px 14px;min-height:42px;border-radius:18px}
+.bar .popover [data-glass-list] a:last-child{border:0!important}
+.bar .drop .popover[data-ending-style]{display:grid;pointer-events:none;z-index:1}
+.bar .drop .popover[data-open]{z-index:5}
+.bar .drop .popover[data-glass-off]>[data-glass-list]{background-color:#081629f5;transform-origin:top;backdrop-filter:blur(7px)}
+@media(prefers-reduced-motion:no-preference){
+ .popover[data-glass-off][data-open]>[data-glass-list]{animation:pour .38s cubic-bezier(.15,.83,.26,1.08) both}
+ .popover[data-glass-off][data-open] [data-glass-item]{animation:arrive .24s calc(55ms + 23ms * var(--glass-i)) both ease-out}
+ .popover[data-glass-off][data-ending-style]>[data-glass-list]{animation:pour .18s ease-in reverse both}
+ @keyframes pour{0%{opacity:0;transform:translateY(-13px) scale(.64,.06);border-radius:50px}70%{opacity:1;transform:translateY(2px) scale(.995,1.02)}100%{opacity:1;transform:none}}
+ @keyframes arrive{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+}
+#providerChoice .vendorField{width:100%;min-width:0;gap:6px}
+#providerChoice button{height:42px;padding:0 14px;font-size:.94rem;color:#deefff;border:1px solid #cae4ff38;background:#10244191}
+#providerChoice label{font-size:.875rem;color:#b8cde6}
+[data-glass-popup]:has([role=listbox]){z-index:50}
+[data-glass-popup] [role=listbox]{border-radius:19px;color:#eff8ff;background:#0b1c34dd;box-shadow:inset 0 1px 1px #c3e6ff47,0 10px 30px #01061366}
+[data-glass-popup] [role=option]{color:#eaf4ff}
+/* A single shallow backdrop for the sticky bar, even over detailed images. */
+header{
+ background:linear-gradient(180deg,#050b19eb,#060d1bd9);
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)
+}
+@media(min-width:981px){
+ header #navigation{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+#world:not([data-in-view]) :is(.thread,.beacon),#modelLine:not([data-in-view]) i{animation-play-state:paused}
+#moduleChoices,#securityQuestions{min-width:0;overflow-anchor:none}
+#securityQuestions{margin-top:22px}
+.kyAccordion {width:100%;position:relative}
+.kyList {gap:clamp(8px,1.1vh,13px)}
+.kyItem {max-width:100%;color:#eaf3ff;isolation:isolate;position:relative}
+.kyItem [data-glass-accordion-clip]{box-shadow:inset 0 0 0 1px #c4deff2b,inset 0 1px 1px #e4f7ff24;background:linear-gradient(120deg,#89b7ec1c,#689fe00c);transition:box-shadow .3s ease,background-color .3s ease}
+.kyItem:hover [data-glass-accordion-clip]{background-color:#82b5ff11;box-shadow:inset 0 0 0 1px #bcdfff57,inset 0 1px 1px #e4f7ff3a}
+.kyItem[data-open] [data-glass-accordion-clip]{
+ background:radial-gradient(ellipse at 6% 3%,#448eff38,transparent 82%),linear-gradient(136deg,#3b86dc24,#679fec08);
+ box-shadow:inset 0 0 0 1px #83beff61,inset 0 1px 2px #def4ff33
+}
+.kyAccordion [data-glass-accordion-heading],#trust .kyAccordion h3{margin:0;font:inherit;line-height:1.28;letter-spacing:inherit;text-wrap:initial}
+.kyAccordion .kyTrigger{height:auto;min-height:clamp(44px,5.6vh,56px);width:max-content;max-width:calc(100cqw - 1px);padding:10px 22px 10px 14px;font-size:clamp(1rem,1.15vw,1.125rem);font-weight:500;line-height:1.3;letter-spacing:-.023em;color:#dcecff;gap:11px;white-space:normal;text-align:left;transition-property:opacity,scale,visibility}
+.kyTrigger svg{display:block;color:#a6ceff;width:22px;height:22px;stroke-width:1.6}
+.kyAccordion [data-glass-accordion-panel]{max-width:100cqw;width:100cqw}
+.kyAccordion .kyAnswer{padding:clamp(15px,2.1vh,24px) clamp(18px,1.45vw,24px);gap:8px;line-height:1.52}
+.kyTitle{display:flex;align-items:center;gap:10px;font-size:clamp(1.09rem,1.25vw,1.3rem);line-height:1.28;letter-spacing:-.025em;color:#f5fbff}
+.kyTitle strong{font-weight:570}
+.kyTitle svg{width:22px;height:22px;color:#8dccff}
+.kyAnswer p,#trust .kyAnswer p{margin:0;font-size:1rem;font-weight:405;color:#bfd0e6;line-height:1.52}
+#securityQuestions .kyTitle{padding-right:33px}
+.kyAccordion .closeAnswer{position:absolute;top:8px;right:9px;z-index:3}
+.kyAccordion .closeAnswer button{color:#d8eaff;border:1px solid #b5d3ff38;background-color:#94bcf91a}
+.kyAccordion .closeAnswer svg{width:17px!important;height:17px!important}
+
+.tryDeploy{margin-top:24px;display:grid;gap:13px}
+.tryDeploy strong{font-size:1rem;letter-spacing:-.02em;color:#deefff;font-weight:530}
+#trust .tryDeploy p{margin:4px 0 0;font-size:.9rem;color:#aabed9;line-height:1.45}
+.deployRow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.deployRow .deployButton{padding-left:24px;color:white;font-size:1rem;line-height:1.2;font-weight:570;letter-spacing:-.018em;background-color:#146cf6;box-shadow:inset 0 1px 1px #c5ebff94,0 4px 22px #0379fe42}
+.deployButton svg{width:19px;height:19px}
+.deployRow .again{color:#a7d2ff;font-size:.93rem}
+.deployRow .again:hover{text-decoration:underline}
+.example .flowactions{align-items:center;gap:12px}
+.slideApproval{flex:0 1 270px;max-width:100%;min-width:220px}
+.slideApproval .approvalRail{background:linear-gradient(126deg,#4589e05c,#1c457449);color:#e2f1ff;box-shadow:inset 0 0 0 1px #b6dcff42,inset 0 1px 2px #d4efff47,0 5px 16px #020d2038;font-size:.975rem}
+.approvalRail svg{width:19px;height:19px}
+.example .flowactions .btn:disabled{opacity:.52;cursor:default}
+@media(max-width:980px){
+ #navigation .drop .popover[data-glass-popup]{position:relative;inset:auto;width:100%;max-width:none;margin:10px 0 14px}
+ #navigation.open{overflow-x:hidden}
+ #navigation .down[data-glass-host]{padding-inline:13px;width:100%}
+ #navigation .drop .popover[data-glass-popup]>[data-glass-list]{padding:6px}
+ body,main{overflow-x:clip}
+ #navigation .popover [data-glass-item]{display:flex;align-items:center}
+ .kyAccordion .kyTrigger{min-height:46px}
+ #moduleChoices{width:100%}
+}
+@media(max-width:650px){
+ .example .flowactions{margin-left:0}
+ .slideApproval{flex:1 1 100%;min-width:0}
+ #catalog #related{max-width:100%}
+ #catalog .toolFocus{margin-top:0}
+}
+/* The host page uses a universal border-box reset. The kit's label sizer
+   needs its measured text width plus both insets. */
+.deployButton .box-content{box-sizing:content-box}
+.deployButton svg[data-glass-spin]{fill:none}
+.deployRow .deployButton{background-color:#1459dd}
+.kyAccordion .kyAnswer{position:relative}
+.bar .down[data-glass-host]>canvas{transition:opacity .22s;opacity:.42}
+.bar .down[data-glass-host][aria-expanded=true]:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;
+ background:linear-gradient(145deg,#8ac3ff46,#437bc925);box-shadow:inset 0 1px 1px #e1f4ff4a,inset 0 0 0 1px #a5ceff26
+}
+.bar .down[aria-expanded=false]:not(:hover):not(:focus-visible)>canvas{opacity:0}
+.bar .lang[data-glass-host]{padding-inline:10px}
+.bar .drop .popover[data-glass-arriving]>[data-glass-list],.bar .drop .popover[data-ending-style]>[data-glass-list]{background:none;box-shadow:none}
+.bar .drop .popover[data-glass-popup]:not([data-glass-off])>[data-glass-list]{transition:background-color .24s,box-shadow .3s}
+.bar .drop .popover[data-glass-popup]:not([data-glass-off]):not([data-glass-arriving]):not([data-ending-style])>[data-glass-list]{background:#0719366b;box-shadow:inset 0 0 0 1px #bfdcff24,0 12px 30px #01061340}
+@media(min-width:981px){
+ main>section:is(#workflow,#solutions,#platform,#trust,#roi,#company),#trust .anchor9 {scroll-margin-top:var(--offset,0px)}
+ .tour{align-items:center}
+ #workflow .example{align-self:center}
+ #workflow{min-height:calc(100svh - 156px)}
+ #platform .tour{margin-top:clamp(22px,3.8vh,44px)}
+ #platform .modIntro{margin-top:clamp(14px,2vh,21px)}
+ #industry{margin-top:16px}
+ #details{margin-top:10px}
+ #trust .row9,#solutions .row9,#roi .row9{margin-bottom:clamp(20px,3.1vh,38px)}
+ #trust .split9{padding-top:0}
+ #trust .split9>div:first-child{padding-top:4px}
+ #trust .matrix{margin-top:20px}
+ #trust .matrix:not([open]) summary{padding-block:12px}
+ .tryDeploy{margin-top:20px}
+ .ledger{align-items:center}
+ #sim .vendors{margin-bottom:12px}
+ #simInputs{row-gap:9px}
+ #modelLine{margin:13px 0}
+ #budgetRead{margin:12px 0 0;padding-top:12px}
+ #modelPanel .slab9{padding-block:24px}
+ #budgetRead .meter9{margin:7px 0}
+ #trust #sim .minor9{margin-top:8px}
+}
+@media(min-width:981px) and (max-height:900px){
+ :root{--sectionSpace:clamp(42px,7vh,65px)}
+ #platform>.section{display:grid;grid-template-columns:1.32fr 1fr;column-gap:4%;align-items:center}
+ #platform .label,#platform .tour{grid-column:1/-1}
+ #platform .label{margin-bottom:8px}
+ #platform .modIntro{font-size:1rem;line-height:1.46;margin:0}
+ #platform h2{margin:0;max-width:100%;font-size:clamp(2rem,3.16vw,3rem)}
+ #platform .tour{margin-top:clamp(17px,3vh,28px)}
+ #platform .moduleStage{max-width:min(100%,calc((100vh - 322px) * 1.87));margin-inline:auto}
+ #platform .view{max-width:100%;min-width:0}
+ #platform .view #industry{margin-top:12px}
+ #platform .view #details{margin-top:6px}
+ #platform #useCase{font-size:1.075rem}
+ #trust .row9,#solutions .row9,#roi .row9{margin:10px 0 23px}
+ #solutions h2,#roi h2,#trust h2{font-size:clamp(2.15rem,3.4vw,3.23rem)}
+ #solutions #world{min-height:320px}
+ #solutions .scenarioCopy{padding-block:clamp(24px,3.9vh,36px)}
+ #solutions #sceneCopy{min-height:192px}
+ #solutions #teams{margin-bottom:17px}
+ .sceneLegend{padding-block:13px}
+ .afterScene{margin-top:13px}
+ .measure,.contextActions{margin-top:19px}
+ #sceneCopy h3,#trust .split9>div:first-child>h3{font-size:clamp(1.7rem,2.38vw,2.2rem);margin-bottom:14px}
+ .slab9,.outlook{padding:clamp(20px,3.3vh,30px) clamp(22px,2.2vw,34px)}
+ .slab9 h4{margin:14px 0 6px}
+ #traceNav{margin:15px 0 3px}
+ .rowFact{padding:10px 0;gap:14px}
+ .status9{margin-top:8px}
+ #policies,#priorities{margin-top:18px;gap:8px}
+ :is(#policies,#priorities) button{padding-block:12px;line-height:1.37}
+ #trust .textLink{margin-top:15px}
+ #trust .matrix{margin-top:15px}
+ #configuration .btn{margin-top:13px}
+ #securityQuestions{margin-top:16px}
+ #roiInputs{margin:15px 0;row-gap:7px}
+ #roi .ledger>div>p{font-size:1rem;line-height:1.5}
+ #net{margin:10px 0 19px}
+ #indicators{margin-top:18px;padding-top:16px}
+ .outlook .btn{margin-top:18px}
+ #workflow .example{padding:clamp(20px,3.1vh,27px)}
+ #workflow .pipeline{margin-bottom:19px;padding-bottom:18px}
+ #workflow .prompt{margin-bottom:18px}
+ #workflow .step{padding-bottom:16px}
+ .tryDeploy{margin-top:17px;gap:10px}
+}
+@media(min-width:981px) and (max-height:770px){
+ .bar{height:66px;min-height:0}
+ #platform .moduleStage{max-width:clamp(490px,calc((100vh - 327px) * 1.8),100%)}
+ #platform .tour{grid-template-columns:36% 60%}
+ #trust .row9,#solutions .row9,#roi .row9{margin:8px 0 17px}
+ #solutions .scenarioCopy{padding-block:22px}
+ #solutions #teams button{padding-block:10px}
+ #solutions .contextActions{margin-top:13px}
+ #trust .slab9{padding-block:18px}
+ #trust .rowFact{padding:8px 0}
+ #trust .rowFact p{line-height:1.4;margin-top:3px}
+ #trust .status9{padding-block:5px}
+ #trust .matrix:not([open]) summary{padding-block:10px}
+ #trust .matrix{margin-top:12px}
+ #trust .split9>div>p{line-height:1.45;font-size:1rem}
+ #trust #traceNav{margin-top:11px}
+ #trust .slab9 h4{margin-top:12px}
+ .tryDeploy{margin-top:16px}
+ #roi .ledger .edit9{margin-block:10px}
+ #roi .math9 summary{padding-block:11px}
+ #roi .ledger .tune input[type=number],#sim .tune input[type=number]{padding-block:5px}
+ #roi .ledger .tune .track10,#sim .tune .track10{height:37px}
+ #roi .tune .track10 input[type=range],#sim .tune .track10 input[type=range]{height:37px}
+ #roiInputs,#simInputs{row-gap:6px}
+}
+@media(min-width:981px) and (max-height:665px){
+ #platform .moduleStage{max-width:min(100%,max(460px,calc((100vh - 284px)*1.75)))}
+ #platform .modIntro{font-size:.95rem;line-height:1.35}
+ #platform .label{margin-bottom:3px}
+ #platform .tour{margin-top:12px}
+ #platform .view #useCase{margin-top:2px;font-size:1rem}
+ #platform .view #details{margin-top:3px}
+ #platform .kyList{gap:7px}
+ #platform .view #industry{margin-top:8px}
+ #platform .tour{grid-template-columns:38% 58%}
+ #platform .kyTrigger{min-height:41px;padding-block:8px}
+ .kyAnswer p,#trust .kyAnswer p{line-height:1.4}
+ #workflow .step{padding-bottom:12px}
+ #workflow .example{padding:18px 22px}
+ #workflow .pipeline{margin-bottom:13px;padding-bottom:13px}
+ #workflow .prompt{margin-bottom:13px}
+ #workflow .step p{line-height:1.4}
+ #workflow .example .flowactions{margin-left:0}
+ #trust .split9>div:first-child>h3{font-size:1.55rem}
+ #policies,#priorities{margin-top:12px}
+ #trust #priorities button,#trust #policies button{padding-block:10px;font-size:1rem}
+ #trust .slab9 h4{margin:10px 0 0;font-size:1.26rem}
+ #trust .rowFact{padding:6px 0}
+ #trust .textLink{margin-top:10px}
+ #trust .tryDeploy{margin-top:12px}
+ #trust .tryDeploy p{margin-top:2px}
+ #trust .slab9{padding:15px 20px}
+}
+@media(min-width:981px) and (max-width:1190px){
+ #roi .tune,#sim .tune{grid-template-columns:minmax(0,1fr) auto;gap:0 6px}
+ #roi .tune label,#sim .tune label{font-size:.875rem}
+ #roiInputs .tune input[type=number],#roiInputs .runningValue,#simInputs .tune input[type=number]{grid-row:1;grid-column:2;width:76px;text-align:right}
+ #roiInputs .tune:first-child input[type=number],#roiInputs .tune:first-child .runningValue{width:106px}
+ #roiInputs .tune input:focus,#simInputs .tune input:focus{width:95px}
+}
+@media(min-width:981px) and (max-width:1100px){
+ .bar .lang[data-glass-host]{padding-inline:5px}
+ #navigation .down[data-glass-host]{padding-inline:8px}
+}
+
+
