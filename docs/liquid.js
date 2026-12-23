@@ -1,4 +1,4 @@
-// KYRONIQ · motion enhancements for native controls. All calculations stay in enterprise.js.
+// KYRONIQ · motion enhancements for native controls.
 const kyGlass=(()=>{
  const ease='cubic-bezier(.2,.8,.18,1)', bounce='cubic-bezier(.2,.88,.25,1.14)'
  const motion=()=>canMove()&&!!Element.prototype.animate
@@ -116,121 +116,6 @@ const kyGlass=(()=>{
   el.addEventListener('click',e=>{if(block&&e.detail){block=false;e.preventDefault();e.stopImmediatePropagation()}},true)
  }
 
- // Each slider uses an ordinary range for touch and keyboard movement and an
- // exact numeric field. Larger typed values extend the quick adjustment range.
- const bounds={volume:2400,saved:15,hour:60,running:1800,setup:7500,calls:80000,unit:40,fallback:100,budget:400}
- const sliders=new Map()
- const readout=document.createElement('div')
- readout.className='pocketTotal'
- readout.setAttribute('aria-hidden','true')
- readout.innerHTML='<span></span><b></b>'
- document.body.append(readout)
- let vanish
- function quiet(){clearTimeout(vanish);readout.classList.remove('show')}
- function preview(track){
-  if(innerWidth>900)return
-  const isModel=!!track.closest('#sim'),target=isModel?$('#budgetRead strong'):$('#net')
-  if(!target||target.closest('.invalid')){quiet();return}
-  const r=track.getBoundingClientRect(),atTop=r.top>innerHeight*.44
-  const total=target.getBoundingClientRect()
-  if(total.top>75&&total.bottom<innerHeight-24){quiet();return}
-  const key=isModel?'rate':'netShort'
-  readout.firstChild.textContent=buyerWords[key][{en:0,el:1,bg:2}[lang]]
-  readout.lastChild.textContent=target.textContent
-  readout.classList.toggle('above',atTop)
-  readout.classList.add('show')
-  clearTimeout(vanish)
-  vanish=setTimeout(quiet,isModel?1250:1950)
- }
- on(window,'blur resize hashchange scroll',quiet,{passive:true})
- document.addEventListener('localechange',quiet)
- $('#includeCost').addEventListener('change',()=>queueMicrotask(()=>preview($('#linkApi'))))
- function sync(key,reset=false){
-  const {num,bar,track}=sliders.get(key)
-  if(reset)bar.max=bounds[key]
-  if(!num.validity.valid)return
-  const v=num.valueAsNumber
-  if(v>+bar.max)bar.max=Math.min(+num.max,Math.ceil(v/bounds[key])*bounds[key])
-  bar.value=v
-  track.style.setProperty('--level',(100*v/bar.max)+'%')
- }
- function slider(key,change){
-  const num=$('#n-'+key),box=num.parentElement
-  const track=document.createElement('div')
-  track.className='track10'
-  track.innerHTML='<div class="railLine" aria-hidden="true"><div class="wet"></div><i class="cap"><b></b></i></div><input min="0" type="range" aria-labelledby="label-'+key+'">'
-  const bar=track.querySelector('input')
-  bar.step=num.step;bar.max=bounds[key]
-  box.append(track)
-  const roi=!!box.closest('#roiInputs')
-  let face=null
-  if(roi){
-   face=document.createElement('span')
-   face.className='runningValue';face.setAttribute('aria-hidden','true')
-   box.append(face)
-   num.addEventListener('focus',()=>box.classList.remove('counting'))
-  }
-  sliders.set(key,{num,bar,track,face});sync(key)
-  num.addEventListener('input',()=>{box.classList.remove('counting');sync(key,true);change()})
-  bar.addEventListener('input',()=>{
-   if(roi)box.classList.add('counting')
-   num.value=bar.value;sync(key);change();preview(track)
-  })
-  on(bar,'pointerdown keydown',e=>{if(e.type==='pointerdown'?e.isPrimary&&e.button===0:/^Arrow|^Page|^End|^Home/.test(e.key))press(track,true)})
-  on(bar,'blur keyup pointercancel lostpointercapture',()=>press(track,false))
-  on(window,'pointerup pointercancel blur',()=>press(track,false))
- }
- // Only the presentation trails the pointer. The numeric field always holds
- // the selected value, including when a brief is opened halfway through a drag.
- function showInputs(frame,done){
-  for(const [key,{num,face}] of sliders){
-   if(!face||!num.parentElement.classList.contains('counting'))continue
-   if(done){num.parentElement.classList.remove('counting');continue}
-   const step=Number(num.step),v=Math.round(frame[key]/step)*step
-   const text=String(+v.toFixed(2)).replace('.',lang==='en'?'.':',')
-   if(face.textContent!==text)face.textContent=text
-  }
- }
- function distance(a,b){
-  let diff=Math.abs(a.api-b.api)/Math.max(500,a.api,b.api)
-  for(const [key,{bar,face}] of sliders)if(face)
-   diff=Math.max(diff,Math.abs(a[key]-b[key])/Math.max(Number(bar.max),a[key],b[key]))
-  return diff
- }
- function mirrorTotal(str){
-  if(readout.classList.contains('show')&&readout.firstChild.textContent===buyerWords.netShort[{en:0,el:1,bg:2}[lang]]&&readout.lastChild.textContent!==str)readout.lastChild.textContent=str
- }
- const lastTotals=new WeakMap()
- function number(el,str,val){
-  const prev=lastTotals.get(el)
-  if(prev?.str===str&&el.textContent===str)return
-  lastTotals.set(el,{str,val})
-  if(!prev||!motion()||!el.offsetWidth||el.textContent!==prev.str||str.length>16){
-   el.textContent=str;return
-  }
-  const up=val>prev.val?1:-1
-  const old=prev.str.split('').reverse()
-  const rolling=performance.now()-(Number(el.dataset.flip)||0)<115
-  el.dataset.flip=performance.now()
-  const chars=Array.from(str,(c,i)=>{
-   const k=str.length-i-1,was=old[k]
-   if(!/\d/.test(c)||c===was)return document.createTextNode(c)
-   const tile=document.createElement('span')
-   tile.className='counter10'
-   const face=document.createElement('span')
-   face.textContent=c;tile.append(face)
-   if(!rolling&&/\d/.test(was)){
-    const tail=document.createElement('span')
-    tail.setAttribute('aria-hidden','true')
-    tail.dataset.was=was;tile.append(tail)
-   }
-   if(rolling)tile.classList.add('rolling')
-   tile.style.setProperty('--drift',up+'em')
-   tile.style.setProperty('--lag',Math.min(5,k)*9+'ms')
-   return tile
-  })
-  el.replaceChildren(...chars)
- }
  function faq(){
   const list=$('#faqs')
   list.querySelectorAll('details').forEach(d=>d.name='governance')
@@ -244,39 +129,6 @@ const kyGlass=(()=>{
    items[j].scrollIntoView({block:'nearest',behavior:'instant'})
   }
  }
-
- // A drag previews the switch directly. A tap and Space still use the real
- // checkbox, preserving label activation, focus and disabled behavior.
- const sw=$('#includeCost'),shell=sw.parentElement
- let start=null,swallow=false
- sw.addEventListener('pointerdown',e=>{
-  if(e.button!==0||!e.isPrimary||sw.disabled)return
-  swallow=false;start={x:e.clientX,y:e.clientY,id:e.pointerId,time:e.timeStamp}
-  sw.setPointerCapture(e.pointerId);press(shell,true)
- })
- sw.addEventListener('pointermove',e=>{
-  if(!start||start.id!==e.pointerId)return
-  const dx=e.clientX-start.x
-  if(!start.dragging&&Math.abs(dx)<4)return
-  const v=clamp(Number(sw.checked)+dx/24,0,1)
-  start.dragging=true
-  shell.style.setProperty('--shift',v*24+'px')
- })
- on(sw,'pointerup pointercancel lostpointercapture',e=>{
-  if(!start||start.id!==e.pointerId)return
-  const d=start;start=null;press(shell,false);shell.style.removeProperty('--shift')
-  if(!d.dragging||e.type!=='pointerup')return
-  const dx=e.clientX-d.x,fling=Math.abs(dx)/Math.max(1,e.timeStamp-d.time)>.32
-  const now=fling?dx>0:Number(sw.checked)+dx/24>.5
-  if(now!==sw.checked){
-   sw.checked=now;sw.dispatchEvent(new Event('input',{bubbles:true}));sw.dispatchEvent(new Event('change',{bubbles:true}))
-  }
-  swallow=true;setTimeout(()=>swallow=false,350)
- })
- sw.addEventListener('click',e=>{if(swallow&&e.detail){e.preventDefault();swallow=false}})
- sw.addEventListener('change',()=>{
-  if(motion())shell.querySelector('i').animate([{scale:'1'},{scale:'1.22 1.12',offset:.43},{scale:'1'}],{duration:380,easing:ease})
- })
 
  // Local date preference, no calendar connection. Each wheel commits only
  // when the user confirms all three segments. Days start tomorrow.
@@ -413,5 +265,5 @@ const kyGlass=(()=>{
   $('#preference').addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden){e.preventDefault();e.stopPropagation();close()}})
   return {value,refresh}
  }
- return {place,bindRail,slider,sync,number,faq,reel,showInputs,distance,mirrorTotal}
+ return {place,bindRail,faq,reel}
 })()

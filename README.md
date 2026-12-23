@@ -4,7 +4,7 @@
 
 Independent design concept by Baljeet Singh. For the official product, visit [KYRONIQ](https://kyroniq.ai/en-us/).
 
-V13 includes English, Greek and Bulgarian versions, the product tour, workflow simulator, integration explorer and ROI calculator. Approval and deployment controls use sample data.
+V14 includes 13 technical guides in English, Greek and Bulgarian. Each guide links to the relevant official KYRONIQ page. The product tour, integration explorer and sample approval, model routing and deployment workflows run locally. No pricing, savings or return estimates are provided.
 
 ## Preview and build
 

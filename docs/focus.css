@@ -126,7 +126,7 @@ header{
 .bar .drop .popover[data-glass-popup]:not([data-glass-off])>[data-glass-list]{transition:background-color .24s,box-shadow .3s}
 .bar .drop .popover[data-glass-popup]:not([data-glass-off]):not([data-glass-arriving]):not([data-ending-style])>[data-glass-list]{background:#0719366b;box-shadow:inset 0 0 0 1px #bfdcff24,0 12px 30px #01061340}
 @media(min-width:981px){
- main>section:is(#workflow,#solutions,#platform,#trust,#roi,#company),#trust .anchor9 {scroll-margin-top:var(--offset,0px)}
+ main>section:is(#workflow,#solutions,#platform,#trust,#technical,#company),#trust .anchor9 {scroll-margin-top:var(--offset,0px)}
  .tour{align-items:center}
  #workflow .example{align-self:center}
  #workflow{min-height:calc(100svh - 156px)}
@@ -134,19 +134,15 @@ header{
  #platform .modIntro{margin-top:clamp(14px,2vh,21px)}
  #industry{margin-top:16px}
  #details{margin-top:10px}
- #trust .row9,#solutions .row9,#roi .row9{margin-bottom:clamp(20px,3.1vh,38px)}
+ #trust .row9,#solutions .row9,#technical .row9{margin-bottom:clamp(20px,3.1vh,38px)}
  #trust .split9{padding-top:0}
  #trust .split9>div:first-child{padding-top:4px}
  #trust .matrix{margin-top:20px}
  #trust .matrix:not([open]) summary{padding-block:12px}
  .tryDeploy{margin-top:20px}
- .ledger{align-items:center}
  #sim .vendors{margin-bottom:12px}
- #simInputs{row-gap:9px}
  #modelLine{margin:13px 0}
- #budgetRead{margin:12px 0 0;padding-top:12px}
  #modelPanel .slab9{padding-block:24px}
- #budgetRead .meter9{margin:7px 0}
  #trust #sim .minor9{margin-top:8px}
 }
 @media(min-width:981px) and (max-height:900px){
@@ -162,8 +158,8 @@ header{
  #platform .view #industry{margin-top:12px}
  #platform .view #details{margin-top:6px}
  #platform #useCase{font-size:1.075rem}
- #trust .row9,#solutions .row9,#roi .row9{margin:10px 0 23px}
- #solutions h2,#roi h2,#trust h2{font-size:clamp(2.15rem,3.4vw,3.23rem)}
+ #trust .row9,#solutions .row9,#technical .row9{margin:10px 0 23px}
+ #solutions h2,#technical h2,#trust h2{font-size:clamp(2.15rem,3.4vw,3.23rem)}
  #solutions #world{min-height:320px}
  #solutions .scenarioCopy{padding-block:clamp(24px,3.9vh,36px)}
  #solutions #sceneCopy{min-height:192px}
@@ -172,7 +168,7 @@ header{
  .afterScene{margin-top:13px}
  .measure,.contextActions{margin-top:19px}
  #sceneCopy h3,#trust .split9>div:first-child>h3{font-size:clamp(1.7rem,2.38vw,2.2rem);margin-bottom:14px}
- .slab9,.outlook{padding:clamp(20px,3.3vh,30px) clamp(22px,2.2vw,34px)}
+ .slab9{padding:clamp(20px,3.3vh,30px) clamp(22px,2.2vw,34px)}
  .slab9 h4{margin:14px 0 6px}
  #traceNav{margin:15px 0 3px}
  .rowFact{padding:10px 0;gap:14px}
@@ -183,11 +179,6 @@ header{
  #trust .matrix{margin-top:15px}
  #configuration .btn{margin-top:13px}
  #securityQuestions{margin-top:16px}
- #roiInputs{margin:15px 0;row-gap:7px}
- #roi .ledger>div>p{font-size:1rem;line-height:1.5}
- #net{margin:10px 0 19px}
- #indicators{margin-top:18px;padding-top:16px}
- .outlook .btn{margin-top:18px}
  #workflow .example{padding:clamp(20px,3.1vh,27px)}
  #workflow .pipeline{margin-bottom:19px;padding-bottom:18px}
  #workflow .prompt{margin-bottom:18px}
@@ -198,7 +189,7 @@ header{
  .bar{height:66px;min-height:0}
  #platform .moduleStage{max-width:clamp(490px,calc((100vh - 327px) * 1.8),100%)}
  #platform .tour{grid-template-columns:36% 60%}
- #trust .row9,#solutions .row9,#roi .row9{margin:8px 0 17px}
+ #trust .row9,#solutions .row9,#technical .row9{margin:8px 0 17px}
  #solutions .scenarioCopy{padding-block:22px}
  #solutions #teams button{padding-block:10px}
  #solutions .contextActions{margin-top:13px}
@@ -212,12 +203,7 @@ header{
  #trust #traceNav{margin-top:11px}
  #trust .slab9 h4{margin-top:12px}
  .tryDeploy{margin-top:16px}
- #roi .ledger .edit9{margin-block:10px}
- #roi .math9 summary{padding-block:11px}
- #roi .ledger .tune input[type=number],#sim .tune input[type=number]{padding-block:5px}
- #roi .ledger .tune .track10,#sim .tune .track10{height:37px}
- #roi .tune .track10 input[type=range],#sim .tune .track10 input[type=range]{height:37px}
- #roiInputs,#simInputs{row-gap:6px}
+ #technicalInputs,#simInputs{row-gap:6px}
 }
 @media(min-width:981px) and (max-height:665px){
  #platform .moduleStage{max-width:min(100%,max(460px,calc((100vh - 284px)*1.75)))}
@@ -246,13 +232,6 @@ header{
  #trust .tryDeploy{margin-top:12px}
  #trust .tryDeploy p{margin-top:2px}
  #trust .slab9{padding:15px 20px}
-}
-@media(min-width:981px) and (max-width:1190px){
- #roi .tune,#sim .tune{grid-template-columns:minmax(0,1fr) auto;gap:0 6px}
- #roi .tune label,#sim .tune label{font-size:.875rem}
- #roiInputs .tune input[type=number],#roiInputs .runningValue,#simInputs .tune input[type=number]{grid-row:1;grid-column:2;width:76px;text-align:right}
- #roiInputs .tune:first-child input[type=number],#roiInputs .tune:first-child .runningValue{width:106px}
- #roiInputs .tune input:focus,#simInputs .tune input:focus{width:95px}
 }
 @media(min-width:981px) and (max-width:1100px){
  .bar .lang[data-glass-host]{padding-inline:5px}

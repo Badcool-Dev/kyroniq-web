@@ -1,7 +1,7 @@
 // A small, interruptible landing correction after manual scrolling.
 // Never trap the wheel, replace a swipe, or take ownership of anchor navigation.
 ;(()=>{
- const sections=all('main>section:is(#integrations,#workflow,#solutions,#platform,#trust,#roi,#company,.end)')
+ const sections=all('main>section:is(#integrations,#workflow,#solutions,#platform,#trust,#technical,#company,.end)')
  const header=$('header')
  let armed=false,contact=false,timer=0,frame=0,startY=0,lastInput=0
  let sample=window.scrollY,prior=sample,sampledAt=-Infinity
@@ -36,7 +36,7 @@
  const targets={
    workflow:'.example',platform:'.tour',solutions:'#teams,.landscape',
    trust:'#trustNav,#securityPanel,#deploymentPanel .split9,#modelPanel .split9',
-   roi:'.ledger'
+   technical:'#guideGroups,#guideList'
  }
  function box(nodes){
   const rs=Array.from(nodes,n=>n.getBoundingClientRect()).filter(r=>r.height>0)
@@ -94,7 +94,7 @@
  let fitTimer
  function frameAction(e){
   if(!desk.matches||unavailable()||e.defaultPrevented)return
-  const el=e.target.closest('#scenarios,#teams,#scope,#moduleChoices,#prevModule,#nextModule,#trustNav,#traceNav,#securityQuestions,#priorities,#policies,#restore,#deployExample,#flow')
+  const el=e.target.closest('#scenarios,#teams,#scope,#moduleChoices,#prevModule,#nextModule,#trustNav,#traceNav,#securityQuestions,#priorities,#policies,#guideGroups,#deployExample,#flow')
   if(!el)return
   const section=el.closest('main > section')
   if(!section)return

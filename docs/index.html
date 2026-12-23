@@ -2,7 +2,7 @@
 <html lang="en" class="dark"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KYRONIQ — Your systems. One AI workspace.</title>
-<meta name="description" content="Explore KYRONIQ for IT, finance and operations. Test a human approval, compare local and cloud AI and estimate the value of your first workflow.">
+<meta name="description" content="Explore KYRONIQ for IT, finance and operations. Test a human approval, compare local and cloud AI and explore the platform’s security, integrations and deployment options.">
 <link rel="preload" as="image" href="earth.png">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="latin.woff2">
 <meta name="robots" content="noindex,nofollow"><meta name="author" content="Baljeet Singh — homepage concept">
@@ -11,13 +11,16 @@
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <link rel="stylesheet" href="glass.css"><link rel="stylesheet" href="interactions.css?v=5">
 <link rel="stylesheet" href="showcase.css?v=7"><link rel="stylesheet" href="fluid.css?v=8">
-<script defer src="gsap.min.js"></script><script defer src="pitch.js?v=8"></script><script defer src="app.js?v=12"></script><script defer src="motion.js?v=13"></script><script defer src="showcase.js?v=13"></script>
-<link rel="stylesheet" href="enterprise.css?v=9">
-<link rel="stylesheet" href="liquid.css?v=10">
-<link rel="stylesheet" href="rhythm.css?v=11">
-<script defer src="scenes.js?v=9"></script><script defer src="voice.js?v=10"></script><script defer src="liquid.js?v=12"></script><script defer src="enterprise.js?v=13"></script>
-<script defer src="sections.js?v=13"></script>
-<link rel="stylesheet" href="focus.css?v=13"><script defer src="kit.js?v=13"></script>
+<script defer src="gsap.min.js"></script><script defer src="pitch.js?v=8"></script><script defer src="app.js?v=14"></script><script defer src="motion.js?v=13"></script><script defer src="showcase.js?v=13"></script>
+<link rel="stylesheet" href="enterprise.css?v=14">
+<link rel="stylesheet" href="liquid.css?v=14">
+<link rel="stylesheet" href="rhythm.css?v=14">
+<script defer src="scenes.js?v=9"></script><script defer src="voice.js?v=14"></script><script defer src="liquid.js?v=14"></script><script defer src="enterprise.js?v=14"></script>
+<script defer src="sections.js?v=14"></script>
+<link rel="stylesheet" href="focus.css?v=14"><script defer src="kit.js?v=13"></script>
+<link rel="stylesheet" href="guides.css?v=14">
+<script defer src="topics.js?v=14"></script>
+<script defer src="guides.js?v=14"></script>
 </head><body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></symbol>
@@ -36,9 +39,9 @@
 <nav id="navigation">
 <span class="lens" aria-hidden="true"></span>
 <div class="drop"><button class="down" aria-expanded="false" aria-controls="platformLinks"><span data-t="platform"></span></button>
-<div id="platformLinks" class="popover"><a href="#platform" data-t="modules"></a><a href="#workflow" data-t="orchestration"></a><a href="#models">Model Center</a><a href="#hosting" data-t="deployment"></a><a data-link="platform/ai-studio">AI Studio</a></div></div>
+<div id="platformLinks" class="popover"><a href="#platform" data-t="modules"></a><a href="#workflow" data-t="orchestration"></a><a href="#models">Model Center</a><a href="#hosting" data-t="deployment"></a><a href="#guide-ai-studio" aria-haspopup="dialog">AI Studio</a><a href="#technical" data-v="guides"></a></div></div>
 <div class="drop"><button class="down" aria-expanded="false" aria-controls="solutionLinks"><span data-t="solutions"></span></button>
-<div id="solutionLinks" class="popover"><a href="#solutions" data-scope="0" data-v="teams"></a><a href="#solutions" data-scope="1" data-v="sectors"></a><a href="#workflow" data-t="workflow"></a><a href="#roi" data-v="calculator"></a><a href="#demo" data-v="plan"></a></div></div>
+<div id="solutionLinks" class="popover"><a href="#solutions" data-scope="0" data-v="teams"></a><a href="#solutions" data-scope="1" data-v="sectors"></a><a href="#workflow" data-t="workflow"></a><a href="#demo" data-v="plan"></a></div></div>
 <a href="#integrations" data-t="integrations"></a>
 <a href="#control" data-t="security"></a><a href="#company" data-t="company"></a>
 <a class="smallOnly" href="#away" data-destination="https://portal.kyroniq.gr" aria-haspopup="dialog" data-t="login"></a>
@@ -69,7 +72,7 @@
 <figcaption><div class="jump9">
  <button id="openHero"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="enlarge"></span></button>
  <a href="#solutions" data-scope="0"><svg aria-hidden="true"><use href="ui.svg#i-users"/></svg><span data-v="byTeam"></span></a>
- <a href="#roi"><svg aria-hidden="true"><use href="ui.svg#i-chart-no-axes-combined"/></svg><span data-v="calculator"></span></a>
+ <a href="#technical"><svg aria-hidden="true"><use href="ui.svg#i-file-text"/></svg><span data-v="guides"></span></a>
 </div></figcaption>
 </figure>
 </section>
@@ -103,7 +106,7 @@
    </div>
    <div class="sceneLegend"><span id="sceneTools"></span><span id="sceneModule"></span></div>
   </div>
-  <div class="afterScene"><span data-v="illustrative"></span><a class="textLink" href="#roi" data-v="estimate"></a></div>
+  <div class="afterScene"><span data-v="illustrative"></span><a class="textLink" href="#platform" data-t="modules"></a></div>
  </div>
 </section>
 <section id="platform"><div class="wrap section">
@@ -123,14 +126,14 @@
  </div>
  <p id="useCase" aria-live="polite"></p>
 </div>
-<a id="details"></a></div></div>
+<a id="details" aria-haspopup="dialog"></a></div></div>
 </div></section>
 <section id="trust" class="wrap section" aria-labelledby="trustHead">
  <span class="anchor9" id="control"></span><span class="anchor9" id="hosting"></span><span class="anchor9" id="models"></span>
  <div class="label"><i></i><span data-v="governance"></span></div>
  <div class="row9"><h2 id="trustHead" data-v="rules"></h2><div id="trustNav" role="group" class="rail9" aria-labelledby="trustHead"></div></div>
  <div id="securityPanel" class="split9">
-  <div><h3 data-t="guard"></h3><div id="faqs"></div><div id="securityQuestions" hidden></div><a class="textLink" data-link="security" data-t="moreSecurity"></a></div>
+  <div><h3 data-t="guard"></h3><div id="faqs"></div><div id="securityQuestions" hidden></div><a class="textLink" href="#guide-security" aria-haspopup="dialog" data-t="moreSecurity"></a></div>
   <div class="slab9" id="trace">
    <div class="meta9"><svg><use href="ui.svg#i-shield-check"/></svg><span data-v="testRule"></span></div>
    <div class="rail9" role="group" data-name="testRule" id="traceNav"></div>
@@ -139,51 +142,58 @@
  </div>
  <div id="deploymentPanel" hidden>
   <div class="split9">
-   <div><h3 data-t="where"></h3><p data-t="hostIntro"></p><div id="priorities" data-name="where" role="group"></div><div id="deployExample"></div><a class="textLink" data-link="deployment" data-t="compare"></a></div>
+   <div><h3 data-t="where"></h3><p data-t="hostIntro"></p><div id="priorities" data-name="where" role="group"></div><div id="deployExample"></div><a class="textLink" href="#guide-deployment" aria-haspopup="dialog" data-v="deploymentGuide"></a></div>
    <div class="slab9" id="configuration" aria-live="polite"></div>
   </div>
   <details class="matrix"><summary data-v="compareBoth"></summary><div id="compareTable"></div></details>
  </div>
  <div id="modelPanel" hidden>
   <div class="split9">
-   <div><h3 data-v="modelHead"></h3><p data-v="modelText"></p><div id="policies" data-name="modelHead" role="group"></div><a class="textLink" data-link="platform/model-center" data-v="catalogue"></a></div>
+   <div><h3 data-v="modelHead"></h3><p data-v="modelText"></p><div id="policies" data-name="modelHead" role="group"></div><a class="textLink" href="#guide-model-center" aria-haspopup="dialog" data-v="catalogue"></a></div>
    <div class="slab9" id="sim">
     <div class="meta9"><svg><use href="ui.svg#i-brain-circuit"/></svg><span data-v="simulation"></span></div>
     <div id="modelLine"></div>
     <div class="fields9 vendors">
      <label class="input9"><span data-v="vendor"></span><select id="vendor"><option>OpenAI</option><option>Anthropic</option><option>Google Gemini</option></select></label><div id="providerChoice" hidden></div>
-     <label class="input9"><span data-v="modelName"></span><input id="modelName" type="text" maxlength="60" autocomplete="off"></label>
     </div>
-    <div id="simInputs" class="fields9"></div>
-    <div id="budgetRead" aria-live="polite"></div>
-    <p class="minor9" data-v="apiNote"></p>
+    <div id="routeExplanation" aria-live="polite"></div>
+    <p class="minor9" data-v="routeNote"></p>
    </div>
   </div>
  </div>
 </section>
-<section id="roi" class="wide" aria-labelledby="profitHead"><div class="wrap section">
- <div class="label"><i></i><span data-v="calculator"></span></div>
- <div class="row9"><h2 id="profitHead" data-v="pilot"></h2><button class="textLink" id="restore" data-v="restore"></button></div>
- <div class="ledger">
-   <div><p data-v="terms"></p><div id="roiInputs" class="fields9"></div>
-    <label class="addRoi" id="linkApi"><span class="toggleSurface"><input type="checkbox" id="includeCost" role="switch" aria-labelledby="apiToggleName"><i aria-hidden="true"></i></span><span id="apiToggleName" data-v="bringApi"></span><b id="apiFee"></b></label>
-    <a class="textLink edit9" href="#models" data-v="changeApi"></a>
-   <details class="math9"><summary data-v="method"></summary><p data-v="formula"></p></details>
+<section id="technical" class="wide" aria-labelledby="guidesTitle">
+ <div class="wrap section">
+  <div class="label"><i></i><span data-v="guides"></span></div>
+  <div class="row9">
+   <h2 id="guidesTitle" data-v="insideTech"></h2>
+   <div id="guideGroups" class="rail9" role="group" aria-labelledby="guidesTitle"></div>
   </div>
-  <div class="outlook">
-   <div class="meta9"><svg><use href="ui.svg#i-chart-no-axes-combined"/></svg><span data-v="net"></span></div>
-   <output id="net"></output><div id="balanceGraph"></div><div id="indicators"></div>
-   <a class="btn light" id="discuss" href="#demo" aria-haspopup="dialog" data-v="discuss"></a>
-  </div>
+  <div id="guideList"></div>
  </div>
-</div></section>
+</section>
 <section id="company" class="wrap section" aria-labelledby="behind">
  <div><div class="label"><i></i>dnnZONE</div><h2 id="behind" data-v="companyTitle"></h2><a class="textLink" data-link="company" data-v="meet"></a></div>
  <div><p data-v="companyBody"></p><p data-v="companyBody2"></p><a class="textLink" data-link="contact" data-t="contact"></a></div>
 </section>
 <section class="end"><div class="wrap"><div><h2 data-t="cta"></h2><p data-t="minutes"></p></div><a class="btn blue" href="#demo" aria-haspopup="dialog" data-t="demo"></a></div></section>
 </main>
-<footer class="wrap" data-glass-skip><div><a href="#home" class="brand"><img src="logo.png" alt="KYRONIQ"></a><a href="#solutions" data-t="solutions"></a><a href="#hosting" data-t="deployment"></a><a href="#models">Model Center</a><a href="#roi" data-v="calculator"></a><a data-link="legal/privacy-policy" data-t="privacy"></a><a data-link="legal/terms-of-use" data-t="terms"></a></div><div><span>KYRONIQ · dnnZONE</span><span data-t="credit"></span></div></footer>
+<footer class="wrap" data-glass-skip><div><a href="#home" class="brand"><img src="logo.png" alt="KYRONIQ"></a><a href="#solutions" data-t="solutions"></a><a href="#hosting" data-t="deployment"></a><a href="#models">Model Center</a><a href="#technical" data-v="guides"></a><a data-link="legal/privacy-policy" data-t="privacy"></a><a data-link="legal/terms-of-use" data-t="terms"></a></div><div><span>KYRONIQ · dnnZONE</span><span data-t="credit"></span></div></footer>
+<dialog id="guideReader" aria-labelledby="guideTitle">
+ <div class="guideHead">
+  <div class="meta9"><svg aria-hidden="true"><use href="ui.svg#i-file-text"/></svg><span data-v="guides"></span><span class="guideSlash">/</span><span id="guideCategory"></span></div>
+  <button type="button" class="circle" id="guideClose"><svg aria-hidden="true"><use href="#x"/></svg></button>
+ </div>
+ <article id="guideArticle">
+  <h2 id="guideTitle" tabindex="-1"></h2>
+  <p id="guideLead"></p>
+  <div id="guideBody"></div>
+  <div class="guideFoot">
+   <a id="guideSource" class="textLink" target="_blank" rel="noopener noreferrer"><span data-v="readSource"></span> ↗</a>
+   <button id="guideNext" type="button"></button>
+  </div>
+ </article>
+</dialog>
 <dialog id="demo" aria-labelledby="demoHead">
  <div class="planner">
   <div class="planTop"><img src="logo.png" alt="KYRONIQ"><button class="circle" id="dismissDemo"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
@@ -194,7 +204,6 @@
     <label class="input9"><span data-v="wherePlan"></span><select id="demoHost"></select></label>
     <label class="input9"><span data-v="systems"></span><input id="demoSystems" maxlength="160" autocomplete="off"></label>
     <label class="input9"><span data-v="goal"></span><textarea rows="3" id="demoGoal" maxlength="600" autocomplete="off"></textarea></label>
-    <label class="addRoi"><span class="checkSurface"><input type="checkbox" id="addRoi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5.5 12.6l4.3 4.3 8.7-9.6" pathLength="1"/></svg></span><span data-v="include"></span></label>
    </div>
    <div class="agenda">
     <div class="meta9"><svg><use href="ui.svg#i-calendar-days"/></svg><span data-v="agenda"></span></div>
@@ -229,7 +238,7 @@
  <div class="toolFocus"><div id="toolResult" aria-live="polite"></div>
  <button class="btn blue" id="related"><svg aria-hidden="true"><use href="#play"/></svg><span></span></button></div>
  <div id="toolList"></div>
- <div class="custom"><p data-t="custom"></p><a class="textLink" data-link="integrations" data-t="moreTools"></a></div>
+ <div class="custom"><p data-t="custom"></p><a class="textLink" href="#guide-integrations" aria-haspopup="dialog" data-v="connectorGuide"></a></div>
 </div></dialog>
 <dialog id="preview" aria-labelledby="imageName">
 <div class="viewerHead"><span class="tourMark" aria-hidden="true"></span><span id="imageName" aria-live="polite"></span><button id="zoom" class="circle" aria-pressed="false"><svg><use href="#expand"/></svg></button><button id="closePreview" class="circle" aria-label="Close"><svg><use href="#x"/></svg></button></div>

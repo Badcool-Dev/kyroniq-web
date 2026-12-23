@@ -3,18 +3,11 @@ const buyerWords=Object.fromEntries(`
 teams|Departments|Τμήματα|Отдели
 byTeam|Explore by team|Ανά ομάδα|По екип
 shortDemo|Demo|Demo|Демо
-bringApi|Add monthly API estimate|Προσθήκη εκτίμησης API ανά μήνα|Добави месечния разход за API
-changeApi|Edit API assumptions|Αλλαγή εκτίμησης API|Промени допусканията за API
-baseSpend|Other monthly costs (€)|Άλλες μηνιαίες δαπάνες (€)|Други месечни разходи (€)
-netShort|Year one · net|Καθαρό όφελος έτους|Нетно за годината
-rate|API cost per month|Κόστος API ανά μήνα|Разход за API на месец
 sectors|Industries|Κλάδοι|Отрасли
 work|Where does your team lose time?|Πού χάνει χρόνο η ομάδα σας;|Къде екипът ви губи време?
-calculator|ROI calculator|Υπολογισμός απόδοσης|Калкулатор за ROI
 plan|Plan your 30-minute demo|Σχεδιάστε ένα demo 30 λεπτών|Планирайте демо за 30 минути
 seeApp|View the module|Δείτε την ενότητα|Вижте модула
 illustrative|Example workflows for a pilot. Screens show the KYRONIQ product.|Ενδεικτικές ροές για πιλοτική εφαρμογή με εικόνες του KYRONIQ.|Примерни процеси за пилотен проект с екрани от KYRONIQ.
-estimate|Estimate the time saved|Υπολογίστε το όφελος σε χρόνο|Изчислете спестеното време
 measure|What to measure|Τι να μετρήσετε|Какво да измерите
 tailor|Plan a demo|Ζητήστε demo|Планирайте демо
 who0|Production|Παραγωγή|Производство
@@ -96,41 +89,28 @@ ops0|The KYRONIQ team handles updates, monitoring and backups.|Η ομάδα τ�
 ops1|Run local models inside your network. Allow cloud models only by policy.|Εκτελέστε τοπικά μοντέλα στο δίκτυό σας. Επιτρέψτε cloud μόνο με ρητή πολιτική.|Използвайте локални модели в мрежата си. Разрешавайте облачни модели само по политика.
 common|Both options support roles, human approvals and audit records.|Και οι δύο επιλογές υποστηρίζουν ρόλους, εγκρίσεις από ανθρώπους και ιστορικό ελέγχου.|И двата варианта поддържат роли, одобрение от човек и одитни записи.
 usePlan|Use in my demo|Επιλογή για το demo|Избери за демото
-modelHead|Which requests need a paid model?|Πότε χρειάζεται μοντέλο με χρέωση;|Кога е нужен платен модел?
-modelText|Set a monthly budget and choose an order for approved models. If one is unavailable, the next permitted model can take over.|Ορίστε μηνιαίο προϋπολογισμό και σειρά μοντέλων. Αν ένα μοντέλο δεν είναι διαθέσιμο, αναλαμβάνει το επόμενο επιτρεπόμενο.|Изберете месечен бюджет и ред на разрешените модели. Ако един отпадне, следващият може да поеме заявката.
-mode0|Free first|Δωρεάν πρώτα|Първо безплатен
-mode1|Paid cloud|Cloud με χρέωση|Платен облак
+guides|Technical guides|Τεχνικοί οδηγοί|Технически ръководства
+insideTech|Inside KYRONIQ|Μέσα στο KYRONIQ|Как работи KYRONIQ
+aiModules|AI modules|Ενότητες AI|AI модули
+operations|IT & security|IT & ασφάλεια|ИТ и сигурност
+readSource|Full details on kyroniq.ai|Αναλυτικά στο kyroniq.ai|Подробности в kyroniq.ai
+nextGuide|Next guide|Επόμενος οδηγός|Следващо ръководство
+deploymentGuide|Deployment requirements|Απαιτήσεις εγκατάστασης|Изисквания за внедряване
+connectorGuide|How connectors work|Πώς λειτουργούν οι συνδέσεις|Как работят връзките
+modelHead|Which model handles a request?|Ποιο μοντέλο αναλαμβάνει το αίτημα;|Кой модел поема заявката?
+modelText|Set a priority order for approved models. Try three policies to see how availability and data sensitivity affect the choice.|Ορίστε σειρά προτεραιότητας για τα εγκεκριμένα μοντέλα. Δοκιμάστε τρεις πολιτικές ανάλογα με τη διαθεσιμότητα και την ευαισθησία των δεδομένων.|Задайте приоритет на одобрените модели. Изпробвайте три правила според наличността и чувствителността на данните.
+mode0|Local with cloud fallback|Τοπικό με εφεδρεία στο cloud|Локален с облачен резервен модел
+mode1|Approved cloud model|Εγκεκριμένο μοντέλο cloud|Одобрен облачен модел
+simulation|Example model routing|Παράδειγμα δρομολόγησης|Примерен избор на модел
+vendor|Cloud provider|Πάροχος cloud|Облачен доставчик
+routeTitle0|Local model unavailable|Το τοπικό μοντέλο δεν είναι διαθέσιμο|Локалният модел е недостъпен
+routeText0|A public product description needs translation. This policy allows cloud processing, so KYRONIQ tries the next approved model at {provider}.|Μια δημόσια περιγραφή προϊόντος χρειάζεται μετάφραση. Η πολιτική επιτρέπει το cloud, οπότε το KYRONIQ δοκιμάζει το επόμενο εγκεκριμένο μοντέλο του παρόχου {provider}.|Нужно е да се преведе публично описание на продукт. Политиката допуска обработка в облака и KYRONIQ опитва следващия одобрен модел от {provider}.
+routeTitle1|Cloud processing allowed|Επιτρέπεται η επεξεργασία στο cloud|Разрешена обработка в облака
+routeText1|A marketing team wants a draft based on a published announcement. An approved model at {provider} is first in the routing order.|Η ομάδα μάρκετινγκ θέλει ένα προσχέδιο βάσει μιας δημοσιευμένης ανακοίνωσης. Προηγείται ένα εγκεκριμένο μοντέλο του παρόχου {provider}.|Екипът по маркетинг иска чернова по публикувано съобщение. Одобрен модел от {provider} е първи по приоритет.
+routeTitle2|Sensitive data stays local|Τα ευαίσθητα δεδομένα μένουν τοπικά|Поверителните данни остават в мрежата
+routeText2|HR asks for a summary of staff reviews. This policy restricts the request to a model running on the company network via Ollama.|Το HR ζητά σύνοψη αξιολογήσεων προσωπικού. Η πολιτική επιτρέπει μόνο μοντέλο που λειτουργεί μέσω Ollama στο εταιρικό δίκτυο.|Човешки ресурси иска обобщение на оценките на служителите. Политиката допуска само модел в мрежата на компанията чрез Ollama.
+routeNote|Illustration only. No requests are sent to a provider.|Ενδεικτικό παράδειγμα. Δεν αποστέλλονται αιτήματα σε πάροχο.|Само пример. Не се изпращат заявки до доставчик.
 catalogue|Explore Model Center|Δείτε το Model Center|Разгледайте Model Center
-simulation|API cost simulation|Προσομοίωση κόστους API|Симулация на разходите за API
-vendor|Paid provider|Πάροχος με χρέωση|Платен доставчик
-modelName|Model name (optional)|Όνομα μοντέλου (προαιρετικό)|Име на модел (по избор)
-apiNote|Illustrative rates per 1,000 requests. Actual provider charges vary with tokens and models. Excludes hardware, energy and platform fees.|Ενδεικτικές χρεώσεις ανά 1.000 αιτήματα. Το κόστος εξαρτάται από τα token και τα μοντέλα. Δεν περιλαμβάνει υλικό, ενέργεια ή πλατφόρμα.|Примерна цена за 1 000 заявки. Разходите зависят от токените и моделите. Без хардуер, енергия и такси за платформата.
-calls|Requests / month|Αιτήματα / μήνα|Заявки / месец
-unit|€ / 1,000 requests|€ / 1.000 αιτήματα|€ / 1 000 заявки
-fallback|Paid fallback (%)|Εφεδρικό με χρέωση (%)|Платен резервен модел (%)
-budget|Budget / month (€)|Μηνιαίο όριο (€)|Месечен бюджет (€)
-paid|paid requests|αιτήματα με χρέωση|платени заявки
-over|Over budget|Υπέρβαση ορίου|Над бюджета
-within|Within budget|Εντός ορίου|В рамките на бюджета
-offline|No paid API calls. Local infrastructure still has a cost.|Χωρίς χρεώσεις API. Η τοπική υποδομή έχει κόστος.|Без платени API заявки. Локалната инфраструктура има разходи.
-pilot|What would one workflow save?|Τι κερδίζετε από μία ροή εργασίας;|Какво спестява един процес?
-restore|Reset example|Αρχικές τιμές|Нулирай примера
-terms|Try your own numbers. These sample costs are assumptions, not a KYRONIQ quote. Time saved represents capacity your team could reuse.|Δοκιμάστε δικές σας τιμές. Τα ποσά είναι υποθετικά και δεν αποτελούν προσφορά της KYRONIQ. Η ομάδα μπορεί να αξιοποιήσει τον χρόνο σε άλλες εργασίες.|Въведете ваши стойности. Примерните суми са допускания, а не оферта от KYRONIQ. Освободеното време може да се използва за други задачи.
-volume|Tasks per month|Εργασίες ανά μήνα|Задачи месечно
-saved|Minutes saved per task|Λεπτά ανά εργασία που κερδίζετε|Спестени минути на задача
-hour|Hourly labor cost (€)|Ωριαίο κόστος εργασίας (€)|Разход за час труд (€)
-running|All monthly costs (€)|Σύνολο μηνιαίων δαπανών (€)|Общо месечни разходи (€)
-setup|One-time setup (€)|Εφάπαξ εγκατάσταση (€)|Еднократна настройка (€)
-method|How we calculate it|Πώς γίνεται ο υπολογισμός|Как изчисляваме
-formula|Monthly tasks × minutes saved ÷ 60 × 12 gives hours freed in year one. Multiply by hourly cost for their value. Subtract setup and 12 months of operating costs, including licenses, infrastructure and AI usage. ROI divides that net value by total cost. Payback assumes constant monthly use.|Εργασίες ανά μήνα × λεπτά ανά εργασία ÷ 60 × 12 δίνουν τις ετήσιες ώρες που κερδίζετε. Πολλαπλασιάζουμε με το ωριαίο κόστος και αφαιρούμε την εγκατάσταση και 12 μήνες λειτουργίας, μαζί με άδειες, υποδομή και AI. Η απόδοση ισούται με καθαρό όφελος διά συνολικό κόστος. Η απόσβεση υποθέτει σταθερή χρήση.|Задачи на месец × спестени минути ÷ 60 × 12 дава спестените часове за година. Умножаваме по цената на труда и изваждаме настройката и 12 месеца разходи за лицензи, инфраструктура и AI. ROI е нетната стойност, разделена на всички разходи. Срокът приема постоянна употреба.
-net|Estimated net value in year one|Εκτιμώμενο καθαρό όφελος πρώτου έτους|Очаквана нетна стойност за година
-gross|Value of time freed|Αξία χρόνου|Стойност на времето
-cost|First-year cost|Κόστος πρώτου έτους|Разход за първата година
-capacity|Hours freed / year|Ώρες ανά έτος|Спестени часове годишно
-payback|Payback (months)|Απόσβεση (μήνες)|Изплащане (месеци)
-never|No payback|Δεν καλύπτεται|Няма
-invalid|Use a number within the range shown for each field.|Συμπληρώστε κάθε πεδίο με αριθμό εντός ορίων.|Въведете число в указания диапазон за всяко поле.
-discuss|Bring this estimate to a demo|Συζήτηση εκτίμησης στο demo|Обсъдете оценката на демо
 companyTitle|The team behind KYRONIQ|Η ομάδα πίσω από το KYRONIQ|Екипът зад KYRONIQ
 meet|About dnnZONE|Σχετικά με την dnnZONE|За dnnZONE
 companyBody|Based in Greece, dnnZONE has built business software since 2013. The same team develops, deploys and supports KYRONIQ in Greek and English.|Η dnnZONE αναπτύσσει επιχειρηματικό λογισμικό στην Ελλάδα από το 2013. Η ίδια ομάδα αναπτύσσει, εγκαθιστά και υποστηρίζει το KYRONIQ στα ελληνικά και τα αγγλικά.|Базираната в Гърция dnnZONE разработва бизнес софтуер от 2013 г. Същият екип внедрява и поддържа KYRONIQ на гръцки и английски.
@@ -141,7 +121,6 @@ wherePlan|Deployment preference|Προτίμηση εγκατάστασης|Пр
 both|Compare both options|Σύγκριση επιλογών|Сравнение на двата варианта
 systems|Systems you use|Συστήματα που χρησιμοποιείτε|Вашите системи
 goal|What would you like to see?|Τι θέλετε να δείτε;|Какво искате да видите?
-include|Include my ROI estimate in the brief|Προσθήκη εκτίμησης απόδοσης|Добави оценката за ROI
 wish|Preferred demo time|Προτιμώμενη ώρα επίδειξης|Предпочитан час за демо
 optionalTime|Optional|Προαιρετικό|По желание
 timeNote|For your brief only. No time is reserved.|Μόνο για την περιγραφή σας. Δεν γίνεται κράτηση.|Само за описанието ви. Часът не е резервиран.

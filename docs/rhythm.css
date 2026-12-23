@@ -2,15 +2,15 @@
    Keep the content fully opaque and keep borders inside interactive cards. */
 :root{--sectionSpace:clamp(60px,5.25vw,90px);scroll-padding-top:80px}
 main>section.section,main>section>.section{padding-block:var(--sectionSpace)}
-main>section:is(#integrations,#solutions,#platform,#roi,.end){
+main>section:is(#integrations,#solutions,#platform,#technical,.end){
  position:relative;isolation:isolate;border-block:none;background:transparent
 }
 #integrations{--wash:radial-gradient(ellipse at 50% 55%,#14346473,transparent 71%)}
 #solutions{--wash:radial-gradient(ellipse at 88% 42%,#112e659c,transparent 66%),linear-gradient(180deg,#08101f,#060e1a)}
 #platform{--wash:radial-gradient(ellipse at 78% 47%,#122f5991,#070d19 73%)}
-#roi{--wash:radial-gradient(ellipse at 70% 54%,#16397196,transparent 62%),linear-gradient(#091426,#081120)}
+#technical{--wash:radial-gradient(ellipse at 70% 54%,#16397196,transparent 62%),linear-gradient(#091426,#081120)}
 .end{--wash:linear-gradient(90deg,#030816f5,#061630de 50%,#040b1e44),url(earth.png) center 52%/cover}
-main>section:is(#integrations,#solutions,#platform,#roi,.end)::before{
+main>section:is(#integrations,#solutions,#platform,#technical,.end)::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--wash);
  --blending:min(26%,clamp(125px,14vw,230px));
  mask-image:linear-gradient(to bottom,transparent,#000 var(--blending),#000 calc(100% - var(--blending)),transparent)
@@ -29,7 +29,7 @@ footer div+div{border:0}
 @media(prefers-reduced-motion:no-preference){
  @supports (animation-timeline:view()){
   /* Very short edge fades. The readable part of a section stays at 100%. */
-  main>section:is(#workflow,#solutions,#platform,#trust,#roi,#company,.end):not(:focus-within){
+  main>section:is(#workflow,#solutions,#platform,#trust,#technical,#company,.end):not(:focus-within){
    animation:pageFade linear both;animation-timeline:view(block);
    animation-range:entry 0% exit 100%
   }
@@ -59,24 +59,4 @@ footer div+div{border:0}
 @media(max-width:390px){
  #catalog .toolFocus{margin:12px 12px 0;padding:16px}
  #catalog #toolList button{gap:5px;padding:7px;letter-spacing:-.02em}
-}
-/* Real fields are always editable. Overlay their animated values only while sliding. */
-#roiInputs .tune input[type=number],.runningValue{grid-row:1;grid-column:2}
-.runningValue{display:none;pointer-events:none;padding:0 11px;text-align:right;font-size:1rem;
- font-weight:510;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:0;max-width:100%;
- line-height:1.4;color:#e3f3ff;white-space:nowrap;overflow:hidden;position:relative}
-#roiInputs .tune.counting input[type=number]{color:transparent}
-#roiInputs .tune.counting .runningValue{display:block}
-#roiInputs .tune label{grid-column:1;grid-row:1}
-#net,#balanceGraph b,#indicators b,.pocketTotal b{font-variant-numeric:tabular-nums;transition:color .26s ease}
-#balanceGraph .meter9 i{width:100%;transition:none;transform-origin:left center}
-#balanceGraph b,#indicators b{line-height:1.45}
-#net{min-height:1.13em}
-#roi .ledger{overflow-anchor:none}
-@media(max-width:1190px){
- #roiInputs .tune input[type=number],.runningValue{grid-row:2;grid-column:1;text-align:left}
-}
-@media(forced-colors:active){
- #roiInputs .tune.counting .runningValue{display:none}
- #roiInputs .tune.counting input[type=number]{color:CanvasText!important}
 }

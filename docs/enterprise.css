@@ -16,8 +16,8 @@
 .teamNav svg{color:#8fadd1;transition:transform .45s var(--settle)}
 .teamNav button:is(:hover,[aria-pressed=true]) svg{transform:translateY(-2px);color:#89d4ff}
 .teamNav button:is(:hover,[aria-pressed=true]){color:white}
-.landscape,.slab9,.outlook{position:relative;isolation:isolate;border:var(--edge);border-radius:29px;box-shadow:inset 0 1px 1px #f0f9ff24,0 20px 70px -35px #0104139e;min-width:0}
-.landscape:after,.slab9:after,.outlook:after{
+.landscape,.slab9{position:relative;isolation:isolate;border:var(--edge);border-radius:29px;box-shadow:inset 0 1px 1px #f0f9ff24,0 20px 70px -35px #0104139e;min-width:0}
+.landscape:after,.slab9:after{
  content:'';pointer-events:none;position:absolute;inset:-1px;z-index:1;padding:1px;border-radius:inherit;
  background:radial-gradient(ellipse 32% 65% at var(--glassx,12%) var(--glassy,0%),#dbfaffb8,transparent);
  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude
@@ -31,7 +31,7 @@
 .measure svg{margin-top:3px;color:#8ccdff}
 .measure b{display:block;color:#9ebae0;font-size:.875rem;font-weight:480;margin-bottom:3px}
 .contextActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px}
-.contextActions .btn,#configuration .btn,.outlook .btn,#continueDemo{min-height:48px;font-size:.95rem;padding:11px 19px;line-height:1.35;text-align:center;white-space:normal;justify-content:center}
+.contextActions .btn,#configuration .btn,#continueDemo{min-height:48px;font-size:.95rem;padding:11px 19px;line-height:1.35;text-align:center;white-space:normal;justify-content:center}
 .contextActions svg{width:16px}
 #world{align-self:stretch;grid-area:1/2;position:relative;pointer-events:none;mask-image:linear-gradient(90deg,transparent 0%,black 11%);margin-left:-3%;min-height:404px}
 #world svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -45,12 +45,12 @@
 #platform{background:radial-gradient(ellipse at 80% 47%,#102b54a3,#060b15 66%)}
 #trust{position:relative}
 #trust .anchor9{position:absolute;top:0;display:block;width:1px;height:1px;border:0}
-.split9,#company,.ledger{display:grid;grid-template-columns:42% 50%;justify-content:space-between;align-items:start}
+.split9,#company{display:grid;grid-template-columns:42% 50%;justify-content:space-between;align-items:start}
 .split9{padding-top:10px}
-.split9>div,#company>div,.ledger>div{min-width:0}
+.split9>div,#company>div{min-width:0}
 #trust .split9>div:first-child{padding-top:16px}
 #trust .textLink{display:inline-block;margin-top:22px}
-.slab9,.outlook{padding:clamp(26px,3vw,44px);background:radial-gradient(ellipse at 12% 0%,#386cc138,transparent 65%),var(--glass-fill),#081323}
+.slab9{padding:clamp(26px,3vw,44px);background:radial-gradient(ellipse at 12% 0%,#386cc138,transparent 65%),var(--glass-fill),#081323}
 .slab9 h4{font-size:clamp(1.38rem,1.9vw,1.85rem);line-height:1.22;font-weight:510;letter-spacing:-.04em;margin:24px 0 10px;text-wrap:balance}
 .meta9{display:flex;align-items:center;gap:11px;font-size:.87rem;font-weight:560;text-transform:uppercase;letter-spacing:.085em;color:#a7cfff}
 .meta9 svg{width:22px;height:22px}
@@ -59,8 +59,8 @@
 .rowFact svg{margin-top:2px;color:#83c1ff}
 #log .rowFact:has(+.rowFact):before{content:'';width:1px;position:absolute;top:42px;left:10px;bottom:-6px;background:linear-gradient(#84bfff2e,#7bc3ff92)}
 .rowFact b,.agendaLine b{font-size:1rem;font-weight:540}
-.rowFact p,.agendaLine p,#trust details p,#compareTable p,.math9 p{font-size:1rem;line-height:1.52;color:#b3c5df;margin:4px 0 0}
-#trust details p,.math9 p{margin-top:14px}
+.rowFact p,.agendaLine p,#trust details p,#compareTable p{font-size:1rem;line-height:1.52;color:#b3c5df;margin:4px 0 0}
+#trust details p{margin-top:14px}
 .status9{display:inline-flex;align-items:center;gap:9px;color:#85e7c2;font-size:.91rem;background:#3cdaa215;border-radius:40px;padding:7px 16px;margin:10px 0 0}
 .s1{color:#9bcfff;background:#237dff22}.s2{color:#ffda8b;background:#ffb03317}
 #policies,#priorities{margin-top:26px;display:grid;gap:10px}
@@ -89,30 +89,7 @@
 .input9 :is(input,textarea,select):focus{outline:none;border-color:#78cfffab;box-shadow:0 0 0 3px #5492ff24,inset 0 0 18px #3e68a81a}
 .input9 input[aria-invalid=true]{border-color:#ffb5a6}
 .input9 small{color:#ffc7be}
-#budgetRead{margin:22px 0 16px;border-top:var(--edge);padding-top:18px}
-#budgetRead strong{font-size:2rem;font-weight:510;line-height:1.25;color:#eeffff;overflow-wrap:anywhere}
-#budgetRead p,.minor9,.share9,#briefStatus{font-size:.91rem;line-height:1.5;color:#aabbda}
-#budgetRead b{font-weight:500;font-size:.94rem;color:#9fe0c6}
-#budgetRead.over b{color:#ffcf87}
-.meter9{background:#8cbbff1c;border-radius:8px;overflow:hidden;height:8px;margin:11px 0}
-.meter9 i{display:block;background:linear-gradient(90deg,#3674f5,#8adeff);height:100%;box-shadow:inset 0 1px 2px #ffffff57;border-radius:9px;transition:width .52s var(--settle)}
-.over .meter9 i{background:linear-gradient(90deg,#e1904d,#ffda88)}
-.ledger{align-items:center}
-#roi{background:radial-gradient(ellipse at 68% 60%,#11326987,transparent 58%),linear-gradient(180deg,#091326,#081120);border-block:var(--edge)}
-#restore{white-space:nowrap;flex-shrink:0}
-#roiInputs{margin:27px 0}
-#roiInputs .input9:first-child{grid-column:span 2}
-.outlook{background:radial-gradient(ellipse at 96% 0%,#2461bf4a,transparent 68%),var(--glass-fill),#071525}
-#net{display:block;color:#f8fdff;letter-spacing:-.06em;line-height:1.13;font-size:clamp(2.5rem,4.2vw,4.2rem);font-weight:550;margin:16px 0 29px;overflow-wrap:anywhere}
-.loss #net{color:#ffdcab}
-.invalid #net{font-size:1.16rem;line-height:1.5;letter-spacing:0}
-#balanceGraph p{display:flex;align-items:center;justify-content:space-between;font-size:1rem;gap:12px;color:#c5d6ef}
-#balanceGraph b{font-weight:510;color:#f2f7ff;overflow-wrap:anywhere}
-#balanceGraph>div+div{margin-top:16px}
-#balanceGraph>div+div i{background:linear-gradient(90deg,#5275ba,#acbff7)}
-#indicators{display:flex;gap:22px;justify-content:space-between;flex-wrap:wrap;border-top:var(--edge);margin-top:28px;padding-top:22px;color:var(--pale);font-size:.92rem}
-#indicators b{display:block;color:#f6fbff;font-size:1.26rem;margin-top:3px;font-weight:510;overflow-wrap:anywhere}
-.outlook .btn{display:inline-flex;margin-top:27px}
+.minor9,.share9,#briefStatus{font-size:.91rem;line-height:1.5;color:#aabbda}
 #company{align-items:center}
 #company p{color:#d8e6fa;margin:0 0 17px}
 #company p+p{color:var(--pale)}
@@ -128,14 +105,11 @@
 .intake p{font-size:1rem;line-height:1.5;margin:0 0 20px}
 .intake .input9{margin-top:14px}
 .intake :is(input,select,textarea){padding-block:11px}
-.addRoi{display:flex;align-items:center;gap:10px;font-size:.95rem;color:var(--pale);cursor:pointer;margin-top:16px}
-.addRoi input{margin:0;width:18px;height:18px;accent-color:#578dff}
 .agenda{background:linear-gradient(160deg,#a4d5ff09,#21468917);border-left:var(--edge);min-width:0}
 #agendaText{margin:20px 0}
 .agendaLine{display:flex;gap:16px;align-items:baseline;border-bottom:var(--edge);padding:16px 0;line-height:1.36}
 .agendaLine span{color:#9ed6ff;font-size:1rem;min-width:60px;font-variant-numeric:tabular-nums}
 .agendaLine small{font-size:.92rem}
-.agendaROI{margin-top:17px;font-size:.96rem;color:#c0e0ff;overflow-wrap:anywhere}
 .share9{display:flex;gap:14px 20px;flex-wrap:wrap}
 #briefStatus{min-height:28px;color:#9be3cb;margin-top:6px}
 #continueDemo{width:100%;margin:20px 0 13px}
@@ -146,7 +120,7 @@
  .teamNav{gap:4px}
  .teamNav button{font-size:.95rem;gap:7px;padding-inline:8px}
  .rail9 button{padding-inline:13px;font-size:.92rem}
- .split9,.ledger{grid-template-columns:44% 51%}
+ .split9{grid-template-columns:44% 51%}
  .landscape{grid-template-columns:52% 48%}
  .contextActions .btn{font-size:.91rem;padding-inline:13px}
  html:not([lang=en]) #trust .row9{align-items:flex-start;flex-direction:column;gap:24px}
@@ -160,15 +134,12 @@
  .teamNav button[aria-pressed=true]{background:linear-gradient(160deg,#5084c749,#4d8ffc26);box-shadow:inset 0 1px 2px #dbf0ff52}
  .teamNav svg{width:18px}
  .scenarioCopy{padding:28px 0 30px 24px}
- .split9,.ledger{grid-template-columns:100%;gap:30px}
+ .split9{grid-template-columns:100%;gap:30px}
  .planGrid{grid-template-columns:100%}
  .agenda{border-left:0;border-top:var(--edge)}
  .slab9{padding:30px}
  .fields9{gap:16px}
  #trust .split9>div:first-child{padding-top:0}
- #restore{font-size:.94rem}
- #roiInputs .input9:first-child{grid-column:span 1}
- #roiInputs .input9:last-child{grid-column:span 2}
  .contextActions{margin-top:20px}
 }
 @media(max-width:720px){
@@ -196,36 +167,30 @@
  .teamNav{grid-template-columns:1fr 1fr;margin-bottom:16px}
  .teamNav button{font-size:.91rem;font-weight:460;overflow-wrap:anywhere}
  .teamNav svg{width:17px}
- .landscape,.outlook,.slab9{border-radius:21px}
+ .landscape,.slab9{border-radius:21px}
  .scenarioCopy,.sceneLegend{padding-inline:19px}
  .measure{margin-top:19px;gap:9px}
  .contextActions{gap:9px}
  .contextActions .btn{flex:1 1 100%;font-size:1rem}
  .scope{width:100%}
  #trustNav button,#traceNav button{font-size:.88rem;padding-inline:5px}
- .slab9,.outlook{padding:23px 18px}
+ .slab9{padding:23px 18px}
  .fields9{gap:15px 12px}
  .input9 :is(input,textarea,select){padding-inline:10px;font-size:1rem}
  .input9 select{padding-right:34px}
  .rowFact{gap:13px}
- #indicators{gap:12px 19px}
- #indicators b{font-size:1.14rem}
  .agendaLine{gap:10px}
  #trustNav{border-radius:23px}
- #roiInputs .input9:first-child{grid-column:span 2}
- #roiInputs .input9:last-child{grid-column:span 1}
- .row9 #restore{margin-top:-4px}
  #navigation .popover a{white-space:normal}
  #sceneCopy p,#trust .split9>div>p{font-size:1rem}
  .planGrid>div{padding:20px 16px}
 }
 @media(max-width:365px){
  .teamNav button svg{display:none}
- .slab9,.outlook{padding:18px 14px}
+ .slab9{padding:18px 14px}
  #trustNav button,#traceNav button{font-size:.85rem}
  .rail9 button{padding-inline:6px}
  .fields9{grid-template-columns:minmax(0,1fr)}
- #roiInputs .input9:first-child{grid-column:span 1}
  .teamNav button{font-size:.88rem}
 }
 @media(prefers-reduced-motion:reduce){
@@ -272,11 +237,6 @@
 .ctaShort{display:none}
 #demo{scrollbar-color:#6586b368 transparent;scrollbar-width:thin}
 #demo textarea{scrollbar-width:thin;scrollbar-color:#8fb4e580 transparent;field-sizing:content;max-height:10em}
-#roiInputs{margin-bottom:20px}
-#apiFee{color:#c6ebff;white-space:nowrap;margin-left:auto;font-weight:560}
-#linkApi input{flex-shrink:0}
-.edit9{display:inline-block;margin:10px 0 26px 28px;font-size:.925rem}
-#roi .math9{margin-top:0}
 @media(max-width:720px){
  #dock .jump9 :is(button,a){font-size:.875rem;padding:8px 13px;gap:7px}
  #dock .jump9 button span{display:none}
@@ -292,7 +252,6 @@
  .jump9{max-width:96%;padding:3px}
  .jump9 button{flex-shrink:0}
  #dock .jump9 button{width:42px}
- #linkApi{display:grid;grid-template-columns:18px 1fr auto}
 }
 @media(max-width:395px){
  .bar .brand img{width:110px}

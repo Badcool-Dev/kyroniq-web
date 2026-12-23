@@ -8,7 +8,7 @@ const shared={
  scenes:[
  ['IT support','“I’m locked out of my account. Can you help?”','Active Directory checked','The account is locked. The support ticket in Zammad confirms the helpdesk verified the employee’s identity.','Unlock the account without changing the password.','The account was unlocked. The ticket now includes the decision and the result.'],
  ['Time off','“Can I take Friday off?”','Leave balance checked','The employee has four days left. The request went to their manager.','Approve one day of annual leave.','Friday was approved. Three days of leave remain.'],
- ['Purchasing','“Can we order two monitors for the design team?”','Purchase request reviewed','The quote lists two monitors at €220 each.','Approve the €440 request for purchasing.','The approved request went to purchasing. No order has been placed.']],
+ ['Purchasing','“Can we order two monitors for the design team?”','Purchase request reviewed','The request matches the attached quote for two monitors.','Send the request to purchasing for review.','The approved request went to purchasing. No order has been placed.']],
  inside:'Inside KYRONIQ',explore:'Explore',enlarge:'Enlarge screenshot',close:'Close',menu:'Menu',language:'Language',
  items:[
  ['IT administration','Investigate a ticket, check server health and review a proposed fix before it runs.'],
@@ -29,7 +29,7 @@ const shared={
  scenes:[
  ['Υποστήριξη IT','«Κλειδώθηκε ο λογαριασμός μου. Μπορείτε να βοηθήσετε;»','Έλεγχος στο Active Directory','Ο λογαριασμός είναι κλειδωμένος. Στο αίτημα υποστήριξης στο Zammad, η ομάδα IT επιβεβαιώνει την ταυτότητα του χρήστη.','Ξεκλείδωμα λογαριασμού χωρίς αλλαγή κωδικού.','Ο λογαριασμός ξεκλειδώθηκε. Η απόφαση και το αποτέλεσμα καταγράφηκαν στο αίτημα.'],
  ['Άδεια','«Μπορώ να πάρω άδεια την Παρασκευή;»','Έλεγχος υπολοίπου άδειας','Απομένουν τέσσερις ημέρες άδειας. Το αίτημα προωθήθηκε στον προϊστάμενο.','Έγκριση μίας ημέρας κανονικής άδειας.','Η άδεια εγκρίθηκε για την Παρασκευή. Απομένουν τρεις ημέρες.'],
- ['Αγορές','«Μπορούμε να παραγγείλουμε δύο οθόνες για την ομάδα σχεδιασμού;»','Έλεγχος αιτήματος αγοράς','Η προσφορά αφορά δύο οθόνες με τιμή 220 € η καθεμία.','Έγκριση αιτήματος αγοράς ύψους 440 €.','Το αίτημα προωθήθηκε στο τμήμα προμηθειών. Δεν έχει γίνει παραγγελία.']],
+ ['Αγορές','«Μπορούμε να παραγγείλουμε δύο οθόνες για την ομάδα σχεδιασμού;»','Έλεγχος αιτήματος αγοράς','Η προσφορά αντιστοιχεί στο αίτημα για δύο οθόνες.','Προώθηση του αιτήματος στο τμήμα προμηθειών.','Το αίτημα προωθήθηκε στο τμήμα προμηθειών. Δεν έχει γίνει παραγγελία.']],
  inside:'Γνωρίστε το KYRONIQ',explore:'Περισσότερα',enlarge:'Μεγέθυνση εικόνας',close:'Κλείσιμο',menu:'Μενού',language:'Γλώσσα',
  items:[
  ['Διαχείριση IT','Διερευνήστε ένα αίτημα, ελέγξτε την κατάσταση των διακομιστών και αξιολογήστε τη λύση πριν εφαρμοστεί.'],
@@ -50,7 +50,7 @@ const shared={
  scenes:[
  ['ИТ поддръжка','„Профилът ми е заключен. Можете ли да помогнете?“','Проверка в Active Directory','Профилът е заключен. В заявката за поддръжка в Zammad ИТ екипът потвърждава самоличността на служителя.','Отключване на профила без промяна на паролата.','Профилът е отключен. Решението и резултатът са записани в заявката.'],
  ['Отпуск','„Може ли да ползвам отпуск в петък?“','Проверка на отпуска','Остават четири дни отпуск. Заявката е изпратена до ръководителя.','Одобряване на един ден годишен отпуск.','Отпускът за петък е одобрен. Остават три дни.'],
- ['Покупки','„Може ли да поръчаме два монитора за дизайнерите?“','Проверка на заявката','Офертата включва два монитора по 220 € всеки.','Одобряване на заявка на стойност 440 €.','Заявката е изпратена до отдела за снабдяване. Все още няма направена поръчка.']],
+ ['Покупки','„Може ли да поръчаме два монитора за дизайнерите?“','Проверка на заявката','Офертата отговаря на заявката за два монитора.','Изпращане на заявката до отдела за снабдяване.','Заявката е изпратена до отдела за снабдяване. Все още няма направена поръчка.']],
  inside:'Разгледайте KYRONIQ',explore:'Повече',enlarge:'Увеличаване на изображението',close:'Затваряне',menu:'Меню',language:'Език',
  items:[
  ['ИТ администрация','Проучете сигнал, проверете състоянието на сървъра и прегледайте предложеното решение преди изпълнение.'],
@@ -184,7 +184,7 @@ function showShot(img,i,direction){
 function tour(direction=0){
  all('#modules button').forEach((b,i)=>{b.setAttribute('aria-expanded',i===mod);b.querySelector('.revealCopy').setAttribute('aria-hidden',i!==mod)})
  showShot($('#screen'),mod,direction)
- $('#details').textContent=copy.explore+' · '+copy.items[mod][0];localLink($('#details'),url('modules/'+slugs[mod]))
+ $('#details').textContent=copy.explore+' · '+copy.items[mod][0];$('#details').href='#guide-'+slugs[mod]
 }
 function chooseModule(i,dir=Math.sign(i-mod)){
  if(i===mod)return
