@@ -238,4 +238,13 @@ header{
  #navigation .down[data-glass-host]{padding-inline:8px}
 }
 
-
+/* Navigation and product links remain usable without the interactive scripts. */
+#productIndex {padding-top:32px}
+#productIndex div, #productIndex ul {display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:24px;list-style:none;padding:0}
+#productIndex a {color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#productIndex [aria-current=true] {color:var(--fg)}
+html[data-fallback] :is(
+  #navigation, .bar .drop, .bar .toggle, .hero button, .hero .proof, .hero #dock,
+  #productIndex ~ section:not(#company,.end), footer a[href^="#"]:not(.brand)
+) {display:none}
+footer.wrap > div {flex-wrap:wrap}

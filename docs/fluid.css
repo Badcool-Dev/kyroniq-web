@@ -22,7 +22,7 @@ header{background:linear-gradient(180deg,#040919d6,#060d1bbd);border-color:#b3d6
  #navigation .popover a:is(:hover,:focus-visible):before{background:#a1e5ff;box-shadow:0 0 9px 2px #67b9ff9c}
  #navigation .popover a:last-child{border-top:1px solid #d5eeff15;color:#c0ddff}
 }
-.bar .drop .popover, #catalog, #away{
+.bar .drop .popover, #catalog{
  background:radial-gradient(100% 130% at 0% 0%,#72b0fc21,transparent 62%),var(--glass-fill),#081327e8;
  border:1px solid #bfddff38;box-shadow:var(--frost),0 16px 54px #0007;
  -webkit-backdrop-filter:blur(32px) saturate(155%);backdrop-filter:blur(32px) saturate(155%)

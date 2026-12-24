@@ -8,6 +8,7 @@ import { GlassPopupAnchor, GlassPopupSurface, useGlassPopup } from '@/components
 import { GlassAccordion, GlassAccordionList, GlassAccordionItem, GlassAccordionTrigger, GlassAccordionContent, GlassAccordionClose } from '@/components/liquid-glass/glass-accordion'
 
 type Pair = [string,string]
+declare const kySite: { asset: (name:string)=>string }
 declare const lang: 'en' | 'el' | 'bg', mod: number, decision: number
 declare const copy: {items: Pair[], faq: Pair[], modules:string, guard:string, close:string, reset:string}
 declare function chooseModule(index:number):void
@@ -69,7 +70,7 @@ function Provider(){
    className="vendorField" options={options} value={value}
    onValueChange={v=>{if(!v)return;select.value=v;setValue(v);select.dispatchEvent(new Event('change',{bubbles:true}))}}/>
 }
-const moduleNames=['monitor-check','inbox','chart-no-axes-combined','workflow','scan-text','brain-circuit']
+declare const moduleTopics: ReadonlyArray<{icon:string}>
 // Keep the lens, spring and rim light. A moving reflection of nearby
 // dashboard content adds little on these already tinted panels.
 const panelOptics={mirror:0}
@@ -87,7 +88,7 @@ function Panels({modules=false}:{modules?:boolean}){
      {entries.map(([title,text],i)=><GlassAccordionItem key={i} value={String(i)} className="kyItem">
        <GlassAccordionTrigger className="kyTrigger">{title}</GlassAccordionTrigger>
        <GlassAccordionContent className="kyAnswer">
-        <div className="kyTitle">{modules&&<svg aria-hidden><use href={'ui.svg#i-'+moduleNames[i]}/></svg>}<strong>{title}</strong></div>
+        <div className="kyTitle">{modules&&<svg aria-hidden><use href={kySite.asset('ui.svg#i-'+moduleTopics[i].icon)}/></svg>}<strong>{title}</strong></div>
         <p>{text}</p>
         {!modules&&open.includes(String(i))&&<GlassAccordionClose className="closeAnswer" aria-label={copy.close}/>}
        </GlassAccordionContent>

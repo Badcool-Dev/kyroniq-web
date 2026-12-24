@@ -1,257 +1,575 @@
 <!doctype html>
-<html lang="en" class="dark"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KYRONIQ — Your systems. One AI workspace.</title>
-<meta name="description" content="Explore KYRONIQ for IT, finance and operations. Test a human approval, compare local and cloud AI and explore the platform’s security, integrations and deployment options.">
-<link rel="preload" as="image" href="earth.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="latin.woff2">
-<meta name="robots" content="noindex,nofollow"><meta name="author" content="Baljeet Singh — homepage concept">
-<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="kit.css?v=12"><link rel="stylesheet" href="style.css">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="x-dns-prefetch-control" content="off">
-<link rel="stylesheet" href="glass.css"><link rel="stylesheet" href="interactions.css?v=5">
-<link rel="stylesheet" href="showcase.css?v=7"><link rel="stylesheet" href="fluid.css?v=8">
-<script defer src="gsap.min.js"></script><script defer src="pitch.js?v=8"></script><script defer src="app.js?v=14"></script><script defer src="motion.js?v=13"></script><script defer src="showcase.js?v=13"></script>
-<link rel="stylesheet" href="enterprise.css?v=14">
-<link rel="stylesheet" href="liquid.css?v=14">
-<link rel="stylesheet" href="rhythm.css?v=14">
-<script defer src="scenes.js?v=9"></script><script defer src="voice.js?v=14"></script><script defer src="liquid.js?v=14"></script><script defer src="enterprise.js?v=14"></script>
-<script defer src="sections.js?v=14"></script>
-<link rel="stylesheet" href="focus.css?v=14"><script defer src="kit.js?v=13"></script>
-<link rel="stylesheet" href="guides.css?v=14">
-<script defer src="topics.js?v=14"></script>
-<script defer src="guides.js?v=14"></script>
-</head><body>
-<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
-<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></symbol>
-<symbol id="play" viewBox="0 0 24 24"><path d="M7 4.8v14.4L19 12Z" stroke-linejoin="round" fill="currentColor"/></symbol>
-<symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14" stroke-width="3"/></symbol>
-<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
-<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
-<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
-<symbol id="menuIcon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
-</defs></svg>
-<a href="#dashboard" class="skip" data-t="skip"></a>
-<!-- Keep glass snapshots independent of scrolling content. The header, cards
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KYRONIQ — Your systems. One AI workspace.</title>
+    <meta
+      name="description"
+      content="Explore KYRONIQ for IT, finance and operations. Test a human approval, compare local and cloud AI and explore the platform’s security, integrations and deployment options."
+    />
+    <link rel="preload" as="image" href="earth.png" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="latin.woff2" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta data-preview-only name="author" content="Baljeet Singh — homepage concept" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="x-dns-prefetch-control" content="off" />
+
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="kit.css?v=15" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="glass.css" />
+    <link rel="stylesheet" href="interactions.css?v=15" />
+    <link rel="stylesheet" href="showcase.css?v=15" />
+    <link rel="stylesheet" href="fluid.css?v=15" />
+    <link rel="stylesheet" href="enterprise.css?v=15" />
+    <link rel="stylesheet" href="liquid.css?v=15" />
+    <link rel="stylesheet" href="rhythm.css?v=14" />
+    <link rel="stylesheet" href="focus.css?v=15" />
+    <link rel="stylesheet" href="guides.css?v=15" />
+
+    <!-- Keep the data and URL helpers ahead of the deferred interaction scripts. -->
+    <script defer src="gsap.min.js"></script>
+    <script defer src="content.js?v=15"></script>
+    <script defer src="topics.js?v=15"></script>
+    <script defer src="site.js?v=15"></script>
+    <script defer src="app.js?v=15"></script>
+    <script defer src="motion.js?v=13"></script>
+    <script defer src="showcase.js?v=15"></script>
+    <script defer src="scenes.js?v=9"></script>
+    <script defer src="liquid.js?v=15"></script>
+    <script defer src="planner.js?v=15"></script>
+    <script defer src="enterprise.js?v=15"></script>
+    <script defer src="sections.js?v=15"></script>
+    <script defer src="kit.js?v=15"></script>
+    <script defer src="guides.js?v=15"></script>
+  </head>
+  <body>
+    <svg
+      style="position: absolute; width: 0; height: 0"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <symbol id="globe" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.5" />
+          <ellipse cx="12" cy="12" rx="4.3" ry="9.5" />
+          <path d="M2.5 12h19" />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path d="M7 4.8v14.4L19 12Z" stroke-linejoin="round" fill="currentColor" />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14" stroke-width="3" /></symbol>
+        <symbol id="expand" viewBox="0 0 24 24">
+          <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
+        </symbol>
+        <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" /></symbol>
+        <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+        <symbol id="menuIcon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20" /></symbol>
+      </defs>
+    </svg>
+    <a href="#dashboard" class="skip" data-t="skip"></a>
+    <!-- Keep glass snapshots independent of scrolling content. The header, cards
      and panels supply their own local tints, borders and highlights. -->
-<header data-glass-skip><div class="wrap bar">
-<a href="#home" class="brand"><img src="logo.png" alt="KYRONIQ"></a>
-<nav id="navigation">
-<span class="lens" aria-hidden="true"></span>
-<div class="drop"><button class="down" aria-expanded="false" aria-controls="platformLinks"><span data-t="platform"></span></button>
-<div id="platformLinks" class="popover"><a href="#platform" data-t="modules"></a><a href="#workflow" data-t="orchestration"></a><a href="#models">Model Center</a><a href="#hosting" data-t="deployment"></a><a href="#guide-ai-studio" aria-haspopup="dialog">AI Studio</a><a href="#technical" data-v="guides"></a></div></div>
-<div class="drop"><button class="down" aria-expanded="false" aria-controls="solutionLinks"><span data-t="solutions"></span></button>
-<div id="solutionLinks" class="popover"><a href="#solutions" data-scope="0" data-v="teams"></a><a href="#solutions" data-scope="1" data-v="sectors"></a><a href="#workflow" data-t="workflow"></a><a href="#demo" data-v="plan"></a></div></div>
-<a href="#integrations" data-t="integrations"></a>
-<a href="#control" data-t="security"></a><a href="#company" data-t="company"></a>
-<a class="smallOnly" href="#away" data-destination="https://portal.kyroniq.gr" aria-haspopup="dialog" data-t="login"></a>
-</nav>
-<div class="actions">
-<div class="drop"><button class="down lang" aria-expanded="false" aria-controls="locales" aria-label="Language"><svg><use href="#globe"/></svg><span>EN</span></button>
-<div id="locales" class="popover"><button lang="en">English</button><button lang="el">Ελληνικά</button><button lang="bg">Български</button></div></div>
-<a class="login" href="#away" data-destination="https://portal.kyroniq.gr" aria-haspopup="dialog" data-t="login"></a>
-<a class="btn ink" href="#demo" aria-haspopup="dialog"><span class="ctaLong" data-t="demo"></span><span class="ctaShort" data-v="shortDemo"></span></a>
-<button class="smallOnly toggle" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg><use href="#menuIcon"/></svg></button>
-</div></div></header>
-<main id="home" data-glass-skip>
-<section class="hero">
-<div class="intro"><div class="orbit"><img src="earth.png" alt="" fetchpriority="high"></div>
-<div class="sky" aria-hidden="true"><canvas id="stars"></canvas></div>
-<h1><span data-t="heading"></span> <em data-t="accent"></em></h1>
-<p data-t="lead"></p>
-<div class="buttons"><a class="btn blue" href="#demo" data-t="demo" aria-haspopup="dialog"></a><button type="button" class="btn light" id="startTour" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#play"/></svg><span data-t="productTour"></span></button></div>
-<ul class="proof">
-<li><a href="#hosting"><svg aria-hidden="true"><use href="ui.svg#i-cloud"/></svg><span data-t="deploymentProof"></span></a></li>
-<li><a href="#workflow"><svg aria-hidden="true"><use href="ui.svg#i-shield-check"/></svg><span data-t="approvalProof"></span></a></li>
-<li><a href="#control"><svg aria-hidden="true"><use href="ui.svg#i-history"/></svg><span data-t="auditProof"></span></a></li>
-<li><button type="button" id="m365" aria-haspopup="dialog" aria-controls="catalog"><img src="microsoft.svg" alt=""><span data-t="native"></span></button></li>
-</ul>
-</div>
-<figure id="dock">
-<button id="dashboard" aria-haspopup="dialog"><img src="home.jpg" width="1536" height="1024" alt="KYRONIQ Workspace" fetchpriority="high"></button>
-<figcaption><div class="jump9">
- <button id="openHero"><svg aria-hidden="true"><use href="#expand"/></svg><span data-t="enlarge"></span></button>
- <a href="#solutions" data-scope="0"><svg aria-hidden="true"><use href="ui.svg#i-users"/></svg><span data-v="byTeam"></span></a>
- <a href="#technical"><svg aria-hidden="true"><use href="ui.svg#i-file-text"/></svg><span data-v="guides"></span></a>
-</div></figcaption>
-</figure>
-</section>
-<section class="integrations" id="integrations" aria-labelledby="connectTitle">
- <div class="tickerTitle"><h2 id="connectTitle" data-t="connect"></h2></div>
- <div class="trackWindow" id="trackWindow"><div id="logos" class="brandTrack" aria-hidden="true"></div></div>
- <div class="railTools">
-  <button type="button" id="railToggle" aria-controls="logos"><svg aria-hidden="true"><use href="#pause"/></svg></button>
-  <button type="button" id="seeTools" aria-haspopup="dialog"><svg aria-hidden="true"><use href="ui.svg#i-layout-dashboard"/></svg><span data-t="allTools"></span></button>
- </div>
-</section>
-<section class="wrap section demo" id="workflow">
-<div class="desc"><div class="label"><i></i><span data-t="scenario"></span></div>
-<h2 data-t="ask"></h2><p data-t="explain"></p>
-<div class="choices" id="scenarios"></div><p class="finePrint" data-t="practice"></p></div>
-<div class="example"><div class="pipeline" id="pipeline"></div><div id="flow" aria-live="polite"></div></div>
-</section>
-<section id="solutions" class="wide" aria-labelledby="teamHead">
- <div class="wrap section">
-  <div class="label"><i></i><span data-t="solutions"></span></div>
-  <div class="row9"><h2 id="teamHead" data-v="work"></h2><div class="rail9 scope" id="scope" role="group" data-name="solutions"></div></div>
-  <div id="teams" class="teamNav" role="group" aria-labelledby="teamHead"></div>
-  <div class="landscape" id="land">
-   <div id="world" aria-hidden="true"></div>
-   <div class="scenarioCopy">
-    <div id="sceneCopy" aria-live="polite"></div>
-    <div class="contextActions">
-     <a class="btn blue" id="tailored" href="#demo" aria-haspopup="dialog"></a>
-     <button id="sceneShot" class="btn light" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#play"/></svg><span data-v="seeApp"></span></button>
-    </div>
-   </div>
-   <div class="sceneLegend"><span id="sceneTools"></span><span id="sceneModule"></span></div>
-  </div>
-  <div class="afterScene"><span data-v="illustrative"></span><a class="textLink" href="#platform" data-t="modules"></a></div>
- </div>
-</section>
-<section id="platform"><div class="wrap section">
-<div class="label"><i></i><span data-t="platform"></span></div><h2 data-t="inside"></h2>
-<p class="modIntro" data-t="modIntro"></p>
-<div class="tour"><div id="modules"></div><div id="moduleChoices" hidden></div><div class="view">
-<div class="moduleStage"><div class="moduleGlass">
- <button id="enlarge"><img id="screen" draggable="false" alt=""><span class="circle"><svg aria-hidden="true"><use href="#expand"/></svg></span></button>
-</div></div>
-<div id="industry">
- <div class="chapter">
-  <span class="number" aria-hidden="true"><b id="chapterIndex">01</b><span>/</span>06</span>
-  <span class="chapterLine" aria-hidden="true"></span>
-  <span id="roleLabel"></span>
-  <button class="circle" id="prevModule" aria-controls="enlarge useCase"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
-  <button class="circle" id="nextModule" aria-controls="enlarge useCase"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
- </div>
- <p id="useCase" aria-live="polite"></p>
-</div>
-<a id="details" aria-haspopup="dialog"></a></div></div>
-</div></section>
-<section id="trust" class="wrap section" aria-labelledby="trustHead">
- <span class="anchor9" id="control"></span><span class="anchor9" id="hosting"></span><span class="anchor9" id="models"></span>
- <div class="label"><i></i><span data-v="governance"></span></div>
- <div class="row9"><h2 id="trustHead" data-v="rules"></h2><div id="trustNav" role="group" class="rail9" aria-labelledby="trustHead"></div></div>
- <div id="securityPanel" class="split9">
-  <div><h3 data-t="guard"></h3><div id="faqs"></div><div id="securityQuestions" hidden></div><a class="textLink" href="#guide-security" aria-haspopup="dialog" data-t="moreSecurity"></a></div>
-  <div class="slab9" id="trace">
-   <div class="meta9"><svg><use href="ui.svg#i-shield-check"/></svg><span data-v="testRule"></span></div>
-   <div class="rail9" role="group" data-name="testRule" id="traceNav"></div>
-   <div id="log" aria-live="polite"></div>
-  </div>
- </div>
- <div id="deploymentPanel" hidden>
-  <div class="split9">
-   <div><h3 data-t="where"></h3><p data-t="hostIntro"></p><div id="priorities" data-name="where" role="group"></div><div id="deployExample"></div><a class="textLink" href="#guide-deployment" aria-haspopup="dialog" data-v="deploymentGuide"></a></div>
-   <div class="slab9" id="configuration" aria-live="polite"></div>
-  </div>
-  <details class="matrix"><summary data-v="compareBoth"></summary><div id="compareTable"></div></details>
- </div>
- <div id="modelPanel" hidden>
-  <div class="split9">
-   <div><h3 data-v="modelHead"></h3><p data-v="modelText"></p><div id="policies" data-name="modelHead" role="group"></div><a class="textLink" href="#guide-model-center" aria-haspopup="dialog" data-v="catalogue"></a></div>
-   <div class="slab9" id="sim">
-    <div class="meta9"><svg><use href="ui.svg#i-brain-circuit"/></svg><span data-v="simulation"></span></div>
-    <div id="modelLine"></div>
-    <div class="fields9 vendors">
-     <label class="input9"><span data-v="vendor"></span><select id="vendor"><option>OpenAI</option><option>Anthropic</option><option>Google Gemini</option></select></label><div id="providerChoice" hidden></div>
-    </div>
-    <div id="routeExplanation" aria-live="polite"></div>
-    <p class="minor9" data-v="routeNote"></p>
-   </div>
-  </div>
- </div>
-</section>
-<section id="technical" class="wide" aria-labelledby="guidesTitle">
- <div class="wrap section">
-  <div class="label"><i></i><span data-v="guides"></span></div>
-  <div class="row9">
-   <h2 id="guidesTitle" data-v="insideTech"></h2>
-   <div id="guideGroups" class="rail9" role="group" aria-labelledby="guidesTitle"></div>
-  </div>
-  <div id="guideList"></div>
- </div>
-</section>
-<section id="company" class="wrap section" aria-labelledby="behind">
- <div><div class="label"><i></i>dnnZONE</div><h2 id="behind" data-v="companyTitle"></h2><a class="textLink" data-link="company" data-v="meet"></a></div>
- <div><p data-v="companyBody"></p><p data-v="companyBody2"></p><a class="textLink" data-link="contact" data-t="contact"></a></div>
-</section>
-<section class="end"><div class="wrap"><div><h2 data-t="cta"></h2><p data-t="minutes"></p></div><a class="btn blue" href="#demo" aria-haspopup="dialog" data-t="demo"></a></div></section>
-</main>
-<footer class="wrap" data-glass-skip><div><a href="#home" class="brand"><img src="logo.png" alt="KYRONIQ"></a><a href="#solutions" data-t="solutions"></a><a href="#hosting" data-t="deployment"></a><a href="#models">Model Center</a><a href="#technical" data-v="guides"></a><a data-link="legal/privacy-policy" data-t="privacy"></a><a data-link="legal/terms-of-use" data-t="terms"></a></div><div><span>KYRONIQ · dnnZONE</span><span data-t="credit"></span></div></footer>
-<dialog id="guideReader" aria-labelledby="guideTitle">
- <div class="guideHead">
-  <div class="meta9"><svg aria-hidden="true"><use href="ui.svg#i-file-text"/></svg><span data-v="guides"></span><span class="guideSlash">/</span><span id="guideCategory"></span></div>
-  <button type="button" class="circle" id="guideClose"><svg aria-hidden="true"><use href="#x"/></svg></button>
- </div>
- <article id="guideArticle">
-  <h2 id="guideTitle" tabindex="-1"></h2>
-  <p id="guideLead"></p>
-  <div id="guideBody"></div>
-  <div class="guideFoot">
-   <a id="guideSource" class="textLink" target="_blank" rel="noopener noreferrer"><span data-v="readSource"></span> ↗</a>
-   <button id="guideNext" type="button"></button>
-  </div>
- </article>
-</dialog>
-<dialog id="demo" aria-labelledby="demoHead">
- <div class="planner">
-  <div class="planTop"><img src="logo.png" alt="KYRONIQ"><button class="circle" id="dismissDemo"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
-  <div class="planGrid">
-   <div class="intake">
-    <h2 id="demoHead" data-v="plan"></h2><p data-v="invite"></p>
-    <label class="input9"><span data-v="department"></span><select id="demoWho"></select></label>
-    <label class="input9"><span data-v="wherePlan"></span><select id="demoHost"></select></label>
-    <label class="input9"><span data-v="systems"></span><input id="demoSystems" maxlength="160" autocomplete="off"></label>
-    <label class="input9"><span data-v="goal"></span><textarea rows="3" id="demoGoal" maxlength="600" autocomplete="off"></textarea></label>
-   </div>
-   <div class="agenda">
-    <div class="meta9"><svg><use href="ui.svg#i-calendar-days"/></svg><span data-v="agenda"></span></div>
-    <div id="agendaText"></div>
-    <div id="preference">
-     <button type="button" id="pickTime" aria-controls="reels" aria-expanded="false">
-      <svg aria-hidden="true"><use href="ui.svg#i-calendar-days"/></svg>
-      <span><span data-v="wish"></span><b id="wishText"></b></span>
-     </button>
-     <div id="reels" hidden>
-      <div class="drums">
-       <div role="spinbutton" tabindex="0" data-name="dayWheel" aria-valuemin="1" aria-valuemax="180"></div>
-       <div role="spinbutton" tabindex="0" data-name="hourWheel" aria-valuemin="0" aria-valuemax="23"></div>
-       <div role="spinbutton" tabindex="0" data-name="minWheel" aria-valuemin="0" aria-valuemax="45"></div>
+    <header data-glass-skip>
+      <div class="wrap bar">
+        <a href="#home" class="brand"><img src="logo.png" alt="KYRONIQ" /></a>
+        <nav id="navigation">
+          <span class="lens" aria-hidden="true"></span>
+          <div class="drop">
+            <button class="down" aria-expanded="false" aria-controls="platformLinks">
+              <span data-t="platform"></span>
+            </button>
+            <div id="platformLinks" class="popover">
+              <a href="#platform" data-t="modules"></a><a href="#workflow" data-t="orchestration"></a
+              ><a href="#models">Model Center</a><a href="#hosting" data-t="deployment"></a
+              ><a href="#guide-ai-studio" aria-haspopup="dialog">AI Studio</a
+              ><a href="#technical" data-t="guides"></a>
+            </div>
+          </div>
+          <div class="drop">
+            <button class="down" aria-expanded="false" aria-controls="solutionLinks">
+              <span data-t="solutions"></span>
+            </button>
+            <div id="solutionLinks" class="popover">
+              <a href="#solutions" data-scope="0" data-t="teams"></a
+              ><a href="#solutions" data-scope="1" data-t="sectors"></a
+              ><a href="#workflow" data-t="workflow"></a
+              ><a href="#demo" aria-haspopup="dialog" data-t="plan"></a>
+            </div>
+          </div>
+          <a href="#integrations" data-t="integrations"></a>
+          <a href="#control" data-t="security"></a><a href="#company" data-t="company"></a>
+          <a class="smallOnly" data-link="login" href="https://portal.kyroniq.gr/" data-t="login"></a>
+        </nav>
+        <div class="actions">
+          <div class="drop">
+            <button
+              class="down lang"
+              aria-expanded="false"
+              aria-controls="locales"
+              aria-label="Language"
+            >
+              <svg><use href="#globe" /></svg><span>EN</span>
+            </button>
+            <div id="locales" class="popover">
+              <a lang="en" hreflang="en" href="?lang=en">English</a
+              ><a lang="el" hreflang="el" href="?lang=el">Ελληνικά</a
+              ><a lang="bg" hreflang="bg" href="?lang=bg">Български</a>
+            </div>
+          </div>
+          <a class="login" data-link="login" href="https://portal.kyroniq.gr/" data-t="login"></a>
+          <a class="btn ink" data-link="demo" href="https://kyroniq.ai/en-us/demo"
+            ><span class="ctaLong" data-t="demo"></span><span class="ctaShort" data-t="shortDemo"></span
+          ></a>
+          <button
+            class="smallOnly toggle"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="navigation"
+          >
+            <svg><use href="#menuIcon" /></svg>
+          </button>
+        </div>
       </div>
-      <p class="minor9" id="timeNote"></p>
-      <div class="reelFoot"><button type="button" id="clearTime" data-v="clearTime"></button><button type="button" id="setTime" data-v="useTime"></button></div>
-     </div>
-    </div>
-    <div class="share9"><button class="textLink" id="copyBrief" data-v="copy"></button><button class="textLink" id="saveBrief" data-v="save"></button></div>
-    <div id="briefStatus" role="status"></div>
-    <p class="minor9" data-v="noSend"></p>
-    <a class="btn blue" id="continueDemo" rel="noopener noreferrer" target="_blank" data-v="request"></a>
-    <p class="minor9" data-v="followup"></p>
-   </div>
-  </div>
- </div>
-</dialog>
-<dialog id="catalog" aria-labelledby="catalogTitle">
-<div class="catalogInner">
- <div class="viewerHead"><h2 id="catalogTitle" data-t="integrations"></h2><button class="circle" id="closeCatalog"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
- <div class="toolFocus"><div id="toolResult" aria-live="polite"></div>
- <button class="btn blue" id="related"><svg aria-hidden="true"><use href="#play"/></svg><span></span></button></div>
- <div id="toolList"></div>
- <div class="custom"><p data-t="custom"></p><a class="textLink" href="#guide-integrations" aria-haspopup="dialog" data-v="connectorGuide"></a></div>
-</div></dialog>
-<dialog id="preview" aria-labelledby="imageName">
-<div class="viewerHead"><span class="tourMark" aria-hidden="true"></span><span id="imageName" aria-live="polite"></span><button id="zoom" class="circle" aria-pressed="false"><svg><use href="#expand"/></svg></button><button id="closePreview" class="circle" aria-label="Close"><svg><use href="#x"/></svg></button></div>
-<div class="scroller" tabindex="0"><img alt=""></div>
-<div class="reel">
- <p id="slideText"></p>
- <div class="transport"><div id="frames" role="group" data-label="modules"></div><button id="auto" class="circle" aria-pressed="false"><svg aria-hidden="true"><use href="#play"/></svg></button>
- <a id="film" href="#away" data-destination="https://www.youtube.com/watch?v=k31XUEev9B0" aria-haspopup="dialog"><span data-t="video"></span> · 1:17</a></div>
-</div></dialog>
-<dialog id="away" aria-labelledby="targetName" aria-describedby="hint">
-<div class="awayInner"><button type="button" class="circle" id="back"><svg aria-hidden="true"><use href="#x"/></svg></button>
-<div class="label"><i></i><span id="host"></span></div>
-<h2 id="targetName"></h2><p id="hint"></p>
-<div class="options"><a href="#workflow" class="btn blue" data-t="try" id="sample"></a><button type="button" class="btn light" id="stay" data-t="stay"></button><a id="visit" class="btn light" target="_blank" rel="noreferrer noopener"></a></div>
-</div></dialog>
-</body></html>
+    </header>
+    <main id="home" data-glass-skip>
+      <section class="hero">
+        <div class="intro">
+          <div class="orbit"><img src="earth.png" alt="" fetchpriority="high" /></div>
+          <div class="sky" aria-hidden="true"><canvas id="stars"></canvas></div>
+          <h1><span data-t="heading"></span> <em data-t="accent"></em></h1>
+          <p data-t="lead"></p>
+          <div class="buttons">
+            <a class="btn blue" data-link="demo" href="https://kyroniq.ai/en-us/demo" data-t="demo"></a
+            ><button type="button" class="btn light" id="startTour" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#play" /></svg><span data-t="productTour"></span>
+            </button>
+          </div>
+          <ul class="proof">
+            <li>
+              <a href="#hosting"
+                ><svg aria-hidden="true"><use href="ui.svg#i-cloud" /></svg
+                ><span data-t="deploymentProof"></span
+              ></a>
+            </li>
+            <li>
+              <a href="#workflow"
+                ><svg aria-hidden="true"><use href="ui.svg#i-shield-check" /></svg
+                ><span data-t="approvalProof"></span
+              ></a>
+            </li>
+            <li>
+              <a href="#control"
+                ><svg aria-hidden="true"><use href="ui.svg#i-history" /></svg
+                ><span data-t="auditProof"></span
+              ></a>
+            </li>
+            <li>
+              <button type="button" id="m365" aria-haspopup="dialog" aria-controls="catalog">
+                <img src="microsoft.svg" alt="" /><span data-t="native"></span>
+              </button>
+            </li>
+          </ul>
+        </div>
+        <figure id="dock">
+          <button id="dashboard" aria-haspopup="dialog">
+            <img
+              src="home.jpg"
+              width="1536"
+              height="1024"
+              alt="KYRONIQ Workspace"
+              fetchpriority="high"
+            />
+          </button>
+          <figcaption>
+            <div class="jump9">
+              <button id="openHero">
+                <svg aria-hidden="true"><use href="#expand" /></svg><span data-t="enlarge"></span>
+              </button>
+              <a href="#solutions" data-scope="0"
+                ><svg aria-hidden="true"><use href="ui.svg#i-users" /></svg><span data-t="byTeam"></span
+              ></a>
+              <a href="#technical"
+                ><svg aria-hidden="true"><use href="ui.svg#i-file-text" /></svg
+                ><span data-t="guides"></span
+              ></a>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="integrations" id="integrations" aria-labelledby="connectTitle">
+        <div class="tickerTitle"><h2 id="connectTitle" data-t="connect"></h2></div>
+        <div class="trackWindow" id="trackWindow">
+          <div id="logos" class="brandTrack" aria-hidden="true"></div>
+        </div>
+        <div class="railTools">
+          <button type="button" id="railToggle" aria-controls="logos">
+            <svg aria-hidden="true"><use href="#pause" /></svg>
+          </button>
+          <button type="button" id="seeTools" aria-haspopup="dialog">
+            <svg aria-hidden="true"><use href="ui.svg#i-layout-dashboard" /></svg
+            ><span data-t="allTools"></span>
+          </button>
+        </div>
+      </section>
+      <section class="wrap section demo" id="workflow">
+        <div class="desc">
+          <div class="label"><i></i><span data-t="scenario"></span></div>
+          <h2 data-t="ask"></h2>
+          <p data-t="explain"></p>
+          <div class="choices" id="scenarios"></div>
+          <p class="finePrint" data-t="practice"></p>
+        </div>
+        <div class="example">
+          <div class="pipeline" id="pipeline"></div>
+          <div id="flow" aria-live="polite"></div>
+        </div>
+      </section>
+      <section id="solutions" class="wide" aria-labelledby="teamHead">
+        <div class="wrap section">
+          <div class="label"><i></i><span data-t="solutions"></span></div>
+          <div class="row9">
+            <h2 id="teamHead" data-t="work"></h2>
+            <div class="rail9 scope" id="scope" role="group" data-name="solutions"></div>
+          </div>
+          <div id="teams" class="teamNav" role="group" aria-labelledby="teamHead"></div>
+          <div class="landscape" id="land">
+            <div id="world" aria-hidden="true"></div>
+            <div class="scenarioCopy">
+              <div id="sceneCopy" aria-live="polite"></div>
+              <div class="contextActions">
+                <a class="btn blue" id="tailored" href="#demo" aria-haspopup="dialog"></a>
+                <button id="sceneShot" class="btn light" aria-haspopup="dialog">
+                  <svg aria-hidden="true"><use href="#play" /></svg><span data-t="seeApp"></span>
+                </button>
+              </div>
+            </div>
+            <div class="sceneLegend"><span id="sceneTools"></span><span id="sceneModule"></span></div>
+          </div>
+          <div class="afterScene">
+            <span data-t="illustrative"></span><a class="textLink" href="#platform" data-t="modules"></a>
+          </div>
+        </div>
+      </section>
+      <section id="platform">
+        <div class="wrap section">
+          <div class="label"><i></i><span data-t="platform"></span></div>
+          <h2 data-t="inside"></h2>
+          <p class="modIntro" data-t="modIntro"></p>
+          <div class="tour">
+            <div id="modules"></div>
+            <div id="moduleChoices" hidden></div>
+            <div class="view">
+              <div class="moduleStage">
+                <div class="moduleGlass">
+                  <button id="enlarge">
+                    <img id="screen" loading="lazy" decoding="async" draggable="false" alt="" /><span
+                      class="circle"
+                      ><svg aria-hidden="true"><use href="#expand" /></svg
+                    ></span>
+                  </button>
+                </div>
+              </div>
+              <div id="industry">
+                <div class="chapter">
+                  <span class="number" aria-hidden="true"
+                    ><b id="chapterIndex">01</b><span>/</span>06</span
+                  >
+                  <span class="chapterLine" aria-hidden="true"></span>
+                  <span id="roleLabel"></span>
+                  <button class="circle" id="prevModule" aria-controls="enlarge useCase">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" /></svg>
+                  </button>
+                  <button class="circle" id="nextModule" aria-controls="enlarge useCase">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" /></svg>
+                  </button>
+                </div>
+                <p id="useCase" aria-live="polite"></p>
+              </div>
+              <a id="details" aria-haspopup="dialog"></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="trust" class="wrap section" aria-labelledby="trustHead">
+        <span class="anchor9" id="control"></span><span class="anchor9" id="hosting"></span
+        ><span class="anchor9" id="models"></span>
+        <div class="label"><i></i><span data-t="governance"></span></div>
+        <div class="row9">
+          <h2 id="trustHead" data-t="rules"></h2>
+          <div id="trustNav" role="group" class="rail9" aria-labelledby="trustHead"></div>
+        </div>
+        <div id="securityPanel" class="split9">
+          <div>
+            <h3 data-t="guard"></h3>
+            <div id="faqs"></div>
+            <div id="securityQuestions" hidden></div>
+            <a class="textLink" href="#guide-security" aria-haspopup="dialog" data-t="moreSecurity"></a>
+          </div>
+          <div class="slab9" id="trace">
+            <div class="meta9">
+              <svg><use href="ui.svg#i-shield-check" /></svg><span data-t="testRule"></span>
+            </div>
+            <div class="rail9" role="group" data-name="testRule" id="traceNav"></div>
+            <div id="log" aria-live="polite"></div>
+          </div>
+        </div>
+        <div id="deploymentPanel" hidden>
+          <div class="split9">
+            <div>
+              <h3 data-t="where"></h3>
+              <p data-t="hostIntro"></p>
+              <div id="priorities" data-name="where" role="group"></div>
+              <div id="deployExample"></div>
+              <a
+                class="textLink"
+                href="#guide-deployment"
+                aria-haspopup="dialog"
+                data-t="deploymentGuide"
+              ></a>
+            </div>
+            <div class="slab9" id="configuration" aria-live="polite"></div>
+          </div>
+          <details class="matrix">
+            <summary data-t="compareBoth"></summary>
+            <div id="compareTable"></div>
+          </details>
+        </div>
+        <div id="modelPanel" hidden>
+          <div class="split9">
+            <div>
+              <h3 data-t="modelHead"></h3>
+              <p data-t="modelText"></p>
+              <div id="policies" data-name="modelHead" role="group"></div>
+              <a
+                class="textLink"
+                href="#guide-model-center"
+                aria-haspopup="dialog"
+                data-t="catalogue"
+              ></a>
+            </div>
+            <div class="slab9" id="sim">
+              <div class="meta9">
+                <svg><use href="ui.svg#i-brain-circuit" /></svg><span data-t="simulation"></span>
+              </div>
+              <div id="modelLine"></div>
+              <div class="fields9 vendors">
+                <label class="input9"
+                  ><span data-t="vendor"></span
+                  ><select id="vendor">
+                    <option>OpenAI</option>
+                    <option>Anthropic</option>
+                    <option>Google Gemini</option>
+                  </select></label
+                >
+                <div id="providerChoice" hidden></div>
+              </div>
+              <div id="routeExplanation" aria-live="polite"></div>
+              <p class="minor9" data-t="routeNote"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="technical" class="wide" aria-labelledby="guidesTitle">
+        <div class="wrap section">
+          <div class="label"><i></i><span data-t="guides"></span></div>
+          <div class="row9">
+            <h2 id="guidesTitle" data-t="insideTech"></h2>
+            <div id="guideGroups" class="rail9" role="group" aria-labelledby="guidesTitle"></div>
+          </div>
+          <div id="guideList"></div>
+        </div>
+      </section>
+      <section id="company" class="wrap section" aria-labelledby="behind">
+        <div>
+          <div class="label"><i></i>dnnZONE</div>
+          <h2 id="behind" data-t="companyTitle"></h2>
+          <a class="textLink" data-link="company" data-t="meet"></a>
+        </div>
+        <div>
+          <p data-t="companyBody"></p>
+          <p data-t="companyBody2"></p>
+          <a class="textLink" data-link="contact" data-t="contact"></a>
+        </div>
+      </section>
+      <section class="end">
+        <div class="wrap">
+          <div>
+            <h2 data-t="cta"></h2>
+            <p data-t="minutes"></p>
+          </div>
+          <a class="btn blue" href="https://kyroniq.ai/en-us/demo" data-link="demo" data-t="demo"></a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap" data-glass-skip>
+      <div>
+        <a href="#home" class="brand"><img src="logo.png" alt="KYRONIQ" /></a
+        ><a href="#solutions" data-t="solutions"></a><a href="#hosting" data-t="deployment"></a
+        ><a href="#models">Model Center</a><a href="#technical" data-t="guides"></a
+        ><a data-link="privacy" data-t="privacy"></a><a data-link="terms" data-t="terms"></a
+        ><a data-link="cookies" data-t="cookies"></a>
+      </div>
+      <div><span>KYRONIQ · dnnZONE</span><span data-preview-only data-t="credit"></span></div>
+    </footer>
+    <dialog id="guideReader" aria-labelledby="guideTitle">
+      <div class="guideHead">
+        <div class="meta9">
+          <svg aria-hidden="true"><use href="ui.svg#i-file-text" /></svg><span data-t="guides"></span
+          ><span class="guideSlash">/</span><span id="guideCategory"></span>
+        </div>
+        <button type="button" class="circle" id="guideClose">
+          <svg aria-hidden="true"><use href="#x" /></svg>
+        </button>
+      </div>
+      <article id="guideArticle">
+        <h2 id="guideTitle" tabindex="-1"></h2>
+        <p id="guideLead"></p>
+        <div id="guideBody"></div>
+        <div class="guideFoot">
+          <a id="guideSource" class="textLink" target="_blank" rel="noopener noreferrer"
+            ><span data-t="readSource"></span> ↗</a
+          >
+          <button id="guideNext" type="button"></button>
+        </div>
+      </article>
+    </dialog>
+    <dialog id="demo" aria-labelledby="demoHead">
+      <div class="planner">
+        <div class="planTop">
+          <img src="logo.png" alt="KYRONIQ" /><button class="circle" id="dismissDemo">
+            <svg aria-hidden="true"><use href="#x" /></svg>
+          </button>
+        </div>
+        <div class="planGrid">
+          <div class="intake">
+            <h2 id="demoHead" data-t="plan"></h2>
+            <p data-t="invite"></p>
+            <label class="input9"
+              ><span data-t="department"></span
+              ><select id="demoWho"></select
+            ></label>
+            <label class="input9"
+              ><span data-t="wherePlan"></span
+              ><select id="demoHost"></select
+            ></label>
+            <label class="input9"
+              ><span data-t="systems"></span><input id="demoSystems" maxlength="160" autocomplete="off"
+            /></label>
+            <label class="input9"
+              ><span data-t="goal"></span
+              ><textarea rows="3" id="demoGoal" maxlength="600" autocomplete="off"></textarea>
+            </label>
+          </div>
+          <div class="agenda">
+            <div class="meta9">
+              <svg><use href="ui.svg#i-calendar-days" /></svg><span data-t="agenda"></span>
+            </div>
+            <div id="agendaText"></div>
+            <div id="preference">
+              <button type="button" id="pickTime" aria-controls="reels" aria-expanded="false">
+                <svg aria-hidden="true"><use href="ui.svg#i-calendar-days" /></svg>
+                <span><span data-t="wish"></span><b id="wishText"></b></span>
+              </button>
+              <div id="reels" hidden>
+                <div class="drums">
+                  <div
+                    role="spinbutton"
+                    tabindex="0"
+                    data-name="dayWheel"
+                    aria-valuemin="1"
+                    aria-valuemax="180"
+                  ></div>
+                  <div
+                    role="spinbutton"
+                    tabindex="0"
+                    data-name="hourWheel"
+                    aria-valuemin="0"
+                    aria-valuemax="23"
+                  ></div>
+                  <div
+                    role="spinbutton"
+                    tabindex="0"
+                    data-name="minWheel"
+                    aria-valuemin="0"
+                    aria-valuemax="45"
+                  ></div>
+                </div>
+                <p class="minor9" id="timeNote"></p>
+                <div class="reelFoot">
+                  <button type="button" id="clearTime" data-t="clearTime"></button
+                  ><button type="button" id="setTime" data-t="useTime"></button>
+                </div>
+              </div>
+            </div>
+            <div class="share9">
+              <button class="textLink" id="copyBrief" data-t="copy"></button
+              ><button class="textLink" id="saveBrief" data-t="save"></button>
+            </div>
+            <div id="briefStatus" role="status"></div>
+            <p class="minor9" data-t="noSend"></p>
+            <a
+              class="btn blue"
+              id="continueDemo"
+              data-link="demo"
+              rel="noopener noreferrer"
+              target="_blank"
+              data-t="request"
+            ></a>
+            <p class="minor9" data-t="followup"></p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="catalog" aria-labelledby="catalogTitle">
+      <div class="catalogInner">
+        <div class="viewerHead">
+          <h2 id="catalogTitle" data-t="integrations"></h2>
+          <button class="circle" id="closeCatalog">
+            <svg aria-hidden="true"><use href="#x" /></svg>
+          </button>
+        </div>
+        <div class="toolFocus">
+          <div id="toolResult" aria-live="polite"></div>
+          <button class="btn blue" id="related">
+            <svg aria-hidden="true"><use href="#play" /></svg><span></span>
+          </button>
+        </div>
+        <div id="toolList"></div>
+        <div class="custom">
+          <p data-t="custom"></p>
+          <a
+            class="textLink"
+            href="#guide-integrations"
+            aria-haspopup="dialog"
+            data-t="connectorGuide"
+          ></a>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="preview" aria-labelledby="imageName">
+      <div class="viewerHead">
+        <span class="tourMark" aria-hidden="true"></span><span id="imageName" aria-live="polite"></span
+        ><button id="zoom" class="circle" aria-pressed="false">
+          <svg><use href="#expand" /></svg></button
+        ><button id="closePreview" class="circle" aria-label="Close">
+          <svg><use href="#x" /></svg>
+        </button>
+      </div>
+      <div class="scroller" tabindex="0"><img alt="" /></div>
+      <div class="reel">
+        <p id="slideText"></p>
+        <div class="transport">
+          <div id="frames" role="group" data-label="modules"></div>
+          <button id="auto" class="circle" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#play" /></svg>
+          </button>
+          <a id="film" data-link="film" target="_blank" rel="noopener noreferrer"
+            ><span data-t="video"></span> · 1:17</a
+          >
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -90,7 +90,7 @@ const guideTopics = [
     ]
   },
   {
-    id: 'it-administrator', group: 1, icon: 'monitor-check',
+    id: 'it-administrator', group: 1, icon: 'monitor-check', image: 'it-home.jpg',
     path: 'modules/it-administrator', greek: 'modules/it-administrator',
     en: [
       ["AI IT Administrator","Trace a ticket across identity, VPN and servers before approving a fix."],
@@ -112,7 +112,7 @@ const guideTopics = [
     ]
   },
   {
-    id: 'personal-assistant', group: 1, icon: 'inbox',
+    id: 'personal-assistant', group: 1, icon: 'inbox', image: 'home.jpg',
     path: 'modules/personal-assistant', greek: 'modules/prosopikos-voithos',
     en: [
       ["Personal AI Assistant","Prepare a meeting brief using the employee’s Microsoft 365 access."],
@@ -134,7 +134,7 @@ const guideTopics = [
     ]
   },
   {
-    id: 'business-intelligence', group: 1, icon: 'chart-no-axes-combined',
+    id: 'business-intelligence', group: 1, icon: 'chart-no-axes-combined', image: 'bi-exec.jpg',
     path: 'modules/business-intelligence', greek: 'modules/business-intelligence',
     en: [
       ["BI & Dashboard Studio","Turn an ERP question into a report that respects row-level access."],
@@ -156,7 +156,7 @@ const guideTopics = [
     ]
   },
   {
-    id: 'workflows-approvals', group: 1, icon: 'workflow',
+    id: 'workflows-approvals', group: 1, icon: 'workflow', image: 'wfb-steps.jpg',
     path: 'modules/workflows-approvals', greek: 'modules/roes-egkriseis',
     en: [
       ["Workflows & Approvals","Route leave, expenses and purchases to the right manager or delegate."],
@@ -178,7 +178,7 @@ const guideTopics = [
     ]
   },
   {
-    id: 'document-intelligence', group: 1, icon: 'scan-text',
+    id: 'document-intelligence', group: 1, icon: 'scan-text', image: 'doc-ocr.jpg',
     path: 'modules/document-intelligence', greek: 'modules/document-intelligence',
     en: [
       ["Document Intelligence","Read scanned documents, verify extracted tables and trace answers to sources."],
@@ -200,7 +200,7 @@ const guideTopics = [
     ]
   },
   {
-    id: 'orchestrator', group: 1, icon: 'brain-circuit',
+    id: 'orchestrator', group: 1, icon: 'brain-circuit', image: 'usage.jpg',
     path: 'modules/orchestrator', greek: 'modules/orchestrator',
     en: [
       ["AI Orchestrator","See how the platform chooses a model, tools and approval path for each request."],
@@ -294,3 +294,5 @@ const guideTopics = [
     ]
   }
 ]
+
+if (typeof module !== "undefined") module.exports = guideTopics

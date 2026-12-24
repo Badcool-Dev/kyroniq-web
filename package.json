@@ -2,7 +2,11 @@
   "name": "kyroniq-concept-controls",
   "private": true,
   "scripts": {
-    "build": "tailwindcss -i utilities.css -o docs/kit.css --minify && node build.mjs"
+    "build": "tailwindcss -i utilities.css -o docs/kit.css --minify && node build.mjs",
+    "test": "node --test test/*.test.cjs",
+    "check": "tsc --noEmit && npm test",
+    "stage": "node scripts/handoff.cjs --stage",
+    "handoff": "npm run build && npm run check && node scripts/handoff.cjs --handoff"
   },
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.13",
@@ -15,6 +19,9 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "esbuild": "^0.27.0",
+    "fflate": "0.8.2",
+    "jsdom": "26.1.0",
+    "prettier": "3.6.2",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.9.0"
   }
