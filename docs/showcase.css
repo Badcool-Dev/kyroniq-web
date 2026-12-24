@@ -1,12 +1,137 @@
-/* Hero and workspace */
-:root{--surface-edge:#b5d8ff27;--secondary:#b3c2d8}
-.intro{padding:clamp(54px,4.7vw,87px) 2.5% clamp(81px,7vw,122px)}
-.sky{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
-.sky canvas{display:block;width:100%;height:100%}
-.intro h1{font-size:clamp(3rem,5.25vw,6.1rem);letter-spacing:-.063em;font-weight:555}
-.intro h1 em{background-image:linear-gradient(108deg,#ddf4ff 1%,#86c6ff 34%,#709fff 66%,#b1a9ff 94%)}
-.intro p{font-size:clamp(1.09rem,1.39vw,1.3rem);max-width:35em;line-height:1.55;margin-top:22px}
-.intro .buttons{margin-top:27px}
+/* The headline stays on two lines in every language. Leave room below
+   the proof points for the horizon even on a short laptop screen. */
+.intro {
+  position: relative;
+  text-align: center;
+  --horizon: clamp(40px, 3.2vw, 72px);
+  padding: clamp(42px, 6.1vh, 84px) 3% clamp(88px, 7.4vw, 128px);
+  background: radial-gradient(ellipse 66% 49% at 50% 51%, #10449e1a, transparent);
+}
+/* The horizon in the original image sits 3.2% of its width above the dock.
+   Offset the artwork on ultrawide displays to keep it behind the light trails. */
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + max(0px, 3.2vw - var(--horizon)));
+  width: max(100%, 1230px);
+  transform: translate(-50%,-52%);
+  z-index: -1;
+  mask-image: linear-gradient(transparent, #000 22%, #000 66%, transparent);
+  pointer-events: none;
+}
+.orbit img { width: 100%; display: block; }
+.intro h1 {
+  font-size: clamp(3.75rem, min(6.7vw, 10.7vh), 7rem);
+  font-weight: 565;
+  line-height: 1.035;
+  letter-spacing: -.058em;
+  text-wrap: balance;
+}
+.intro h1 em {
+  display: block;
+  width: fit-content;
+  margin: 0 auto -.12em;
+  padding: 0 .065em .12em;
+  color: #87c6ff;
+  font-style: normal;
+  background: linear-gradient(108deg, #cdf4ff 1%, #81cbff 28%, #589cff 57%, #7c98ff 78%, #b4afff);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (forced-colors: active) {
+  .intro h1 em { -webkit-text-fill-color: currentColor; }
+}
+.intro p {
+  margin: clamp(17px, 2.4vh, 26px) auto 0;
+  max-width: 35em;
+  font-size: clamp(1.09rem, 1.39vw, 1.3rem);
+  line-height: 1.55;
+  letter-spacing: -.02em;
+  color: #c1cee4;
+  text-wrap: balance;
+}
+.intro .buttons { margin-top: clamp(22px, 3vh, 30px); }
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.sky canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse 32% 43% at -5% 56%, #075fff26, transparent),
+    radial-gradient(ellipse 32% 42% at 105% 57%, #5342fd26, transparent);
+}
+.sunrise {
+  position: absolute;
+  left: 23%;
+  width: 54%;
+  bottom: var(--horizon);
+  height: 110px;
+  margin-bottom: -55px;
+  background:
+    radial-gradient(ellipse 42% 2% at center, #ebffffc9, transparent),
+    radial-gradient(ellipse 30% 11% at center, #78dfff99, transparent),
+    radial-gradient(ellipse 50% 50% at center, #146bff52, transparent);
+}
+.skySignal {
+  position:absolute;
+  left:0;
+  top:-1px;
+  width:clamp(32px, 4vw, 80px);
+  height:2px;
+  opacity:0;
+  transform-origin:100% center;
+  background:linear-gradient(to right, transparent, currentColor 92%, white);
+  border-radius:100%;
+}
+.skySignal::after {
+  content:"";
+  position:absolute;
+  right:0;
+  top:-1px;
+  width:4px;
+  height:4px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 5px 1px currentColor, 0 0 15px 3px currentColor;
+}
+.skyToggle {
+  position:absolute;
+  bottom:20px;
+  right:3.5%;
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#0611238a;
+  border:1px solid #bbdaff38;
+  color:#bedbff;
+  box-shadow:inset 0 1px 3px #a4d3ff24;
+}
+.skyToggle:hover, .skyToggle:focus-visible { background:#173157; border-color:#a5d6ff80; }
+.skyToggle svg { width:16px; height:16px; }
+@media(max-width:840px) {
+  .intro { padding:48px 4% 88px; }
+  .intro h1 { font-size:clamp(2rem, 11.6vw, 4.25rem); }
+  .intro:lang(el) h1, .intro:lang(bg) h1 { font-size:clamp(1.85rem, 9.5vw, 4rem); }
+  .intro p { max-width:32em; }
+}
+@media(max-width:575px) {
+  .intro { padding-top:42px; }
+  .intro h1 { line-height:1.09; letter-spacing:-.059em; }
+  .intro p { margin-top:18px; font-size:1rem; text-wrap:pretty; }
+  .skyToggle { bottom:7px; right:3%; }
+}
+@media(min-width:981px) and (max-height:750px) {
+  .intro { padding-top:39px; padding-bottom:max(90px, calc(var(--horizon) + 32px)); }
+  .intro .proof { margin-top:22px; }
+}
 .proof{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px clamp(18px,2.1vw,36px);padding:0;margin:29px auto 0;color:#c4d2e8;font-size:.905rem;letter-spacing:-.012em;list-style:none}
 .proof li{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .proof svg,.proof img{height:17px;width:17px;color:#90bfff;filter:drop-shadow(0 0 6px #3f94ff4f)}
@@ -30,33 +155,23 @@
  html:not([lang=en]) .bar .brand img{width:122px}
  html:not([lang=en]) #navigation .down,html:not([lang=en]) #navigation>a:not(.smallOnly){padding-inline:6px}
 }
-@media(min-width:841px){
- html:not([lang=en]) .intro h1{font-size:clamp(2.6rem,4.3vw,5.3rem)}
-}
 @media(max-width:1100px){
  .proof{gap:12px 19px;font-size:.85rem}
  #dock{width:89%}
  #dashboard{max-height:40vw}
 }
+@media(min-width:841px) and (max-width:980px) {
+ .intro { padding-bottom:106px; }
+}
 @media(max-width:840px){
- .intro{padding:46px 4% 81px}
- .intro h1{font-size:clamp(2.5rem,8vw,4.2rem)}
- html:not([lang=en]) .intro h1{font-size:clamp(2rem,6.8vw,3.8rem)}
- .intro p{max-width:32em}
  .proof{display:grid;grid-template-columns:repeat(2,auto);width:fit-content;text-align:left;gap:11px 26px}
  #dock{width:91%}
  #dashboard{max-height:48vw}
 }
 @media(max-width:575px){
- .intro{padding:42px 4% 64px}
- .intro h1{font-size:10vw;line-height:1.09;letter-spacing:-.059em}
- .intro h1 em{font-size:.96em}
- html:not([lang=en]) .intro h1{font-size:8.25vw}
- .intro p{margin-top:18px;font-size:1rem;text-wrap:pretty}
  .proof{margin-top:23px;gap:10px 18px;font-size:.82rem}
  .proof li{gap:6px;white-space:normal;line-height:1.25}
  .proof svg,.proof img{height:16px;width:16px}
- .intro .buttons{margin-top:22px}
  html:not([lang=en]) .proof{gap:12px 10px}
  #dock{width:94%}
  #dashboard{max-height:none;mask-image:linear-gradient(black 66%,#0009 84%,transparent)}
@@ -198,6 +313,5 @@ svg.filled{stroke:none;fill:currentColor}
 @media(max-width:420px){
  .proof{gap:12px 10px}
  .proof li{font-size:.79rem}
- .intro{padding-bottom:71px}
 }
 @media(max-width:360px){.proof li{font-size:.77rem}}

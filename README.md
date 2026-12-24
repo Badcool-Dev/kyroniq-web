@@ -1,4 +1,4 @@
-# KYRONIQ · Homepage concept V15
+# KYRONIQ · Homepage concept V16
 
 [Open the website](https://badcool-dev.github.io/kyroniq-web/)
 
@@ -19,7 +19,7 @@ Use Node.js 24 and run `npm ci` once. The server only needs to serve static file
 | `npm run build` | Rebuilds the glass controls, styles and notices in `docs/` |
 | `npm run check` | Checks TypeScript and runs offline DOM tests of the preview and packaged pages |
 | `npm run stage` | Generates the three test pages in `out/staging/` using the current bundles |
-| `npm run handoff` | Rebuilds, checks and packages `out/KYRONIQ-V15.zip` with staging and production builds |
+| `npm run handoff` | Rebuilds, checks and packages `out/KYRONIQ-V16.zip` with staging and production builds |
 
 Use the [migration guide](MIGRATION.md) for staging, exact routes, acceptance checks and rollback. The build never uploads files. The archive is generated from current inputs so earlier assets on disk stay out of subsequent releases.
 
@@ -30,6 +30,7 @@ Use the [migration guide](MIGRATION.md) for staging, exact routes, acceptance ch
 | `docs/index.html` | Page structure, stylesheet cascade and deferred script order |
 | `docs/site.js` | Language selection, URLs, translated text bindings and asset paths |
 | `docs/content.js` | Homepage copy for all three languages |
+| `docs/horizon.js` | Star field, light paths and motion preferences |
 | `docs/topics.js`, `docs/guides.js` | Technical content, module images, official sources and the detail reader |
 | `docs/app.js`, `docs/showcase.js` | Navigation, approvals, product tour and integration explorer |
 | `docs/enterprise.js`, `docs/planner.js` | Solution examples, enterprise controls and the local demo brief |

@@ -18,6 +18,15 @@ const bundle = assets()
 const staging = overlay(bundle)
 const production = overlay(bundle, true)
 const origin = 'https://staging.invalid/nested/'
+function checkHeadlines(doc, lang) {
+  const { heading, accent, platformTitle } = copy[lang]
+  const headline = heading + ' ' + accent
+  assert.equal(doc.querySelector('h1').textContent, headline)
+  assert.equal(doc.querySelector('h1 em').textContent, accent)
+  assert.equal(doc.title, 'KYRONIQ — ' + headline)
+  assert.equal(doc.querySelector('#platform h2').textContent, platformTitle)
+  assert.notEqual(headline, platformTitle)
+}
 const read = (files, name) => {
   assert.ok(Object.hasOwn(files, name), 'Missing asset ' + name)
   return Buffer.from(files[name]).toString('utf8')
@@ -138,6 +147,8 @@ for (const { lang, folder, demo, platform } of locales) {
       const $ = (s) => doc.querySelector(s)
       const live = files === production
       assert.equal(doc.documentElement.lang, lang)
+      checkHeadlines(doc, lang)
+      if (live) assert.equal($('meta[property="og:title"]').content, doc.title)
       assert.equal($('meta[name=robots]').content, live ? 'index,follow' : 'noindex,nofollow')
       assert.equal(Boolean($('[data-preview-only]')), !live)
       assert.equal(
@@ -249,6 +260,7 @@ test('preview remembers the language, preserves deep links and retains credit', 
   for (const lang of ['bg', 'en', 'el']) {
     $('#locales [lang=' + lang + ']').click()
     assert.equal(doc.documentElement.lang, lang)
+    checkHeadlines(doc, lang)
     assert.equal(w.location.search, '?lang=' + lang)
     assert.equal(w.location.hash, '#technical')
     assert.match($('footer').textContent, /Baljeet Singh/)

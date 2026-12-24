@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>KYRONIQ — Your systems. One AI workspace.</title>
+    <title>KYRONIQ — Intelligence that answers to you.</title>
     <meta
       name="description"
       content="Explore KYRONIQ for IT, finance and operations. Test a human approval, compare local and cloud AI and explore the platform’s security, integrations and deployment options."
@@ -17,10 +17,10 @@
 
     <link rel="stylesheet" href="fonts.css" />
     <link rel="stylesheet" href="kit.css?v=15" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=16" />
     <link rel="stylesheet" href="glass.css" />
-    <link rel="stylesheet" href="interactions.css?v=15" />
-    <link rel="stylesheet" href="showcase.css?v=15" />
+    <link rel="stylesheet" href="interactions.css?v=16" />
+    <link rel="stylesheet" href="showcase.css?v=16" />
     <link rel="stylesheet" href="fluid.css?v=15" />
     <link rel="stylesheet" href="enterprise.css?v=15" />
     <link rel="stylesheet" href="liquid.css?v=15" />
@@ -30,12 +30,13 @@
 
     <!-- Keep the data and URL helpers ahead of the deferred interaction scripts. -->
     <script defer src="gsap.min.js"></script>
-    <script defer src="content.js?v=15"></script>
+    <script defer src="content.js?v=16"></script>
     <script defer src="topics.js?v=15"></script>
     <script defer src="site.js?v=15"></script>
     <script defer src="app.js?v=15"></script>
     <script defer src="motion.js?v=13"></script>
-    <script defer src="showcase.js?v=15"></script>
+    <script defer src="showcase.js?v=16"></script>
+    <script defer src="horizon.js?v=16"></script>
     <script defer src="scenes.js?v=9"></script>
     <script defer src="liquid.js?v=15"></script>
     <script defer src="planner.js?v=15"></script>
@@ -137,7 +138,10 @@
       <section class="hero">
         <div class="intro">
           <div class="orbit"><img src="earth.png" alt="" fetchpriority="high" /></div>
-          <div class="sky" aria-hidden="true"><canvas id="stars"></canvas></div>
+          <div class="sky" aria-hidden="true">
+            <canvas id="stars"></canvas>
+            <div class="sunrise"></div>
+          </div>
           <h1><span data-t="heading"></span> <em data-t="accent"></em></h1>
           <p data-t="lead"></p>
           <div class="buttons">
@@ -171,6 +175,9 @@
               </button>
             </li>
           </ul>
+          <button type="button" class="skyToggle" hidden>
+            <svg aria-hidden="true"><use href="#pause" /></svg>
+          </button>
         </div>
         <figure id="dock">
           <button id="dashboard" aria-haspopup="dialog">
@@ -255,7 +262,7 @@
       <section id="platform">
         <div class="wrap section">
           <div class="label"><i></i><span data-t="platform"></span></div>
-          <h2 data-t="inside"></h2>
+          <h2 data-t="platformTitle"></h2>
           <p class="modIntro" data-t="modIntro"></p>
           <div class="tour">
             <div id="modules"></div>

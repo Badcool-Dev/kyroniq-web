@@ -70,9 +70,6 @@ nav .down:after{transition:transform .32s var(--ease)}
 .btn:focus-visible,.circle:focus-visible{outline:2px solid #c1e3ff;outline-offset:4px}
 .splash{position:absolute;pointer-events:none;border-radius:50%;aspect-ratio:1;z-index:-1;box-shadow:inset 0 0 20px #e6f4ff44;outline:1px solid #e6f4ff66;background:radial-gradient(circle,#fff1 10%,#cbeaff44 85%,#fff5)}
 /* Hero */
-.intro{padding-top:clamp(58px,5.25vw,96px)}
-.intro h1{letter-spacing:-.064em}
-.intro p{max-width:36em}
 .buttons .btn{min-height:52px;padding-inline:25px}
 .buttons .btn.light{gap:10px}
 .buttons .btn.light svg{width:16px;height:16px;filter:drop-shadow(0 1px 6px #accfff59)}
@@ -120,7 +117,7 @@ details[open] summary:after{transform:rotate(180deg);background-size:100% 1.5px,
  details[open]::details-content{block-size:auto;opacity:1}
 }
 @media(max-width:575px){
- .bar{width:91%}.intro{padding-top:43px}.buttons .btn{min-height:48px;font-size:.9rem;padding-inline:17px}
+ .bar{width:91%}.buttons .btn{min-height:48px;font-size:.9rem;padding-inline:17px}
  .buttons .btn.light{gap:6px}
  #workflow .example{align-items:start;min-height:0}
  .choices button{padding-inline:6px;min-height:44px}
