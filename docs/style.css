@@ -6,7 +6,7 @@ button{text-align:inherit}button:active,.btn:active{transform:scale(.975)}a:hove
 :focus-visible{outline:2px solid #80c4ff;outline-offset:3px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .skip{position:absolute;z-index:100;top:-150px;background:#102e65;padding:10px}.skip:focus{top:0}
-.wrap{width:min(88%,1240px);margin:auto}header{position:sticky;top:0;background:rgba(3,7,17,.88);border-bottom:1px solid #ffffff14;backdrop-filter:blur(20px);z-index:10}
+.wrap{width:min(88%,1240px);margin:auto}header{position:sticky;top:0;z-index:10}
 .bar,.brand,nav,.actions,.down,.buttons,.btn,.label,.logos,.logos span,.circle,.end .wrap,footer div,.choices button{display:flex;align-items:center}
 .bar{width:min(90%,1360px);height:78px;justify-content:space-between;font-size:.925rem;font-weight:490;gap:25px;color:#cad3e2}
 .brand img{width:164px;display:block}nav,.actions{gap:clamp(22px,2.4vw,40px)}.actions{gap:24px}.smallOnly{display:none}

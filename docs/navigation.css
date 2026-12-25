@@ -1,3 +1,14 @@
+/* Keep the tint on the glass itself so the logo, text and CTA stay crisp. */
+header {
+  background:linear-gradient(180deg,#02050cf5,#030812eb);
+  border-bottom:1px solid #aacfff15;
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+@media(min-width:981px) {
+  header #navigation { -webkit-backdrop-filter:none; backdrop-filter:none }
+}
+
 /* One toolbar, one popup. Keep the native links until the desktop kit mounts. */
 #primaryNav:empty, #navigation[data-enhanced] > :not(#primaryNav) { display:none }
 header #navigation[data-enhanced] { padding:0; border:0; background:none; box-shadow:none }
@@ -11,9 +22,12 @@ header #navigation[data-enhanced] { padding:0; border:0; background:none; box-sh
   padding:4px;
   height:48px;
   color:#e0eafe;
-  background:linear-gradient(167deg,#c7e4ff17,transparent 58%,#539fff10),#14233b;
-  box-shadow:inset 0 1px 1px #e6f4ff55,inset 0 -1px 1px #8acbff36,
-    inset 0 0 0 1px #cee8ff24,0 6px 24px #01081755;
+  border:0;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  background:linear-gradient(167deg,#c7e4ff0e,transparent 58%,#539fff09),#0b1526;
+  box-shadow:inset 0 1px 1px #e6f4ff40,inset 0 -1px 1px #8acbff29,
+    inset 0 0 0 1px #cee8ff1c,0 6px 24px #01081755;
 }
 #navigation .navOption {
   position:relative;
@@ -52,10 +66,10 @@ header #navigation[data-enhanced] { padding:0; border:0; background:none; box-sh
   border-radius:inherit;
   opacity:0;
   transition:opacity .16s ease;
-  background:radial-gradient(ellipse 66% 30% at 36% 0%, #efffff88,transparent),
-    radial-gradient(ellipse 80% 47% at 72% 112%,#85d5ff9c,transparent),
-    linear-gradient(150deg,#96ceff55,#599cff39 56%,#8acfff4f);
-  box-shadow:inset 0 1px 1px #f4fcffb5,inset 0 -1px 2px #98ceff9e,
+  background:radial-gradient(ellipse 66% 30% at 36% 0%, #efffff72,transparent),
+    radial-gradient(ellipse 80% 47% at 72% 112%,#85d5ff78,transparent),
+    linear-gradient(150deg,#96ceff45,#599cff2a 56%,#8acfff40);
+  box-shadow:inset 0 1px 1px #f4fcff96,inset 0 -1px 2px #98ceff78,
     inset 0 0 0 1px #c7e6ff47,inset 0 0 9px #8bc7ff46,0 3px 8px #030e2438;
 }
 #primaryLinks {
@@ -63,7 +77,7 @@ header #navigation[data-enhanced] { padding:0; border:0; background:none; box-sh
   position:absolute;
   inset:calc(100% + 13px) 0 auto;
   z-index:5;
-  border-radius:25px;
+  border-radius:24px;
   background:transparent;
   border:0;
   backdrop-filter:none;
@@ -71,24 +85,31 @@ header #navigation[data-enhanced] { padding:0; border:0; background:none; box-sh
 #primaryLinks::before { content:""; position:absolute; inset:-15px 0 100% }
 #primaryLinks:is([data-open],[data-ending-style]) { display:block }
 #primaryLinks[data-ending-style] { pointer-events:none }
+/* The language and navigation popups share the same glass and timing. */
+.bar [data-glass-popup] > [data-glass-list] {
+  display:grid;
+  border-radius:inherit;
+  color:#e5f0ff;
+  background-color:#06142a80;
+  box-shadow:inset 0 0 0 1px #bfdcff24,0 12px 30px #01061340;
+}
+.bar [data-glass-popup]:not([data-glass-off]):is([data-glass-arriving],[data-ending-style]) > [data-glass-list] {
+  background:none;
+  box-shadow:none;
+}
+.bar [data-glass-popup][data-glass-off] > [data-glass-list] {
+  background:linear-gradient(145deg,#4679ad28,transparent 74%),#061122f7;
+  box-shadow:inset 0 1px 1px #e4faff48,inset 0 0 0 1px #c4e7ff29,0 15px 40px #01061370;
+  transform-origin:top;
+}
 #primaryLinks > [data-glass-list] {
   position:relative;
-  display:grid;
   overflow:hidden;
   align-content:start;
   grid-template-columns:repeat(2,minmax(0,1fr));
   padding:9px;
   gap:3px;
-  border-radius:inherit;
-  color:#e5f0ff;
-  background:linear-gradient(140deg,#4a85d32e,transparent 70%),#091a32d9;
-  box-shadow:inset 0 1px 1px #effaff55,inset 0 0 0 1px #cae7ff29,0 20px 46px #01051478;
 }
-#primaryLinks:not([data-glass-off]):is([data-glass-arriving],[data-ending-style]) > [data-glass-list] {
-  background:none;
-  box-shadow:none;
-}
-#primaryLinks[data-glass-off] > [data-glass-list] { background-color:#0a1a31fa; transform-origin:50% 0 }
 #primaryLinks a {
   display:flex;
   align-items:center;
@@ -117,15 +138,32 @@ header #navigation[data-enhanced] { padding:0; border:0; background:none; box-sh
 }
 @media (prefers-reduced-motion:no-preference) {
   /* Keep the same press gesture when the GPU rendering path is unavailable. */
-  .primaryBar:has([data-glass-off]) .primaryTrack { transition:scale .42s cubic-bezier(.18,.84,.25,1.44) }
-  .primaryBar:has([data-glass-off]) .primaryTrack:hover { scale:1.009 1.04 }
-  .primaryBar:has([data-glass-off]) .primaryTrack:active { scale:1.018 1.12; transition-duration:.16s }
+  .primaryBar:has([data-glass-off]) .primaryTrack { transition:scale .38s cubic-bezier(.15,.83,.26,1.08) }
+  .primaryBar:has([data-glass-off]) .primaryTrack:hover { scale:1.006 1.026 }
+  .primaryBar:has([data-glass-off]) .primaryTrack:active { scale:1.012 1.075; transition-duration:.16s }
   #navigation .down[aria-expanded=true]+.popover { animation:arrive .32s ease-out both }
-  #primaryLinks[data-glass-off][data-open] > [data-glass-list] { animation:pour .5s cubic-bezier(.16,.76,.25,1.12) both }
-  #primaryLinks[data-glass-off][data-ending-style] > [data-glass-list] { animation:pour .21s ease-in reverse both }
-  #primaryLinks[data-glass-off][data-open] a { animation:arrive .29s calc(78ms + 23ms * var(--glass-i)) ease-out both }
-  #primaryLinks:not([data-glass-off]) .navSwap { animation:replaceLinks .32s calc(16ms * var(--glass-i)) var(--settle) backwards }
-  @keyframes replaceLinks { from { opacity:0; transform:translateY(-9px) } }
+  .bar [data-glass-popup]:not([data-glass-off]) > [data-glass-list] {
+    transition:background-color .24s,box-shadow .3s;
+  }
+  .bar [data-glass-off][data-open] > [data-glass-list] {
+    animation:pour .38s cubic-bezier(.15,.83,.26,1.08) both;
+  }
+  .bar [data-glass-off][data-ending-style] > [data-glass-list] {
+    animation:pour .18s ease-in reverse both;
+  }
+  .bar [data-glass-off][data-open] [data-glass-item],
+  #primaryLinks:not([data-glass-off]) .navSwap {
+    animation:arrive .24s calc(55ms + 23ms * var(--glass-i)) ease-out both;
+  }
+  @keyframes pour {
+    0% { opacity:0; transform:translateY(-13px) scale(.64,.06); border-radius:50px }
+    70% { opacity:1; transform:translateY(2px) scale(.995,1.02) }
+    100% { opacity:1; transform:none }
+  }
+  @keyframes arrive {
+    from { opacity:0; translate:0 6px }
+    to { opacity:1; translate:0 0 }
+  }
 }
 @media (forced-colors:active) {
   #primaryLinks > [data-glass-list], #navigation .primaryTrack { background:Canvas; border:1px solid CanvasText }

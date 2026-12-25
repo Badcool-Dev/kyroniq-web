@@ -48,13 +48,14 @@ export function PrimaryNav({ sprite }: { sprite: string }) {
 // Start each retarget at the current painted bounds, including mid-spring.
 function Reflection({ index }: { index: number }) {
   const ref = useRef<HTMLSpanElement>(null)
+  const glide = useRef<Animation | null>(null)
   useLayoutEffect(() => {
     const light = ref.current!
     const rail = light.parentElement!.parentElement!
     const target = rail.querySelectorAll<HTMLElement>('.navOption')[index]
     const before = light.getBoundingClientRect()
     const visible = Number(getComputedStyle(light).opacity) > 0.05
-    light.getAnimations?.().forEach((a) => a.cancel())
+    glide.current?.cancel()
     if (!target) {
       light.style.opacity = '0'
       return
@@ -69,21 +70,15 @@ function Reflection({ index }: { index: number }) {
       const after = light.getBoundingClientRect()
       const delta = before.left - after.left + (before.width - after.width) / 2
       const ratio = before.width / (after.width || 1)
-      const direction = Math.sign(delta)
-      light.animate(
+      glide.current = light.animate(
         visible
           ? [
-              { transform: 'translateX(' + delta + 'px) scaleX(' + ratio + ')' },
-              { transform: 'translateX(' + delta * 0.36 + 'px) scale(1.23,.87)', offset: 0.34 },
-              { transform: 'translateX(' + -direction * 3 + 'px) scale(.96,1.05)', offset: 0.7 },
-              { transform: 'none' },
+              { translate: delta + 'px', scale: ratio + ' 1' },
+              { scale: '1.14 .93', offset: 0.38 },
+              { translate: '0px', scale: '1 1' },
             ]
-          : [
-              { transform: 'scale(.64,.76)' },
-              { transform: 'scale(1.06,1.03)', offset: 0.64 },
-              { transform: 'none' },
-            ],
-        { duration: visible ? 440 : 320, easing: 'cubic-bezier(.22,.62,.34,1)' },
+          : [{ scale: '.74 .84' }, { scale: '1 1' }],
+        { duration: visible ? 380 : 280, easing: 'cubic-bezier(.15,.83,.26,1.08)' },
       )
     }
     const observer = new ResizeObserver(place)
@@ -158,7 +153,8 @@ function DesktopBar({ sprite }: { sprite: string }) {
   }, [])
   useEffect(() => {
     if (phase !== 'ending') return
-    const id = setTimeout(() => setPhase('idle'), 520)
+    const fallback = list.current?.parentElement?.hasAttribute('data-glass-off')
+    const id = setTimeout(() => setPhase('idle'), fallback ? 185 : 500)
     return () => clearTimeout(id)
   }, [phase])
   // Only resize an already-open panel. The kit owns opening and closing.
@@ -224,7 +220,8 @@ function DesktopBar({ sprite }: { sprite: string }) {
       <GlassPopupContext.Provider value={popup}>
         <GlassButtonGroup
           aria-label="KYRONIQ"
-          className="primaryTrack bg-[#172841] text-white"
+          material="clear"
+          className="primaryTrack"
           size="lg"
         >
           <Reflection index={hot >= 0 ? hot : open ? menu : -1} />
@@ -292,7 +289,7 @@ function DesktopBar({ sprite }: { sprite: string }) {
               onClick={close}
               data-index={i}
               data-glass-item=""
-              style={{ '--glass-i': i } as CSSProperties}
+              style={{ '--glass-i': Math.floor(i / 2) } as CSSProperties}
             >
               <span className={swap ? 'navSwap' : ''}>
                 <svg aria-hidden="true">

@@ -4,7 +4,6 @@
  --glass-fill:linear-gradient(154deg,#e1f1ff1f,transparent 45%,#abcfff0c),linear-gradient(0deg,#4079c619,transparent 38%);
  --settle:cubic-bezier(.22,.74,.18,1);
 }
-header{background:linear-gradient(180deg,#040919d6,#060d1bbd);border-color:#b3d6ff18}
 @media(min-width:981px){
  #navigation{
   background:radial-gradient(ellipse at 42% 0%,#b4d7ff13,transparent 60%),var(--glass-fill),#091525b5;
@@ -70,7 +69,7 @@ header{background:linear-gradient(180deg,#040919d6,#060d1bbd);border-color:#b3d6
 #preview .scroller img,#enlarge img{backface-visibility:hidden}
 #preview .scroller.zoomed{touch-action:auto}
 @media(max-width:980px){
- #navigation.open{background:linear-gradient(155deg,#192845f5,#061022f7);border-radius:0 0 20px 20px}
+ #navigation.open{background:linear-gradient(155deg,#101b2df9,#040a15fa);border-radius:0 0 20px 20px}
 }
 @media(max-width:840px){
  #preview{border-radius:22px}

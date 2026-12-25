@@ -1,6 +1,5 @@
 /* Moving reflections stay on the website controls, outside the product images. */
 :root{--sheen:linear-gradient(170deg,#deecff12,#6c97dc07 57%,#c6e7ff0c);--ice:#adceff}
-header{background:linear-gradient(#050915ed,#050915bf);-webkit-backdrop-filter:blur(22px) saturate(155%);backdrop-filter:blur(22px) saturate(155%)}
 .bar{width:min(92%,1400px)}
 .bar .actions{gap:clamp(14px,1.4vw,25px)}
 .bar .login{white-space:nowrap;padding-left:clamp(14px,1.4vw,25px)}
