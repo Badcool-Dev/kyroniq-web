@@ -50,7 +50,8 @@ function assets() {
     )
   }
   for (const file of fs.readdirSync(source).sort()) {
-    if (/\.(jpg|svg|png|woff2)$/.test(file)) files[file] = read(file)
+    if (file === 'earth.png') continue // Uncompressed artwork, only WebP ships.
+    if (/\.(jpg|svg|png|webp|avif|woff2)$/.test(file)) files[file] = read(file)
     if (/^(OFL|[\w-]+-licenses?)\.txt$/.test(file)) files[file] = strToU8(text(file))
   }
   const hash = createHash('sha256')
@@ -58,7 +59,7 @@ function assets() {
   return { files, folder: 'assets/kyroniq-' + hash.digest('hex').slice(0, 12) + '/' }
 }
 
-function metadata(doc, lang, production) {
+function metadata(doc, lang, production, folder) {
   const add = (tag, attrs) => {
     const node = doc.createElement(tag)
     for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v)
@@ -66,6 +67,7 @@ function metadata(doc, lang, production) {
   }
   const robots = doc.querySelector('meta[name=robots]')
   robots.content = 'noindex,nofollow'
+  doc.querySelectorAll('meta[data-preview-only][property],meta[data-preview-only][name="twitter:card"]').forEach(n => n.remove())
   if (!production) return
   doc.querySelectorAll('[data-preview-only]').forEach((n) => n.remove())
   robots.content = 'index,follow'
@@ -74,6 +76,12 @@ function metadata(doc, lang, production) {
     add('link', { rel: 'alternate', hreflang: locale, href: site.home(locale) })
   }
   add('link', { rel: 'alternate', hreflang: 'x-default', href: site.origin + '/' })
+  add('meta', { property: 'og:site_name', content: 'KYRONIQ' })
+  add('meta', { property: 'og:image', content: new URL(folder + 'kyroniq-preview.jpg', site.origin).href })
+  add('meta', { property: 'og:image:width', content: '1200' })
+  add('meta', { property: 'og:image:height', content: '630' })
+  add('meta', { property: 'og:image:alt', content: doc.title })
+  add('meta', { name: 'twitter:card', content: 'summary_large_image' })
   add('meta', { property: 'og:type', content: 'website' })
   add('meta', { property: 'og:title', content: doc.title })
   add('meta', { property: 'og:description', content: messages[lang].description })
@@ -107,16 +115,18 @@ function render(lang, folder, production) {
   const doc = dom.window.document
   const html = doc.documentElement
   const prefix = '../' + folder
+  doc.getElementById('previewIndex').remove()
+  html.removeAttribute('data-preview-loading')
   html.setAttribute('data-static', '')
   html.setAttribute('data-fallback', '')
   html.dataset.assets = prefix
   site.localize(doc, lang, messages[lang])
-  metadata(doc, lang, production)
+  metadata(doc, lang, production, folder)
   const [first, ...rest] = doc.querySelectorAll('link[rel=stylesheet]')
   first.href = stylesheet
   rest.forEach((el) => el.remove())
   for (const el of doc.querySelectorAll(
-    '[src],link[rel=stylesheet],link[rel=preload],use[href]:not([href^="#"])'
+    '[src],link[rel=stylesheet],link[rel=preload],link[rel=icon],link[rel=apple-touch-icon],use[href]:not([href^="#"])'
   )) {
     const key = el.hasAttribute('src') ? 'src' : 'href'
     const url = el.getAttribute(key)
@@ -157,7 +167,8 @@ function generate(handoff) {
   write(files)
   if (handoff) {
     const archive = zipSync(files, { level: 6, mtime: new Date(2026, 0, 1) })
-    const name = 'KYRONIQ-V18.zip'
+    const revision = createHash('sha256').update(archive).digest('hex').slice(0, 10)
+    const name = 'KYRONIQ-V20-' + revision + '.zip'
     write({ [name]: archive })
     console.log('Created out/' + name)
   }

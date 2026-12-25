@@ -32,14 +32,14 @@
 }
 .railTools button:hover,#preview .circle:hover{background-color:#4173b658;border-color:#cdeaff8c;color:white}
 .toolMark svg,.toolMark img{transition:color .35s,opacity .35s}
-#preview::backdrop{background:radial-gradient(ellipse 66% 80% at 48% 51%,#19468c38,#010513a6);-webkit-backdrop-filter:blur(19px) saturate(140%);backdrop-filter:blur(19px) saturate(140%)}
+#preview::backdrop{background:radial-gradient(ellipse 66% 80% at 48% 51%,#19468c38,#010513cf);-webkit-backdrop-filter:blur(5px) saturate(115%);backdrop-filter:blur(5px) saturate(115%)}
 #preview{
  --rim:clamp(7px,.82vw,15px);
  border-radius:28px;isolation:isolate;color:#f5faff;
  border:1px solid #daedff54;
  background:radial-gradient(ellipse 55% 36% at 8% 0,#c9e8ff20,transparent 74%),radial-gradient(ellipse 50% 30% at 90% 100%,#6e9eff1c,transparent),var(--glass-fill),#09172ebb;
  box-shadow:var(--frost),0 36px 115px #0009,0 0 0 1px #040e1c66;
- -webkit-backdrop-filter:blur(35px) saturate(148%);backdrop-filter:blur(35px) saturate(148%)
+ -webkit-backdrop-filter:blur(14px) saturate(128%);backdrop-filter:blur(14px) saturate(128%)
 }
 #preview .viewerHead{
  position:relative;border:0;height:60px;padding-inline:21px 12px;font-weight:510;
@@ -254,4 +254,31 @@ footer.wrap>div:last-child{padding-bottom:max(72px,calc(env(safe-area-inset-bott
 @media(prefers-reduced-motion:reduce){
  .pipeline .signal{display:none}
  #modules [aria-expanded=false] .revealCopy>span{transform:none}
+}
+
+/* One-screen, user-paced gallery for phones. Keep the original image available. */
+.phoneGallery{display:none}
+#preview #film{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#film svg{width:14px;height:14px}
+@media(max-width:610px){
+ #preview #frames,#preview #auto{display:none}
+ #preview .phoneGallery{display:flex;width:100%;align-items:center;justify-content:center;gap:10px}
+ #preview .phoneGallery .circle{width:44px;height:44px}
+ #screenNumber{font-size:.9rem;font-variant-numeric:tabular-nums;color:#c1d5f7;white-space:nowrap}
+ #screenMode{font-size:.84rem;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid #b2d8ff34;color:#d4e8ff;background:var(--glass-fill)}
+ #preview .scroller{height:clamp(178px,calc(92dvh - 286px),min(92vw,400px))}
+ #preview .scroller.detail:not(.zoomed) img{object-fit:cover;object-position:var(--detail);transform-origin:var(--detail);scale:1.65}
+ #preview #slideText{min-height:4.45em;margin-bottom:10px;text-wrap:pretty}
+ #preview .transport{gap:4px}
+ #preview #film{min-height:40px}
+ #preview .viewerHead{font-size:.91rem}
+ #preview .viewerHead .circle{width:40px;height:40px}
+ #preview .reel{padding:10px}
+}
+@media(max-width:365px){
+ #preview .phoneGallery{gap:6px}
+ #screenMode{padding-inline:9px}
+}
+@media(max-height:500px) and (max-width:610px){
+ #preview .scroller{min-height:110px;height:calc(94dvh - 162px)}
 }

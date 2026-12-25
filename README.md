@@ -1,4 +1,4 @@
-# KYRONIQ · Homepage concept V18
+# KYRONIQ · Homepage concept V20
 
 [Open the website](https://badcool-dev.github.io/kyroniq-web/)
 
@@ -19,7 +19,7 @@ Use Node.js 24 and run `npm ci` once. The server only needs to serve static file
 | `npm run build` | Rebuilds the glass controls, styles and notices in `docs/` |
 | `npm run check` | Checks TypeScript and runs offline DOM tests of the preview and packaged pages |
 | `npm run stage` | Generates the three test pages in `out/staging/` using the current bundles |
-| `npm run handoff` | Rebuilds, checks and packages `out/KYRONIQ-V18.zip` with staging and production builds |
+| `npm run handoff` | Rebuilds, checks and packages `out/KYRONIQ-V20-<hash>.zip` with staging and production builds |
 
 Use the [migration guide](MIGRATION.md) for staging, exact routes, acceptance checks and rollback. The build never uploads files. The archive is generated from current inputs so earlier assets on disk stay out of subsequent releases.
 

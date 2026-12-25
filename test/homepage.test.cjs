@@ -41,7 +41,9 @@ function localPath(value, base) {
 function checkLinks(doc, files) {
   const ids = [...doc.querySelectorAll('[id]')].map((e) => e.id)
   assert.equal(new Set(ids).size, ids.length)
-  for (const node of doc.querySelectorAll('[src],link[rel=stylesheet],link[rel=preload],use[href]')) {
+  for (const node of doc.querySelectorAll(
+    '[src],link[rel=stylesheet],link[rel=preload],link[rel=icon],link[rel=apple-touch-icon],use[href]',
+  )) {
     const ref = node.getAttribute('src') ?? node.getAttribute('href')
     if (ref.startsWith('#')) continue
     const name = localPath(ref, doc.URL)
@@ -52,7 +54,7 @@ function checkLinks(doc, files) {
     if (target.startsWith('guide-'))
       assert.ok(
         topics.some((t) => 'guide-' + t.id === target),
-        target
+        target,
       )
     else assert.ok(doc.getElementById(target), target)
   }
@@ -62,7 +64,7 @@ test('the overlay contains only shared assets and three entry points', () => {
   const keys = Object.keys(production)
   assert.deepEqual(
     keys.filter((name) => !name.startsWith(bundle.folder)),
-    locales.map((l) => l.folder + '/index.html')
+    locales.map((l) => l.folder + '/index.html'),
   )
   assert.match(bundle.folder, /^assets\/kyroniq-[a-f0-9]{12}\/$/)
   const sheet = bundle.folder + 'homepage.css'
@@ -75,7 +77,7 @@ test('the overlay contains only shared assets and three entry points', () => {
 
 // No network or browser automation. Exercise the shipped classic scripts together
 // in a DOM with reduced motion and stand-ins for layout-only browser APIs.
-function openPage(t, url, files) {
+function openPage(t, url, files, narrow = false) {
   const preview = !files
   const get = preview
     ? (name) => fs.readFileSync(path.join(__dirname, '../docs', name), 'utf8')
@@ -96,14 +98,13 @@ function openPage(t, url, files) {
     assert.deepEqual(errors, [])
   })
   w.matchMedia = (q) => ({
-    matches: q.includes('reduce') || q.includes('min-width'),
+    matches: narrow ? q.includes('max-width') : q.includes('reduce') || q.includes('min-width'),
     addEventListener() {},
     removeEventListener() {},
   })
   w.ResizeObserver =
     w.IntersectionObserver =
     w.PerformanceObserver =
-    w.MutationObserver =
       class {
         observe() {}
         unobserve() {}
@@ -153,7 +154,7 @@ for (const { lang, folder, demo, platform } of locales) {
       assert.equal(Boolean($('[data-preview-only]')), !live)
       assert.equal(
         $('link[rel=canonical]')?.href,
-        live ? 'https://kyroniq.ai/' + folder + '/' : undefined
+        live ? 'https://kyroniq.ai/' + folder + '/' : undefined,
       )
       assert.equal(doc.querySelectorAll('link[hreflang]').length, live ? 4 : 0)
       assert.equal(doc.querySelectorAll('link[rel=stylesheet]').length, 1)
@@ -223,9 +224,15 @@ for (const { lang, folder, demo, platform } of locales) {
       $('#tailored').click()
       assert.ok($('#demo').open)
       assert.equal($('#demoWho').options.length, 10)
+      const before = $('#sceneTools').textContent
       $('#demoWho').value = '8'
       $('#demoWho').dispatchEvent(new w.Event('change'))
-      assert.equal($('#demoSystems').value, $('#sceneTools').textContent)
+      assert.equal($('#demoSystems').value, 'Ollama · Active Directory')
+      assert.equal(
+        $('#sceneTools').textContent,
+        before,
+        'a draft must leave the starting example in place',
+      )
       $('#demoGoal').value = 'SampleNote'
       $('#demoGoal').dispatchEvent(new w.Event('input'))
       let brief = ''
@@ -241,13 +248,15 @@ for (const { lang, folder, demo, platform } of locales) {
       assert.equal($('#continueDemo').href, 'https://kyroniq.ai' + demo)
       assert.doesNotMatch(w.location.href, /SampleNote/)
       $('#dismissDemo').click()
+      for (let i = 0; i < 60 && $('#demo').open; i++) await delay(5)
+      assert.ok(!$('#demo').open)
       $('#m365').click()
       assert.ok($('#catalog').open)
       $('#catalog .custom a').click()
       assert.ok($('#guideReader').open && $('#catalog').open)
       await delay(20)
       checkLinks(doc, production)
-    }
+    },
   )
 }
 
@@ -278,7 +287,21 @@ test('one glass toolbar follows the pointer, supports arrows, and keeps localize
   }
   await until(() => $('#primaryNav .navOption'))
   assert.equal(all('#primaryNav [role=toolbar]').length, 1)
-  assert.equal(all('#primaryNav [data-glass-host]').length, 1)
+  assert.deepEqual(
+    all('#primaryNav [data-glass-host]').map((e) => e.id),
+    ['primaryTrigger0', 'primaryTrigger1'],
+  )
+  assert.equal(all('#primaryNav [data-glass-popup]').length, 1)
+  // React schedules the primary and language controls as independent roots.
+  await until(() => $('.lang[data-glass-host]'))
+  const language = $('.lang')
+  key(language, 'ArrowDown')
+  assert.equal(doc.activeElement, $('#locales a'))
+  key(doc.activeElement, 'ArrowUp')
+  assert.equal(doc.activeElement, $('#locales a:last-child'))
+  key(doc.activeElement, 'Escape')
+  assert.equal(doc.activeElement, language)
+  await until(() => $('#locales').hasAttribute('data-closed'))
   assert.equal(all('#primaryNav .navOption').length, 5)
   const [platform, solutions] = all('#primaryNav button')
   const panel = $('#primaryLinks')
@@ -312,9 +335,133 @@ test('one glass toolbar follows the pointer, supports arrows, and keeps localize
     const destinations = (selector) =>
       all(selector + ' a').map((a) => [a.textContent.trim(), a.hash, a.dataset.scope])
     assert.deepEqual(destinations('#primaryLinks'), destinations('#solutionLinks'))
-    $('#primaryLinks a[data-scope="1"]').click()
+    const industry = $('#primaryLinks a[data-scope="1"]')
+    const destination = new URL(industry.href)
+    assert.equal(destination.searchParams.get('solution'), 'manufacturing')
+    assert.equal(destination.searchParams.get('lang'), lang)
+    industry.click()
     await until(() => !panel.hasAttribute('data-open'))
     assert.equal($('#scope [aria-pressed=true]'), all('#scope button')[1])
     assert.equal(panel.hasAttribute('data-open'), false)
   }
+})
+
+async function eventually(check) {
+  for (let i = 0; i < 80 && !check(); i++) await delay(10)
+  assert.ok(check(), String(check))
+}
+
+for (const { lang } of locales) {
+  test(lang + ' restores private drafts, share links and dialog history', async (t) => {
+    const { w, $, all, doc } = openPage(t, '?lang=' + lang + '&solution=manufacturing#solutions')
+    await eventually(() => $('.navOption'))
+    assert.equal($('#scope [aria-pressed=true]').value, '1')
+    assert.match($('#tailored').textContent, new RegExp(copy[lang].who6))
+    const initial = w.location.href
+    $('#tailored').click()
+    assert.equal($('#demoWho').value, '6')
+    const original = $('#demoGoal').value
+    function input(sel, value, event = 'input') {
+      $(sel).value = value
+      $(sel).dispatchEvent(new w.Event(event, { bubbles: true }))
+    }
+    input('#demoGoal', 'Private goal #1')
+    input('#demoSystems', '')
+    input('#demoWho', '1', 'change')
+    assert.equal($('#demoSystems').value, 'Microsoft 365 · ERP · Entra ID')
+    input('#demoGoal', 'Private goal #2')
+    input('#demoWho', '6', 'change')
+    assert.equal($('#demoGoal').value, 'Private goal #1')
+    assert.equal($('#demoSystems').value, '')
+    assert.doesNotMatch(w.location.href + JSON.stringify(w.history.state), /Private/)
+    w.history.back()
+    await eventually(() => !$('#demo').open)
+    assert.equal(w.location.href, initial)
+    assert.equal(doc.activeElement, $('#tailored'))
+    w.history.forward()
+    await eventually(() => $('#demo').open)
+    assert.equal($('#demoGoal').value, 'Private goal #1')
+    $('#resetBrief').click()
+    assert.equal($('#demoGoal').value, original)
+    input('#demoWho', '1', 'change')
+    assert.equal($('#demoGoal').value, 'Private goal #2')
+    $('#demo').dispatchEvent(new w.Event('cancel', { cancelable: true }))
+    await eventually(() => !$('#demo').open)
+    assert.equal(w.location.href, initial)
+    all('#teams button')[2].click()
+    assert.equal(new URL(w.location.href).searchParams.get('solution'), 'public-sector')
+    assert.equal(w.location.hash, '#solutions')
+    assert.doesNotMatch(w.location.href, /Private/)
+  })
+  test(lang + ' replays workflow decisions with visible focus and accurate outcomes', async (t) => {
+    const { doc, $, all, run } = openPage(t, '?lang=' + lang + '#workflow')
+    await eventually(() => $('#flow [role=slider]'))
+    for (let i = 0; i < 3; i++) {
+      all('#scenarios button')[i].click()
+      for (const value of [-1, 1]) {
+        run('applyDecision(' + value + ')')
+        assert.equal($('.record dd').textContent, copy[lang].scenes[i].prompt)
+        assert.equal(
+          all('.record dd').at(-1).textContent,
+          value === 1 ? copy[lang].scenes[i].result : copy[lang].no,
+        )
+        $('.flowactions button[value="0"]').click()
+        await eventually(() => $('#flow [role=slider]'))
+        assert.equal(doc.activeElement, $('#flow [role=slider]'))
+      }
+    }
+  })
+}
+test('Pages fallback, social card, icon assets and localized handoff', () => {
+  const base = 'https://badcool-dev.github.io/kyroniq-web/'
+  const dir = path.join(__dirname, '../docs')
+  const preview = new JSDOM(fs.readFileSync(path.join(dir, 'index.html'), 'utf8'), { url: base }).window
+    .document
+  checkHeadlines(preview, 'en')
+  assert.equal(preview.querySelector('#tryApproval').hash, '#workflow')
+  assert.equal(preview.querySelector('.hero [data-link=demo]').textContent, copy.en.demo)
+  assert.ok(preview.querySelector('#previewIndex a[href]'))
+  assert.equal(preview.querySelector('meta[property="og:image"]').content, base + 'kyroniq-preview.jpg')
+  assert.equal(preview.querySelector('link[rel=icon]').href, base + 'favicon.png')
+  assert.equal(preview.querySelector('[as=image]').href, preview.querySelector('.orbit img').src)
+  assert.ok(fs.statSync(path.join(dir, 'earth.webp')).size < 220000)
+  for (const { folder } of locales) {
+    const doc = new JSDOM(read(production, folder + '/index.html')).window.document
+    const social = doc.querySelector('meta[property="og:image"]').content
+    assert.ok(Object.hasOwn(production, new URL(social).pathname.slice(1)))
+    assert.equal(doc.querySelectorAll('meta[property="og:image"]').length, 1)
+    assert.equal(doc.querySelector('#previewIndex'), null)
+    assert.doesNotMatch(doc.documentElement.outerHTML, /badcool-dev.github.io/)
+  }
+  const sources = new JSDOM(read(production, 'el-gr/index.html')).window.document
+  for (const id of [
+    'it-administrator',
+    'business-intelligence',
+    'document-intelligence',
+    'orchestrator',
+  ])
+    assert.ok(
+      sources.querySelector('#productIndex a[href="https://kyroniq.ai/el-gr/modules/' + id + '"]'),
+    )
+})
+test('direct planner entry closes locally, unknown team falls back, mobile tour is manual', async (t) => {
+  const { w, $, all } = openPage(t, '?solution=missing#demo', undefined, true)
+  await eventually(() => $('#demo').open)
+  assert.equal($('#demoWho').value, '0')
+  $('#dismissDemo').click()
+  assert.equal(w.location.hash, '#solutions')
+  assert.ok(!$('#demo').open)
+  $('#openHero').click()
+  assert.equal($('#auto').getAttribute('aria-pressed'), 'false')
+  assert.ok($('.scroller.detail'))
+  $('#screenMode').click()
+  assert.ok(!$('.scroller.detail'))
+  assert.equal(all('#frames button').length, 6)
+  assert.equal($('#screenNumber').textContent, '1 / 6')
+  $('#prevScreen').click()
+  assert.equal($('#screenNumber').textContent, '6 / 6')
+  $('#nextScreen').click()
+  assert.equal($('#screenNumber').textContent, '1 / 6')
+  $('#closePreview').click()
+  await delay(30)
 })

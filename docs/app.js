@@ -47,8 +47,11 @@ function workflowStep(title, detail, state = '') {
 
 function auditTrail(action) {
   const { title, headings, reviewers, approved, declined } = copy.auditLabels
-  const values = [sources[scene], action, reviewers[scene], decision === 1 ? approved : declined]
-  const rows = values.map((value, i) => `<div><dt>${headings[i]}</dt><dd>${value}</dd></div>`)
+  const { prompt, result } = copy.scenes[scene]
+  const labels = [copy.originalRequest, ...headings, copy.auditOutcome]
+  const values = [prompt, sources[scene], action, reviewers[scene], decision === 1 ? approved : declined,
+    decision === 1 ? result : copy.no]
+  const rows = values.map((value, i) => `<div><dt>${labels[i]}</dt><dd>${value}</dd></div>`)
   return `<details class="record"><summary>${title}</summary><dl>${rows.join('')}</dl></details>`
 }
 
@@ -156,7 +159,10 @@ function setSlide(i, direction) {
   const dir = direction ?? (Math.abs(delta) > order.length / 2 ? -Math.sign(delta) : Math.sign(delta))
   slide = i
   showShot(photo, i, dialog.open && !scroller.classList.contains('zoomed') ? dir : 0)
-  $('#imageName').textContent = photo.alt
+  $('#imageName').textContent = narrowTour.matches ? copy.items[i][0] : photo.alt
+  $('#screenNumber').textContent = (order.indexOf(i) + 1) + ' / ' + order.length
+  // Pin each close-up to a real region of its own screenshot.
+  photo.style.setProperty('--detail', ['98% 52%', '23% 22%', '52% 32%', '30% 36%', '96% 40%', '56% 43%'][i])
   $('#slideText').textContent = copy.items[i][1]
   $('#zoom').setAttribute('aria-pressed', 'false')
   scroller.classList.remove('zoomed')
@@ -167,7 +173,32 @@ function setSlide(i, direction) {
 function stepSlide(d) {
   setSlide(order[(order.indexOf(slide) + d + order.length) % order.length], d)
 }
+const narrowTour = matchMedia('(max-width: 610px)')
+function detailMode(on) {
+  scroller.classList.toggle('detail', on)
+  $('#screenMode').textContent = on ? copy.wholeScreen : copy.showDetail
+}
+$('#screenMode').onclick = () => {
+  playback(false)
+  finishShot(photo)
+  scroller.classList.remove('zoomed')
+  $('#zoom').setAttribute('aria-pressed','false')
+  detailMode(!scroller.classList.contains('detail'))
+}
+for (const [id, dir] of [['prevScreen',-1], ['nextScreen',1]]) {
+  $('#'+id).onclick = () => {
+    playback(false)
+    stepSlide(dir)
+  }
+}
+narrowTour.addEventListener('change', () => {
+  if (!dialog.open) return
+  playback(false)
+  detailMode(narrowTour.matches)
+  setSlide(slide)
+})
 function showImage(i, play = false, sequence = overviewOrder) {
+  detailMode(narrowTour.matches && play)
   order = sequence
   $('#frames').innerHTML = order
     .map(
@@ -184,7 +215,7 @@ function showImage(i, play = false, sequence = overviewOrder) {
   setSlide(i)
   dialog.showModal()
   $('#closePreview').focus({ preventScroll: true })
-  playback(play && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  playback(play && !narrowTour.matches && !matchMedia('(prefers-reduced-motion: reduce)').matches)
   signal('slidechange')
 }
 $('#frames').onclick = (e) => {
@@ -197,8 +228,8 @@ $('#auto').onclick = () => {
   if (scroller.classList.contains('zoomed')) setSlide(slide)
   playback(!advance)
 }
-$('#startTour').onclick = () => showImage(1, true)
-$('#dashboard').onclick = $('#openHero').onclick = () => showImage(1)
+$('#openHero').onclick = () => showImage(1, true)
+$('#dashboard').onclick = () => showImage(1)
 $('#enlarge').onclick = () => showImage(mod, false, moduleOrder)
 dialog.onclose = () => {
   playback(false)
@@ -231,14 +262,19 @@ $('#zoom').onclick = photo.onclick = (e) => {
   playback(false)
   finishShot(photo)
   const r = photo.getBoundingClientRect()
-  const scale = Math.min(r.width / photo.naturalWidth, r.height / photo.naturalHeight)
+  const detail = scroller.classList.contains('detail')
+  const fit = detail ? Math.max : Math.min
+  const scale = fit(r.width / photo.naturalWidth, r.height / photo.naturalHeight)
   const [w, h] = photo.naturalWidth
     ? [photo.naturalWidth * scale, photo.naturalHeight * scale]
     : [r.width, r.height]
-  const [x, y] =
-    e.currentTarget === photo
-      ? [0.5 + (e.clientX - r.left - r.width / 2) / w, 0.5 + (e.clientY - r.top - r.height / 2) / h]
-      : [0.5, 0.5]
+  // Map a tap back onto the full screenshot, including the offset of a phone crop.
+  const [fx, fy] = detail
+    ? photo.style.getPropertyValue('--detail').split(' ').map(value => parseFloat(value) / 100)
+    : [0.5, 0.5]
+  const [x, y] = e.currentTarget === photo && w && h
+    ? [(e.clientX - r.left - (r.width - w) * fx) / w, (e.clientY - r.top - (r.height - h) * fy) / h]
+    : [fx, fy]
   const expand = scroller.classList.toggle('zoomed')
   $('#zoom').setAttribute('aria-pressed', String(expand))
   scroller.scrollTo(
@@ -282,6 +318,12 @@ document.addEventListener('click', (e) => {
     // preview swaps text in place and keeps its chosen language in the query.
     if (document.documentElement.hasAttribute('data-static')) {
       target.hash = location.hash
+      const choice = new URL(location.href).searchParams.get('solution')
+      if (choice) {
+        const to = new URL(target.href)
+        to.searchParams.set('solution', choice)
+        target.href = to.href
+      }
     } else {
       e.preventDefault()
       const address = new URL(location.href)
@@ -306,3 +348,5 @@ document.addEventListener('focusin', (e) => {
   if (!e.target.closest('header')) closeMenus()
 })
 renderLang(lang)
+document.documentElement.removeAttribute('data-preview-loading')
+$('#previewIndex')?.remove()

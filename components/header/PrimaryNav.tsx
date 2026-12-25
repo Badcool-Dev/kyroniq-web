@@ -6,12 +6,8 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from 'react'
-import { GlassButtonGroup, GlassButtonGroupItem } from './glass-button-group'
-import {
-  GlassPopupContext,
-  GlassPopupSurface,
-  useGlassPopup,
-} from '@/components/liquid-glass/glass-popup'
+import { Toolbar, ToolbarButton } from '@ui-sdk/react/toolbar'
+import { MenuGlass } from './MenuGlass'
 
 const desktop = matchMedia('(min-width:981px)')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -99,9 +95,25 @@ function DesktopBar({ sprite }: { sprite: string }) {
   const [menu, setMenu] = useState(0)
   const [phase, setPhase] = useState<'open' | 'ending' | 'idle'>('idle')
   const [swap, setSwap] = useState(false)
-  const open = phase === 'open'
-  const popup = useGlassPopup({ opening: 'stretch', matchWidth: true })
   const root = useRef<HTMLDivElement>(null)
+  const open = phase === 'open'
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null)
+  const [panel, setPanel] = useState<HTMLDivElement | null>(null)
+  // Measure the actual pill, even after a locale switch or a font load.
+  useLayoutEffect(() => {
+    const trigger = root.current!.querySelectorAll<HTMLElement>('.navOption')[menu]
+    if (!trigger || !panel) return
+    const position = () => {
+      const centre = trigger.offsetLeft + trigger.offsetWidth / 2
+      panel.style.setProperty('--pin', centre + 'px')
+    }
+    position()
+    setAnchor(trigger)
+    const observer = new ResizeObserver(position)
+    observer.observe(root.current!)
+    observer.observe(trigger)
+    return () => observer.disconnect()
+  }, [menu, panel, items])
   const timer = useRef(0)
   const followed = useRef(-1)
   const focusAt = useRef<number | null>(null)
@@ -217,52 +229,48 @@ function DesktopBar({ sprite }: { sprite: string }) {
         timer.current = window.setTimeout(close, 240)
       }}
     >
-      <GlassPopupContext.Provider value={popup}>
-        <GlassButtonGroup
-          aria-label="KYRONIQ"
-          material="clear"
-          className="primaryTrack"
-          size="lg"
-        >
-          <Reflection index={hot >= 0 ? hot : open ? menu : -1} />
-          {items.map((item, i) => {
-            const common = {
-              'data-index': i,
-              className: 'navOption',
-              onPointerEnter: (e: React.PointerEvent) => {
-                if (e.pointerType === 'touch') return
-                stay()
-                setHot(i)
-                if (!open) return
-                if (item.href) timer.current = window.setTimeout(close, 160)
-                else if (i !== menu) show(i, true)
-              },
-              onFocus: (e: React.FocusEvent) => {
-                if (!e.target.matches(':focus-visible')) return
-                setHot(i)
-                if (open && i !== menu) item.href ? close() : show(i)
-              },
-            }
-            return item.href ? (
-              <GlassButtonGroupItem key={i} asChild {...common} onClick={close}>
-                <a href={item.href}>{item.label}</a>
-              </GlassButtonGroupItem>
-            ) : (
-              <GlassButtonGroupItem
-                key={i}
-                {...common}
-                id={'primaryTrigger' + i}
-                aria-controls="primaryLinks"
-                aria-expanded={open && menu === i}
-                onClick={() => (open && menu === i && followed.current !== i ? close() : show(i))}
-              >
-                {item.label}
-              </GlassButtonGroupItem>
-            )
-          })}
-        </GlassButtonGroup>
-      </GlassPopupContext.Provider>
+      <Toolbar loop aria-label="KYRONIQ" className="primaryTrack">
+        <Reflection index={hot >= 0 ? hot : open ? menu : -1} />
+        {items.map((item, i) => {
+          const common = {
+            'data-index': i,
+            className: 'navOption',
+            onPointerEnter: (e: React.PointerEvent) => {
+              if (e.pointerType === 'touch') return
+              stay()
+              setHot(i)
+              if (!open) return
+              if (item.href) timer.current = window.setTimeout(close, 160)
+              else if (i !== menu) show(i, true)
+            },
+            onFocus: (e: React.FocusEvent) => {
+              if (!e.target.matches(':focus-visible')) return
+              setHot(i)
+              if (open && i !== menu) item.href ? close() : show(i)
+            },
+          }
+          return item.href ? (
+            <ToolbarButton key={i} render={<a href={item.href} />} {...common} onClick={close}>
+              {item.label}
+            </ToolbarButton>
+          ) : (
+            <ToolbarButton
+              key={i}
+              {...common}
+              id={'primaryTrigger' + i}
+              data-glass-host=""
+              aria-controls="primaryLinks"
+              aria-expanded={open && menu === i}
+              onClick={() => (open && menu === i && followed.current !== i ? close() : show(i))}
+            >
+              {item.label}
+            </ToolbarButton>
+          )
+        })}
+      </Toolbar>
+
       <div
+        ref={setPanel}
         id="primaryLinks"
         role="group"
         aria-labelledby={'primaryTrigger' + menu}
@@ -278,7 +286,7 @@ function DesktopBar({ sprite }: { sprite: string }) {
           setHot(-1)
         }}
       >
-        <GlassPopupSurface popup={popup} />
+        {anchor && panel && <MenuGlass button={anchor} panel={panel} />}
         <div ref={list} data-glass-list="">
           {items[menu].links.map((link, i) => (
             <a
@@ -289,7 +297,7 @@ function DesktopBar({ sprite }: { sprite: string }) {
               onClick={close}
               data-index={i}
               data-glass-item=""
-              style={{ '--glass-i': Math.floor(i / 2) } as CSSProperties}
+              style={{ '--glass-i': i } as CSSProperties}
             >
               <span className={swap ? 'navSwap' : ''}>
                 <svg aria-hidden="true">

@@ -18,7 +18,6 @@
 #catalog #toolList button:is(:hover,:focus-visible){background-color:#b1d5ff18}
 #catalog #toolList button[aria-pressed=true]{color:white;border-color:#95d3ff91;background:linear-gradient(145deg,#65b7ff4a,#1357b35c);box-shadow:inset 0 1px 2px #e1faff4a,inset 0 -2px 6px #95d5ff1c,0 4px 14px #03173550}
 #catalog #related{max-width:275px;min-height:44px}
-.bar .lang[data-glass-host]{position:relative;isolation:isolate;border-radius:999px}
 .bar .drop .popover[data-glass-popup]{
  animation:none;border:0;box-shadow:none;background:transparent;
  -webkit-backdrop-filter:none;backdrop-filter:none;top:calc(100% + 13px);padding:0;border-radius:24px;
@@ -69,11 +68,34 @@
 .deployButton svg{width:19px;height:19px}
 .deployRow .again{color:#a7d2ff;font-size:.93rem}
 .deployRow .again:hover{text-decoration:underline}
+/* The slider shares the button rim and focus treatment. The kit owns travel. */
 .example .flowactions{align-items:center;gap:12px}
-.slideApproval{flex:0 1 270px;max-width:100%;min-width:220px}
-.slideApproval .approvalRail{background:linear-gradient(126deg,#4589e05c,#1c457449);color:#e2f1ff;box-shadow:inset 0 0 0 1px #b6dcff42,inset 0 1px 2px #d4efff47,0 5px 16px #020d2038;font-size:.975rem}
+.slideApproval{flex:0 1 270px;max-width:100%;min-width:218px}
+.slideApproval .approvalRail {
+  color:#e8f4ff;
+  font-size:.96rem;
+  letter-spacing:-.014em;
+  font-weight:550;
+  background:radial-gradient(75% 100% at 20% 5%,#92caff25,transparent),linear-gradient(147deg,#193c67,#112741 65%,#142f50);
+  box-shadow:inset 0 0 0 1px #b6dcff50,inset 0 1px 1px #e6f4ff77,inset 0 -1px 2px #8acbff36,0 4px 14px #0003;
+  transition:box-shadow .25s,background-color .25s;
+}
+.approvalRail [data-glass-slide=bed]{background:transparent}
+.approvalRail [data-glass-slide=disc]{
+  background:var(--gleam),linear-gradient(154deg,#439fff,#145ce1 72%);
+  box-shadow:var(--polish),0 0 14px #1077ff69
+}
+.approvalRail [data-glass-slide=thumb]{color:white}
+.approvalRail [data-glass-slide=status]{color:#ccffec;font-weight:580}
 .approvalRail svg{width:19px;height:19px}
+.approvalRail:focus-visible{outline:2px solid #93d6ff;outline-offset:4px}
+.approvalRail:is(:hover,:focus-visible){box-shadow:var(--polish),0 3px 20px #086def28}
+.example .flowactions .btn{min-height:44px}
 .example .flowactions .btn:disabled{opacity:.52;cursor:default}
+@media(min-width:651px) and (max-width:1170px) {
+  .slideApproval{flex:1 1 212px;max-width:270px;min-width:195px}
+  .example .flowactions{margin-left:0}
+}
 @media(max-width:980px){
  #navigation .drop .popover{position:relative;inset:auto;width:100%;margin:4px 0 12px;padding:6px}
  #navigation .popover a{display:flex;align-items:center;min-height:44px}
@@ -86,6 +108,10 @@
 @media(max-width:650px){
  .example .flowactions{margin-left:0}
  .slideApproval{flex:1 1 100%;min-width:0}
+ .example .flowactions{justify-content:center;gap:8px}
+ .example .flowactions button[value="-1"]{box-shadow:none;background:transparent;border:0;color:#bdcfe6}
+ .example .flowactions button[value="-1"]::after{display:none}
+ .example .flowactions button[value="-1"]:is(:hover,:focus-visible){color:white;background:#9fcaff16}
  #catalog #related{max-width:100%}
  #catalog .toolFocus{margin-top:0}
 }
@@ -95,13 +121,6 @@
 .deployButton svg[data-glass-spin]{fill:none}
 .deployRow .deployButton{background-color:#1459dd}
 .kyAccordion .kyAnswer{position:relative}
-.bar .lang[data-glass-host]>canvas{transition:opacity .22s;opacity:.42}
-.bar .lang[data-glass-host][aria-expanded=true]:before{
- content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;
- background:linear-gradient(145deg,#8ac3ff46,#437bc925);box-shadow:inset 0 1px 1px #e1f4ff4a,inset 0 0 0 1px #a5ceff26
-}
-.bar .lang[aria-expanded=false]:not(:hover):not(:focus-visible)>canvas{opacity:0}
-.bar .lang[data-glass-host]{padding-inline:10px}
 @media(min-width:981px){
  main>section:is(#workflow,#solutions,#platform,#trust,#technical,#company),#trust .anchor9 {scroll-margin-top:var(--offset,0px)}
  .tour{align-items:center}
@@ -211,7 +230,6 @@
  #trust .slab9{padding:15px 20px}
 }
 @media(min-width:981px) and (max-width:1100px){
- .bar .lang[data-glass-host]{padding-inline:5px}
  #navigation .down{padding-inline:8px}
 }
 
@@ -225,3 +243,12 @@ html[data-fallback] :is(
   #productIndex ~ section:not(#company,.end), footer a[href^="#"]:not(.brand)
 ) {display:none}
 footer.wrap > div {flex-wrap:wrap}
+
+#resetBrief{color:var(--accent);font-size:.875rem;justify-self:start;min-height:36px;align-self:start}
+#resetBrief:is(:hover,:focus-visible){color:#ecf5ff;text-decoration:underline}
+#tryApproval svg{width:18px;height:18px}
+#previewIndex{display:flex;flex-wrap:wrap;gap:18px}
+#previewIndex h2{flex-basis:100%}
+#previewIndex a{color:var(--accent);text-decoration:underline}
+html[data-preview-loading] :is(#navigation,.bar .drop,.toggle,.skyToggle,.intro .proof,#tryApproval,#dock figcaption,#previewIndex ~ section,footer){display:none}
+html[data-fallback] #tryApproval{display:none}

@@ -1,11 +1,10 @@
 import { PrimaryNav } from '@/components/header/PrimaryNav'
 import { useState, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { createPortal } from 'react-dom'
+import { LanguageMenu } from '@/components/header/MenuGlass'
 import { GlassActionButton } from '@/components/liquid-glass/glass-action-button'
 import { GlassSlideToConfirm } from '@/components/liquid-glass/glass-slide-to-confirm'
 import { GlassSelect } from '@/components/liquid-glass/glass-select'
-import { GlassPopupAnchor, GlassPopupSurface, useGlassPopup } from '@/components/liquid-glass/glass-popup'
 import { GlassAccordion, GlassAccordionList, GlassAccordionItem, GlassAccordionTrigger, GlassAccordionContent, GlassAccordionClose } from '@/components/liquid-glass/glass-accordion'
 
 type Pair = [string,string]
@@ -44,7 +43,10 @@ function Approval({mount}:{mount:HTMLElement}){
  const alive=useRef(true)
  useLayoutEffect(()=>{
    const fallback=mount.parentElement!.querySelector<HTMLButtonElement>('button[value="1"]')!
+   // The fallback can receive focus on Try again before React commits.
+   const restore = document.activeElement === fallback
    fallback.hidden=true
+   if(restore) mount.querySelector<HTMLElement>('[role="slider"]')?.focus({preventScroll:true})
    return ()=>{alive.current=false;fallback.hidden=false}
  },[mount])
  async function approve(){
@@ -60,8 +62,8 @@ function Approval({mount}:{mount:HTMLElement}){
      applyDecision(1)
    },700)
  }
- return <GlassSlideToConfirm onConfirm={approve} pendingLabel={w[5]} successLabel={w[6]} mirror
-   size="md" shimmer={false} className="approvalRail" fillClassName="bg-[#1a74ef] text-white">{w[4]}</GlassSlideToConfirm>
+ return <GlassSlideToConfirm onConfirm={approve} pendingLabel={w[5]} successLabel={w[6]}
+   size="md" shimmer={false} className="approvalRail" fillClassName="bg-[#1466df] text-white">{w[4]}</GlassSlideToConfirm>
 }
 function Provider(){
  const select=id('vendor') as HTMLSelectElement
@@ -98,75 +100,6 @@ function Panels({modules=false}:{modules?:boolean}){
  </GlassAccordion>
 }
 
-// Use the original language links for both static and in-page language changes.
-function Navigation({button}:{button:HTMLButtonElement}){
- const panel=button.nextElementSibling as HTMLElement
- const [active,setActive]=useState(false)
- useLayoutEffect(()=>{
-   const desktop=matchMedia('(min-width:981px)')
-   const list=document.createElement('div')
-   list.setAttribute('data-glass-list','')
-   const labels=Array.from(button.children).filter(el=>!el.matches('canvas,style'))
-   labels.forEach(label=>button.append(label))
-   Array.from(panel.querySelectorAll<HTMLElement>('a,button')).forEach((el,i)=>{
-     el.setAttribute('data-glass-item','')
-     el.style.setProperty('--glass-i',String(i))
-     list.append(el)
-   })
-   panel.append(list)
-   button.setAttribute('data-glass-host','')
-   panel.setAttribute('data-glass-popup','')
-   panel.setAttribute('data-glass-skip','')
-   panel.dataset.side='bottom'
-   let timer=0,exit=0,opened=false
-   const prepare=()=>{clearTimeout(timer);setActive(true)}
-   const retire=()=>{
-     if(opened)return
-     clearTimeout(timer)
-     timer=window.setTimeout(()=>{
-       if(!opened)setActive(false)
-     },550)
-   }
-   const sync=()=>{
-     const show=button.getAttribute('aria-expanded')==='true'
-     if(show===opened)return
-     opened=show
-     clearTimeout(timer)
-     clearTimeout(exit)
-     panel.inert=!show
-     panel.toggleAttribute('data-open',show)
-     panel.toggleAttribute('data-closed',!show)
-     const closing=!show&&(desktop.matches||button.classList.contains('lang'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches
-     panel.toggleAttribute('data-ending-style',closing)
-     if(closing)exit=window.setTimeout(()=>panel.removeAttribute('data-ending-style'),panel.hasAttribute('data-glass-off')?185:500)
-     if(show)prepare()
-     else retire()
-   }
-   button.addEventListener('pointerenter',prepare)
-   button.addEventListener('focus',prepare)
-   button.addEventListener('pointerleave',retire)
-   button.addEventListener('blur',retire)
-   const observer=new MutationObserver(sync)
-   observer.observe(button,{attributes:true,attributeFilter:['aria-expanded']})
-   sync()
-   return ()=>{
-     observer.disconnect();clearTimeout(timer);clearTimeout(exit)
-     button.removeEventListener('pointerenter',prepare)
-     button.removeEventListener('focus',prepare)
-     button.removeEventListener('pointerleave',retire)
-     button.removeEventListener('blur',retire)
-   }
- },[button,panel])
- // Only an active dropdown needs the kit's two live canvas layers and
- // scroll listeners. Keep the semantic button and links mounted throughout.
- return active?<MenuGlass button={button} panel={panel}/>:null
-}
-function MenuGlass({button,panel}:{button:HTMLButtonElement;panel:HTMLElement}){
- const popup=useGlassPopup({opening:'stretch'})
- return <>{createPortal(<GlassPopupAnchor popup={popup}/>,button)}
-           {createPortal(<GlassPopupSurface popup={popup}/>,panel)}</>
-}
-
 function insert(element:HTMLElement,node:ReactNode,alt?:HTMLElement){
  element.hidden=false
  if(alt)alt.hidden=true
@@ -180,7 +113,7 @@ id('navigation').append(primaryHost)
 insert(primaryHost,<PrimaryNav sprite={kySite.asset('ui.svg')}/>)
 const languageHost=document.createElement('div')
 document.body.append(languageHost)
-insert(languageHost,<Navigation button={document.querySelector<HTMLButtonElement>('header button.lang')!}/>)
+insert(languageHost,<LanguageMenu button={document.querySelector<HTMLButtonElement>('header button.lang')!}/>)
 const groups=insert(id('moduleChoices'),<Panels key={lang} modules/>,id('modules'))
 const faq=insert(id('securityQuestions'),<Panels/>,id('faqs'))
 const provider=insert(id('providerChoice'),<Provider/>,id('vendor').parentElement!)

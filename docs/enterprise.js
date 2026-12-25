@@ -5,16 +5,16 @@
     '<svg aria-hidden="true"><use href="' + kySite.asset('ui.svg') + '#i-' + n + '"/></svg>'
   // Indices correspond to the localized who/title/story/metric copy and district artwork.
   const examples = [
-    { module: 2, systems: 'ERP · Power BI · SQL Server', icon: 'boxes' },
-    { module: 4, systems: 'Microsoft 365 · ERP · Entra ID', icon: 'file-check-2' },
-    { module: 3, systems: 'Teams · Entra ID', icon: 'users' },
-    { module: 1, systems: 'Microsoft 365 · Teams · SharePoint', icon: 'inbox' },
-    { module: 0, systems: 'Zammad · Active Directory · FortiGate', icon: 'monitor-check' },
-    { module: 2, systems: 'ERP · Power BI', icon: 'chart-no-axes-combined' },
-    { module: 4, systems: 'SharePoint · Microsoft 365', icon: 'settings-2' },
-    { module: 1, systems: 'Teams · SharePoint', icon: 'building-2' },
-    { module: 4, systems: 'Ollama · Active Directory', icon: 'shield' },
-    { module: 5, systems: 'Entra ID · Ollama · OpenAI', icon: 'globe' },
+    { slug: 'production', module: 2, systems: 'ERP · Power BI · SQL Server', icon: 'boxes' },
+    { slug: 'finance', module: 4, systems: 'Microsoft 365 · ERP · Entra ID', icon: 'file-check-2' },
+    { slug: 'hr', module: 3, systems: 'Teams · Entra ID', icon: 'users' },
+    { slug: 'sales', module: 1, systems: 'Microsoft 365 · Teams · SharePoint', icon: 'inbox' },
+    { slug: 'it-support', module: 0, systems: 'Zammad · Active Directory · FortiGate', icon: 'monitor-check' },
+    { slug: 'management', module: 2, systems: 'ERP · Power BI', icon: 'chart-no-axes-combined' },
+    { slug: 'manufacturing', module: 4, systems: 'SharePoint · Microsoft 365', icon: 'settings-2' },
+    { slug: 'professional-services', module: 1, systems: 'Teams · SharePoint', icon: 'building-2' },
+    { slug: 'public-sector', module: 4, systems: 'Ollama · Active Directory', icon: 'shield' },
+    { slug: 'multinational-groups', module: 5, systems: 'Entra ID · Ollama · OpenAI', icon: 'globe' },
   ]
   const trustIDs = ['control', 'hosting', 'models'],
     panels = ['securityPanel', 'deploymentPanel', 'modelPanel']
@@ -29,13 +29,27 @@
       { duration: 420, easing: 'cubic-bezier(.16,.76,.19,1)' }
     )
   }
-  let team = 0,
+  function linkedTeam() {
+    const slug = new URL(location.href).searchParams.get('solution')
+    return Math.max(0, examples.findIndex(item => item.slug === slug))
+  }
+  function address(index) {
+    const url = new URL(location.href)
+    url.searchParams.set('solution', examples[index].slug)
+    url.hash = 'solutions'
+    return url
+  }
+  function rememberTeam() {
+    history.replaceState(history.state, '', address(team))
+  }
+  let team = linkedTeam(),
     trust = 0,
     rule = 0,
     priority = 0,
     mode = 0
   const last = [0, 6],
     scope = () => Number(team >= 6)
+  last[scope()] = team
   function syncRail(el, n, move = true) {
     const buttons = el.querySelectorAll('button')
     buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)))
@@ -141,6 +155,7 @@
       team - start,
       (n) => {
         team = start + n
+        rememberTeam()
         sceneText()
       },
       examples.slice(start).map((example) => example.icon)
@@ -257,16 +272,13 @@
     animate,
     getTeam: () => team,
     getHost: () => priority,
-    selectTeam(index) {
-      team = index
-      last[scope()] = team
-      syncRail($('#scope'), scope(), false)
-      group(scope(), false)
-    },
   })
   function init() {
     all('[data-name]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.name)))
-    makeRail('#scope', [t('teams'), t('sectors')], scope(), group)
+    makeRail('#scope', [t('teams'), t('sectors')], scope(), i => {
+      group(i)
+      rememberTeam()
+    })
     group(scope(), false)
     makeRail('#trustNav', [copy.security, copy.deployment, 'Model Center'], trust, (n) => {
       changeTrust(n)
@@ -322,8 +334,12 @@
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     if (a.hasAttribute('data-scope')) {
       const i = Number(a.dataset.scope)
+      e.preventDefault()
+      const target = address(last[i])
+      if (target.href !== location.href) history.pushState(null, '', target)
       syncRail($('#scope'), i)
       group(i)
+      $('#solutions').scrollIntoView({block:'start', behavior:canMove() ? 'smooth':'instant'})
     }
     if (a.getAttribute('href') === '#demo') {
       e.preventDefault()
@@ -340,11 +356,22 @@
       return
     }
     planner.close()
+    if (hash === 'solutions') {
+      const next = linkedTeam()
+      if (next !== team) {
+        team = next
+        last[scope()] = team
+        syncRail($('#scope'), scope(), false)
+        group(scope(), false)
+      }
+    }
     const i = trustIDs.indexOf(hash)
     if (i >= 0 && i !== trust) changeTrust(i)
   }
   document.addEventListener('localechange', init)
   window.addEventListener('hashchange', syncHash)
+  // Two entries can have the same section hash and different solution queries.
+  window.addEventListener('popstate', syncHash)
   init()
   syncHash()
   const lightSurfaces = all('.landscape,.slab9')

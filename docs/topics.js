@@ -91,7 +91,7 @@ const guideTopics = [
   },
   {
     id: 'it-administrator', group: 1, icon: 'monitor-check', image: 'it-home.jpg',
-    path: 'modules/it-administrator', greek: 'modules/it-administrator',
+    path: 'modules/it-administrator', greek: 'el-gr/modules/it-administrator',
     en: [
       ["AI IT Administrator","Trace a ticket across identity, VPN and servers before approving a fix."],
       ["Triage","Zammad is the helpdesk system. KYRONIQ can classify an incoming ticket, suggest its priority and assign it to the relevant team. A VPN complaint could involve a locked account or a firewall issue."],
@@ -135,7 +135,7 @@ const guideTopics = [
   },
   {
     id: 'business-intelligence', group: 1, icon: 'chart-no-axes-combined', image: 'bi-exec.jpg',
-    path: 'modules/business-intelligence', greek: 'modules/business-intelligence',
+    path: 'modules/business-intelligence', greek: 'el-gr/modules/business-intelligence',
     en: [
       ["BI & Dashboard Studio","Turn an ERP question into a report that respects row-level access."],
       ["Data sources","Use the semantic models already defined in Power BI and Fabric. SQL Server and ERP connections can use read-only accounts for analysis."],
@@ -179,7 +179,7 @@ const guideTopics = [
   },
   {
     id: 'document-intelligence', group: 1, icon: 'scan-text', image: 'doc-ocr.jpg',
-    path: 'modules/document-intelligence', greek: 'modules/document-intelligence',
+    path: 'modules/document-intelligence', greek: 'el-gr/modules/document-intelligence',
     en: [
       ["Document Intelligence","Read scanned documents, verify extracted tables and trace answers to sources."],
       ["Capture","Optical character recognition (OCR) reads text in photos, scans and PDFs in Greek, English and Bulgarian. The platform identifies document types and extracts fields such as supplier, date and invoice lines."],
@@ -201,7 +201,7 @@ const guideTopics = [
   },
   {
     id: 'orchestrator', group: 1, icon: 'brain-circuit', image: 'usage.jpg',
-    path: 'modules/orchestrator', greek: 'modules/orchestrator',
+    path: 'modules/orchestrator', greek: 'el-gr/modules/orchestrator',
     en: [
       ["AI Orchestrator","See how the platform chooses a model, tools and approval path for each request."],
       ["Routing","The Orchestrator checks role, department, module and data sensitivity. These rules narrow the set of models that can answer. A personnel review, for example, can be restricted to a local model."],

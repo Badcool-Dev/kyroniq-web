@@ -9,7 +9,7 @@ main>section:is(#integrations,#solutions,#platform,#technical,.end){
 #solutions{--wash:radial-gradient(ellipse at 88% 42%,#112e659c,transparent 66%),linear-gradient(180deg,#08101f,#060e1a)}
 #platform{--wash:radial-gradient(ellipse at 78% 47%,#122f5991,#070d19 73%)}
 #technical{--wash:radial-gradient(ellipse at 70% 54%,#16397196,transparent 62%),linear-gradient(#091426,#081120)}
-.end{--wash:linear-gradient(90deg,#030816f5,#061630de 50%,#040b1e44),url(earth.png) center 52%/cover}
+.end{--wash:linear-gradient(90deg,#030816f5,#061630de 50%,#040b1e44),url(earth.webp) center 52%/cover}
 main>section:is(#integrations,#solutions,#platform,#technical,.end)::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--wash);
  --blending:min(26%,clamp(125px,14vw,230px));

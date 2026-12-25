@@ -140,10 +140,12 @@
     fitTimer = setTimeout(
       () => {
         if (!desk.matches || unavailable() || contact || armed || !el.isConnected) return
-        const { area, delta, head } = resting(section, true)
-        if (area.top >= head + 6 && area.bottom <= innerHeight - 8) return
-        const shift = area.bottom - area.top > innerHeight - head - 12 ? 0 : delta
-        if (Math.abs(shift) > 3 && Math.abs(shift) < innerHeight * 0.72) glideTo(shift)
+        const { area, head } = resting(section, true)
+        const top = head + 10, bottom = innerHeight - 12
+        if (area.bottom - area.top > bottom - top) return
+        // Reveal only the obscured edge. Never recenter a section on a click.
+        const shift = area.top < top ? area.top - top : Math.max(0, area.bottom - bottom)
+        if (Math.abs(shift) > 3 && Math.abs(shift) <= Math.min(140, innerHeight * 0.18)) glideTo(shift)
       },
       el.matches('#moduleChoices,#securityQuestions') ? 440 : 95
     )
@@ -241,7 +243,31 @@
   // Keep the same section in view when preceding translations reflow.
   let reading = null,
     restoreFrame = 0
+  // A fragment can resolve before the translated accordions above it have mounted.
+  // Only watch for initial layout changes. Never fight user input or history restore.
+  const entry = document.getElementById(location.hash.slice(1))
+  let initial = entry?.closest('main > section') && entry.matches('section,.anchor9')
+    && performance.getEntriesByType('navigation')[0]?.type === 'navigate'
+  if (initial) window.addEventListener('load', () => {
+    if (!initial) return
+    const layout = new ResizeObserver(alignEntry)
+    function alignEntry() {
+      if (!initial || document.querySelector('dialog[open]')) return
+      const top = entry.getBoundingClientRect().top
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+      const margin = parseFloat(getComputedStyle(entry).scrollMarginTop) || 0
+      const delta = top - padding - margin
+      if (Math.abs(delta) > 2) window.scrollBy({top: delta, behavior: 'instant'})
+    }
+    layout.observe(document.body)
+    for (const section of sections) {
+      if (section.contains(entry)) break
+      layout.observe(section)
+    }
+    setTimeout(() => layout.disconnect(), 2400)
+  }, {once:true})
   function cancelRestore() {
+    initial = false
     reading = null
     cancelAnimationFrame(restoreFrame)
   }

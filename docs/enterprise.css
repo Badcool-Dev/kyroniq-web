@@ -239,7 +239,7 @@
 #demo textarea{scrollbar-width:thin;scrollbar-color:#8fb4e580 transparent;field-sizing:content;max-height:10em}
 @media(max-width:720px){
  #dock .jump9 :is(button,a){font-size:.875rem;padding:8px 13px;gap:7px}
- #dock .jump9 button span{display:none}
+ #dock .jump9 a[data-scope]{display:none}
  .jump9 svg{width:16px}
 }
 @media(max-width:575px){
@@ -251,7 +251,7 @@
  #dock .jump9 a svg{display:none}
  .jump9{max-width:96%;padding:3px}
  .jump9 button{flex-shrink:0}
- #dock .jump9 button{width:42px}
+ #dock .jump9 button{width:auto}
 }
 @media(max-width:395px){
  .bar .brand img{width:110px}

@@ -283,8 +283,8 @@ function renderPath() {
     toolIcon(i) +
     (end ? '<b class="gate" aria-hidden="true"></b>' : '') +
     '</i>' +
-    toolsCatalog[i][0] +
-    '</span>'
+    (end && i === 1 ? copy.approvalRoute : toolsCatalog[i][0]) +
+    '</span>' 
   route.innerHTML =
     '<span class="conduit" aria-hidden="true"><span class="signal"></span></span>' +
     node(a) +

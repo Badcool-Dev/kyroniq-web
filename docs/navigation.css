@@ -66,6 +66,8 @@ header #navigation[data-enhanced] { padding:0; border:0; background:none; box-sh
   border-radius:inherit;
   opacity:0;
   transition:opacity .16s ease;
+}
+.navReflection span, .bar .lang[data-glass-host]::before {
   background:radial-gradient(ellipse 66% 30% at 36% 0%, #efffff72,transparent),
     radial-gradient(ellipse 80% 47% at 72% 112%,#85d5ff78,transparent),
     linear-gradient(150deg,#96ceff45,#599cff2a 56%,#8acfff40);
@@ -75,7 +77,13 @@ header #navigation[data-enhanced] { padding:0; border:0; background:none; box-sh
 #primaryLinks {
   display:none;
   position:absolute;
-  inset:calc(100% + 13px) 0 auto;
+  top:calc(100% + 9px);
+  width:max-content;
+  min-width:232px;
+  max-width:min(360px, 85vw);
+  left:var(--pin,60px);
+  translate:-50% 0;
+  isolation:isolate;
   z-index:5;
   border-radius:24px;
   background:transparent;
@@ -90,7 +98,7 @@ header #navigation[data-enhanced] { padding:0; border:0; background:none; box-sh
   display:grid;
   border-radius:inherit;
   color:#e5f0ff;
-  background-color:#06142a80;
+  background-color:#06142ac2;
   box-shadow:inset 0 0 0 1px #bfdcff24,0 12px 30px #01061340;
 }
 .bar [data-glass-popup]:not([data-glass-off]):is([data-glass-arriving],[data-ending-style]) > [data-glass-list] {
@@ -106,27 +114,54 @@ header #navigation[data-enhanced] { padding:0; border:0; background:none; box-sh
   position:relative;
   overflow:hidden;
   align-content:start;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  padding:9px;
-  gap:3px;
+  grid-template-columns:minmax(0,1fr);
 }
-#primaryLinks a {
+/* Both panels open from the active pill, with one row per beat. */
+.bar :is(#primaryLinks,#locales) > [data-glass-list] {
+  padding:7px;
+  gap:2px;
+  max-height:calc(100dvh - 112px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.bar :is(#primaryLinks,#locales) a {
   display:flex;
   align-items:center;
-  min-height:50px;
-  padding:9px 13px;
-  font-size:.96em;
+  min-height:44px;
+  padding:10px 14px;
+  font-size:.94rem;
+  font-weight:510;
   line-height:1.32;
+  letter-spacing:-.012em;
   border-radius:17px;
   transition:background-color .2s,box-shadow .25s;
 }
 #primaryLinks a span { display:flex; gap:12px; align-items:center }
-#primaryLinks a:is(:hover,:focus-visible) {
+.bar :is(#primaryLinks,#locales) a:is(:hover,:focus-visible) {
   background-color:#9fcbff24;
   box-shadow:inset 0 1px 1px #d8f6ff45,inset 0 0 0 1px #badfff17;
   color:white;
 }
-#primaryLinks svg { flex:none; width:19px; height:19px; color:#98caff }
+#primaryLinks svg { flex:none; width:18px; height:18px; color:#98caff }
+#navigation .navOption[data-glass-host] {isolation:isolate}
+.bar :is(.navOption,.lang)[data-glass-host]>canvas{transition:opacity .22s;opacity:.42}
+.bar :is(.navOption,.lang)[aria-expanded=false]:not(:hover):not(:focus-visible)>canvas{opacity:0}
+.bar .lang[data-glass-host] {
+  position:relative;
+  isolation:isolate;
+  border-radius:999px;
+  color:#d5e0f3;
+  min-height:40px;
+  padding-inline:10px;
+}
+.bar .lang[data-glass-host]::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;
+  opacity:0;
+
+}
+.bar .lang[data-glass-host]:is(:hover,:focus-visible,[aria-expanded=true])::before{opacity:1}
+.bar .lang[data-glass-host]::after{transition:transform .35s var(--settle)}
+@media(max-width:1100px){.bar .lang[data-glass-host]{padding-inline:5px}}
 @media (max-width:1220px) {
   #navigation .navOption { padding-inline:10px }
   html:not([lang=en]) #navigation .navOption { padding-inline:7px }
@@ -134,14 +169,15 @@ header #navigation[data-enhanced] { padding:0; border:0; background:none; box-sh
 @media (max-width:1060px) {
   #navigation .navOption { padding-inline:7px; gap:6px }
   html:not([lang=en]) #navigation .navOption { padding-inline:5px }
-  #primaryLinks a { padding-inline:8px }
+
 }
 @media (prefers-reduced-motion:no-preference) {
-  /* Keep the same press gesture when the GPU rendering path is unavailable. */
-  .primaryBar:has([data-glass-off]) .primaryTrack { transition:scale .38s cubic-bezier(.15,.83,.26,1.08) }
-  .primaryBar:has([data-glass-off]) .primaryTrack:hover { scale:1.006 1.026 }
-  .primaryBar:has([data-glass-off]) .primaryTrack:active { scale:1.012 1.075; transition-duration:.16s }
-  #navigation .down[aria-expanded=true]+.popover { animation:arrive .32s ease-out both }
+  #primaryLinks[data-open] { transition:left .32s cubic-bezier(.22,.74,.18,1) }
+  .bar .lang[data-glass-host]::before {transition:opacity .2s,scale .28s cubic-bezier(.15,.83,.26,1.08);scale:.8}
+  .bar .lang[data-glass-host]:is(:hover,:focus-visible,[aria-expanded=true])::before{scale:1}
+  .bar :is(.navOption,.lang)[data-glass-host]:active {scale:.97}
+  #navigation .down[aria-expanded=true]+.popover { animation:pour .38s cubic-bezier(.15,.83,.26,1.08) both }
+  #navigation .down[aria-expanded=true]+.popover a {animation:arrive .24s calc(55ms + 23ms * var(--glass-i,0)) ease-out both}
   .bar [data-glass-popup]:not([data-glass-off]) > [data-glass-list] {
     transition:background-color .24s,box-shadow .3s;
   }

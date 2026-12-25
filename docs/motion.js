@@ -164,6 +164,9 @@ function transitionShot(img,src,dir){
  finishShot(img)
  if(!canMove()||!dir||!outgoing.naturalWidth||outgoing.getAttribute('src')===src){img.src=src;return}
  old.removeAttribute('id');old.removeAttribute('style')
+ // Preserve the outgoing crop while the next screenshot gets its own focal point.
+ const focus=outgoing.style.getPropertyValue('--detail')
+ if(focus)old.style.setProperty('--detail',focus)
  old.className='leavingShot';old.alt='';old.setAttribute('aria-hidden','true')
  img.before(old);img.style.opacity='0'
  const item={old,animations:[]}

@@ -67,6 +67,12 @@ const kySite = (() => {
     for (const element of doc.querySelectorAll('[data-link]')) {
       element.setAttribute('href', destination(language, element.dataset.link))
     }
+    // Opening a solution link in another tab must keep its group and locale.
+    for (const link of doc.querySelectorAll('a[data-scope]')) {
+      const first = link.dataset.scope === '1' ? 'manufacturing' : 'production'
+      const locale = staticPage ? '' : 'lang=' + language + '&'
+      link.setAttribute('href', '?' + locale + 'solution=' + first + '#solutions')
+    }
     for (const link of doc.querySelectorAll('#locales a')) {
       const locale = locales[link.lang]
       link.setAttribute('href', staticPage ? '../' + locale.folder + '/' : '?lang=' + link.lang)

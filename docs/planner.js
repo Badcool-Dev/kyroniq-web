@@ -1,12 +1,17 @@
 // The brief stays in this dialog. Only explicit copy and download actions export it.
-function createDemoPlanner({ examples, titles, animate, getTeam, getHost, selectTeam }) {
+function createDemoPlanner({ examples, titles, animate, getTeam, getHost }) {
   const t = (key) => copy[key]
   const plan = $('#demo')
   const timePreference = kyGlass.reel(t)
-  let preferred = 2,
-    planTeam = -1,
-    manual = false,
-    returnHash = ''
+  // The dialog owns its drafts. Only the two explicitly edited fields are kept.
+  const drafts = new Map()
+  const systems = $('#demoSystems')
+  const goal = $('#demoGoal')
+  let preferred = 2
+  let planTeam = -1
+  let opener = null
+  let returning = false
+
   function agenda() {
     const m = examples[planTeam].module,
       scope = t('who' + planTeam)
@@ -29,11 +34,10 @@ function createDemoPlanner({ examples, titles, animate, getTeam, getHost, select
     $('#briefStatus').textContent = ''
   }
   function planFor(i) {
-    if (planTeam !== i || !manual) {
-      $('#demoSystems').value = examples[i].systems
-      $('#demoGoal').value = t('title' + i) + ' ' + t('story' + i)
-      manual = false
-    }
+    const draft = drafts.get(i)
+    systems.value = draft?.systems ?? examples[i].systems
+    goal.value = draft?.goal ?? t('title' + i) + ' ' + t('story' + i)
+    $('#resetBrief').hidden = !draft
     planTeam = i
     $('#demoWho').value = i
     $('#demoHost').value = preferred
@@ -48,36 +52,60 @@ function createDemoPlanner({ examples, titles, animate, getTeam, getHost, select
     $('#demoHost').innerHTML = [...titles(), t('both')]
       .map((v, i) => '<option value="' + i + '">' + v + '</option>')
       .join('')
-    planFor(el?.id === 'tailored' || planTeam < 0 || !manual ? getTeam() : planTeam)
-    returnHash = location.hash === '#demo' ? '' : location.hash
-    if (location.hash !== '#demo') history.replaceState(null, '', '#demo')
+    planFor(el?.id === 'tailored' || planTeam < 0 ? getTeam() : planTeam)
+    if (location.hash !== '#demo') {
+      opener = el?.closest('#primaryLinks')
+        ? document.getElementById($('#primaryLinks').getAttribute('aria-labelledby'))
+        : el?.closest('header') ? $('.toggle') : el
+      history.pushState({ plannerOpen: true }, '', '#demo')
+    }
+    returning = false
     timePreference.refresh()
     plan.showModal()
     plan.scrollTop = 0
     $('#dismissDemo').focus({ preventScroll: true })
     animate($('.planner'))
   }
-  $('#demoWho').onchange = (e) => {
-    const next = Number(e.target.value)
-    selectTeam(next)
-    planFor(next)
-  }
+  $('#demoWho').onchange = e => planFor(Number(e.target.value))
   $('#demoHost').onchange = (e) => {
     preferred = +e.target.value
     agenda()
   }
-  $('#demoSystems').oninput = $('#demoGoal').oninput = () => {
-    manual = true
+  function edit(field, value) {
+    drafts.set(planTeam, { ...drafts.get(planTeam), [field]: value })
+    $('#resetBrief').hidden = false
     $('#briefStatus').textContent = ''
   }
-  $('#dismissDemo').onclick = () => plan.close()
-  plan.onclick = (e) => {
-    if (e.target === plan) plan.close()
+  systems.oninput = () => edit('systems', systems.value)
+  goal.oninput = () => edit('goal', goal.value)
+  $('#resetBrief').onclick = () => {
+    drafts.delete(planTeam)
+    planFor(planTeam)
+    systems.focus({preventScroll:true})
   }
-  plan.addEventListener('close', () => {
-    if (location.hash === '#demo')
-      history.replaceState(null, '', returnHash || location.pathname + location.search)
+  function hide() {
+    if (!plan.open) return
+    plan.close()
+    if (opener?.isConnected) opener.focus({preventScroll:true})
+  }
+  function dismiss() {
+    if (returning) return
+    if (history.state?.plannerOpen) {
+      returning = true
+      history.back()
+    } else {
+      history.replaceState(null, '', '#solutions')
+      hide()
+      $('#solutions').scrollIntoView({block:'start'})
+      $('#tailored').focus({preventScroll:true})
+    }
+  }
+  $('#dismissDemo').onclick = dismiss
+  plan.addEventListener('cancel', e => {
+    e.preventDefault()
+    dismiss()
   })
+  plan.onclick = e => { if (e.target === plan) dismiss() }
   function brief() {
     const lines = [
       'KYRONIQ · ' + t('plan'),
@@ -109,9 +137,7 @@ function createDemoPlanner({ examples, titles, animate, getTeam, getHost, select
 
   return {
     open: demo,
-    close() {
-      if (plan.open) plan.close()
-    },
+    close: hide,
     selectHost(index) {
       preferred = index
     },
