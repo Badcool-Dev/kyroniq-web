@@ -45,89 +45,7 @@ function glide(lens,x,width,animate=true,stretch=.08){
  if(pulling)gsap.to(lens,{scaleX:1+stretch,scaleY:1-stretch*.8,duration:.105,ease:'power2.out'})
  gsap.to(lens,{scaleX:1,scaleY:1,duration:.31,delay:pulling?.105:0,ease:'back.out(1.6)'})
 }
-const nav=$('#navigation'),lens=$('.lens')
-let hot=null,currentNav=null
-// A click opens the first menu. From there the mouse can slide across the bar.
-const navToggles=all('#navigation .down')
-const activeToggle=()=>nav.querySelector('.down[aria-expanded=true]')
-let navTimeout,followed=null
-function pickMenu(button,via){
- clearTimeout(navTimeout)
- const old=activeToggle()
- if(old===button){
-  if(via==='click'&&followed!==button)closeMenus(false)
-  followed=null
-  return
- }
- closeMenus(false)
- followed=via==='hover'?button:null
- // ArrowDown can focus the first link before mutation observers run.
- button.nextElementSibling.inert=false
- button.setAttribute('aria-expanded','true')
-}
-nav.addEventListener('pointerover',e=>{
- if(!desktop.matches||e.pointerType!=='mouse')return
- clearTimeout(navTimeout)
- const item=e.target.closest('.drop,a')
- if(!item||!nav.contains(item))return
- const button=item.closest('.drop')?.querySelector('.down')
- hot=button||item
- const opened=activeToggle()
- if(opened&&button&&button!==opened)pickMenu(button,'hover')
- else if(opened&&!button)navTimeout=setTimeout(()=>closeMenus(false),125)
- showNav()
-})
-nav.addEventListener('pointerleave',e=>{
- if(!desktop.matches||e.pointerType!=='mouse')return
- hot=null
- showNav()
- clearTimeout(navTimeout)
- if(activeToggle())navTimeout=setTimeout(()=>{if(!nav.matches(':hover'))closeMenus(false)},230)
-})
-nav.addEventListener('keydown',e=>{
- if(!desktop.matches||e.altKey||e.ctrlKey||e.metaKey)return
- clearTimeout(navTimeout)
- const parent=e.target.closest('.drop')
- if(!parent)return
- const b=parent.querySelector('.down'),items=Array.from(b.nextElementSibling.querySelectorAll('a,button'))
- const direction={ArrowRight:1,ArrowLeft:-1,ArrowUp:-1,ArrowDown:1}[e.key]
- if(!direction)return
- e.preventDefault();hot=null
- if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-  const next=navToggles[(navToggles.indexOf(b)+direction+navToggles.length)%navToggles.length]
-  if(activeToggle())pickMenu(next,'keyboard')
-  next.focus()
- }else{
-  if(activeToggle()!==b)pickMenu(b,'keyboard')
-  const index=e.target===b?(direction>0?0:items.length-1):(items.indexOf(e.target)+direction+items.length)%items.length
-  items[index].focus()
- }
-})
-function showNav(animate=true){
- const focused=nav.querySelector(':scope > a:focus-visible, .down:focus-visible')
- const active=desktop.matches?(hot||activeToggle()||focused):null
- if(active===currentNav&&animate)return
- const target=active?.closest('.drop')||active
- // Measure the stable layout box, independent of any pressed-button transform.
- const x=target?.offsetLeft,width=target?.offsetWidth
- lens.toggleAttribute('data-moving',!!(animate&&currentNav&&target))
- lens.toggleAttribute('data-lit',!!target)
- currentNav=active
- if(!target)return
- lens.style.translate=x+'px 0'
- lens.style.width=width+'px'
-}
-nav.addEventListener('focusin',e=>{
- if(!e.target.matches(':focus-visible'))return
- hot=null
- const opened=activeToggle()
- if(opened&&e.target.matches('#navigation > a'))closeMenus(false)
- else if(opened&&e.target.matches('.down')&&e.target!==opened)pickMenu(e.target,'keyboard')
- showNav()
-})
-nav.addEventListener('focusout',()=>requestAnimationFrame(()=>showNav()))
-new MutationObserver(()=>showNav()).observe(nav,{attributes:true,attributeFilter:['aria-expanded'],subtree:true})
-desktop.addEventListener('change',()=>{closeMenus();hot=null;showNav(false)})
+desktop.addEventListener('change',()=>closeMenus())
 
 const group=$('#scenarios')
 let drag=null,ignoreClick=false
@@ -144,7 +62,7 @@ function positionSelection(animate=false){
  glide(slider,active.offsetLeft,active.offsetWidth,animate,.11)
 }
 function layout(){
- positionSelection();showNav(false)
+ positionSelection()
 }
 group.addEventListener('keydown',e=>{
  const buttons=controls(),index=buttons.indexOf(e.target)
@@ -197,9 +115,8 @@ function endDrag(e){
 group.addEventListener('click',e=>{if(ignoreClick&&e.detail){e.preventDefault();e.stopImmediatePropagation();ignoreClick=false}},true)
 for(const name of ['pointerup','pointercancel','blur'])window.addEventListener(name,endDrag)
 group.addEventListener('lostpointercapture',endDrag)
-document.addEventListener('localechange',()=>{drag=null;hot=null;layout()})
+document.addEventListener('localechange',()=>{drag=null;layout()})
 new ResizeObserver(layout).observe(group)
-new ResizeObserver(()=>showNav(false)).observe(nav)
 document.fonts.ready.then(layout)
 layout()
 
@@ -228,7 +145,7 @@ function pressFeedback(e){
 }
 document.addEventListener('pointerdown',e=>{if(e.button===0)pressFeedback(e)})
 document.addEventListener('keydown',e=>{if(!e.repeat&&['Enter',' '].includes(e.key))pressFeedback(e)})
-window.addEventListener('blur',()=>{clearTimeout(navTimeout);hot=null;closeMenus();showNav()})
+window.addEventListener('blur',()=>closeMenus())
 
 // Animate complete, unedited screens. Wait for decode before moving the old frame.
 const shotTransitions=new Map()

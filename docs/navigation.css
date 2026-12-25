@@ -1,0 +1,133 @@
+/* One toolbar, one popup. Keep the native links until the desktop kit mounts. */
+#primaryNav:empty, #navigation[data-enhanced] > :not(#primaryNav) { display:none }
+header #navigation[data-enhanced] { padding:0; border:0; background:none; box-shadow:none }
+.primaryBar { position:relative; line-height:1 }
+#navigation .primaryTrack {
+  position:relative;
+  display:flex;
+  align-items:center;
+  isolation:isolate;
+  border-radius:999px;
+  padding:4px;
+  height:48px;
+  color:#e0eafe;
+  background:linear-gradient(167deg,#c7e4ff17,transparent 58%,#539fff10),#14233b;
+  box-shadow:inset 0 1px 1px #e6f4ff55,inset 0 -1px 1px #8acbff36,
+    inset 0 0 0 1px #cee8ff24,0 6px 24px #01081755;
+}
+#navigation .navOption {
+  position:relative;
+  z-index:1;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  padding:0 clamp(12px,1.15vw,19px);
+  height:40px;
+  font:inherit;
+  font-weight:530;
+  letter-spacing:-.018em;
+  color:#d5e0f3;
+  white-space:nowrap;
+  border-radius:999px;
+  background:none;
+  transition:color .18s ease;
+}
+#navigation .navOption:is(:focus-visible,:hover,[aria-expanded=true]) { color:white }
+#navigation .navOption[aria-expanded]::after {
+  content:"";
+  width:7px;
+  height:7px;
+  margin-top:-3px;
+  border:solid currentColor;
+  border-width:0 1.4px 1.4px 0;
+  transform:rotate(45deg);
+  transition:transform .35s var(--settle);
+}
+#navigation .navOption[aria-expanded=true]::after { transform:translateY(3px) rotate(225deg) }
+.navReflection { position:absolute; inset:4px 0; pointer-events:none; overflow:hidden; border-radius:inherit }
+.navReflection span {
+  position:absolute;
+  inset-block:0;
+  border-radius:inherit;
+  opacity:0;
+  transition:opacity .16s ease;
+  background:radial-gradient(ellipse 66% 30% at 36% 0%, #efffff88,transparent),
+    radial-gradient(ellipse 80% 47% at 72% 112%,#85d5ff9c,transparent),
+    linear-gradient(150deg,#96ceff55,#599cff39 56%,#8acfff4f);
+  box-shadow:inset 0 1px 1px #f4fcffb5,inset 0 -1px 2px #98ceff9e,
+    inset 0 0 0 1px #c7e6ff47,inset 0 0 9px #8bc7ff46,0 3px 8px #030e2438;
+}
+#primaryLinks {
+  display:none;
+  position:absolute;
+  inset:calc(100% + 13px) 0 auto;
+  z-index:5;
+  border-radius:25px;
+  background:transparent;
+  border:0;
+  backdrop-filter:none;
+}
+#primaryLinks::before { content:""; position:absolute; inset:-15px 0 100% }
+#primaryLinks:is([data-open],[data-ending-style]) { display:block }
+#primaryLinks[data-ending-style] { pointer-events:none }
+#primaryLinks > [data-glass-list] {
+  position:relative;
+  display:grid;
+  overflow:hidden;
+  align-content:start;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  padding:9px;
+  gap:3px;
+  border-radius:inherit;
+  color:#e5f0ff;
+  background:linear-gradient(140deg,#4a85d32e,transparent 70%),#091a32d9;
+  box-shadow:inset 0 1px 1px #effaff55,inset 0 0 0 1px #cae7ff29,0 20px 46px #01051478;
+}
+#primaryLinks:not([data-glass-off]):is([data-glass-arriving],[data-ending-style]) > [data-glass-list] {
+  background:none;
+  box-shadow:none;
+}
+#primaryLinks[data-glass-off] > [data-glass-list] { background-color:#0a1a31fa; transform-origin:50% 0 }
+#primaryLinks a {
+  display:flex;
+  align-items:center;
+  min-height:50px;
+  padding:9px 13px;
+  font-size:.96em;
+  line-height:1.32;
+  border-radius:17px;
+  transition:background-color .2s,box-shadow .25s;
+}
+#primaryLinks a span { display:flex; gap:12px; align-items:center }
+#primaryLinks a:is(:hover,:focus-visible) {
+  background-color:#9fcbff24;
+  box-shadow:inset 0 1px 1px #d8f6ff45,inset 0 0 0 1px #badfff17;
+  color:white;
+}
+#primaryLinks svg { flex:none; width:19px; height:19px; color:#98caff }
+@media (max-width:1220px) {
+  #navigation .navOption { padding-inline:10px }
+  html:not([lang=en]) #navigation .navOption { padding-inline:7px }
+}
+@media (max-width:1060px) {
+  #navigation .navOption { padding-inline:7px; gap:6px }
+  html:not([lang=en]) #navigation .navOption { padding-inline:5px }
+  #primaryLinks a { padding-inline:8px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  /* Keep the same press gesture when the GPU rendering path is unavailable. */
+  .primaryBar:has([data-glass-off]) .primaryTrack { transition:scale .42s cubic-bezier(.18,.84,.25,1.44) }
+  .primaryBar:has([data-glass-off]) .primaryTrack:hover { scale:1.009 1.04 }
+  .primaryBar:has([data-glass-off]) .primaryTrack:active { scale:1.018 1.12; transition-duration:.16s }
+  #navigation .down[aria-expanded=true]+.popover { animation:arrive .32s ease-out both }
+  #primaryLinks[data-glass-off][data-open] > [data-glass-list] { animation:pour .5s cubic-bezier(.16,.76,.25,1.12) both }
+  #primaryLinks[data-glass-off][data-ending-style] > [data-glass-list] { animation:pour .21s ease-in reverse both }
+  #primaryLinks[data-glass-off][data-open] a { animation:arrive .29s calc(78ms + 23ms * var(--glass-i)) ease-out both }
+  #primaryLinks:not([data-glass-off]) .navSwap { animation:replaceLinks .32s calc(16ms * var(--glass-i)) var(--settle) backwards }
+  @keyframes replaceLinks { from { opacity:0; transform:translateY(-9px) } }
+}
+@media (forced-colors:active) {
+  #primaryLinks > [data-glass-list], #navigation .primaryTrack { background:Canvas; border:1px solid CanvasText }
+  #navigation .navOption[aria-expanded=true] { outline:2px solid Highlight }
+}

@@ -267,3 +267,54 @@ test('preview remembers the language, preserves deep links and retains credit', 
   }
   await delay(40)
 })
+
+test('one glass toolbar follows the pointer, supports arrows, and keeps localized links', async (t) => {
+  const { w, doc, $, all } = openPage(t, '?lang=en')
+  const key = (node, key) =>
+    node.dispatchEvent(new w.KeyboardEvent('keydown', { bubbles: true, cancelable: true, key }))
+  const until = async (ready) => {
+    for (let i = 0; i < 80 && !ready(); i++) await delay(15)
+    assert.ok(ready(), String(ready))
+  }
+  await until(() => $('#primaryNav .navOption'))
+  assert.equal(all('#primaryNav [role=toolbar]').length, 1)
+  assert.equal(all('#primaryNav [data-glass-host]').length, 1)
+  assert.equal(all('#primaryNav .navOption').length, 5)
+  const [platform, solutions] = all('#primaryNav button')
+  const panel = $('#primaryLinks')
+  platform.click()
+  await until(() => panel.hasAttribute('data-open'))
+  assert.equal(platform.getAttribute('aria-expanded'), 'true')
+  assert.equal(all('#primaryLinks a').length, 6)
+  assert.ok(panel.hasAttribute('data-open'))
+  platform.dispatchEvent(new w.MouseEvent('pointerout', { bubbles: true, relatedTarget: solutions }))
+  solutions.dispatchEvent(new w.MouseEvent('pointerover', { bubbles: true, relatedTarget: platform }))
+  await until(() => solutions.getAttribute('aria-expanded') === 'true')
+  assert.equal($('#primaryLinks'), panel)
+  assert.equal(platform.getAttribute('aria-expanded'), 'false')
+  assert.equal(solutions.getAttribute('aria-expanded'), 'true')
+  assert.equal(all('#primaryLinks a').length, 4)
+  key(solutions, 'ArrowDown')
+  assert.equal(doc.activeElement, $('#primaryLinks a'))
+  key(doc.activeElement, 'ArrowUp')
+  assert.equal(doc.activeElement, $('#primaryLinks a:last-child'))
+  key(doc.activeElement, 'Escape')
+  await until(() => !panel.hasAttribute('data-open'))
+  assert.equal(doc.activeElement, solutions)
+  assert.equal(panel.hasAttribute('data-open'), false)
+  assert.equal(solutions.getAttribute('aria-expanded'), 'false')
+  for (const lang of ['bg', 'el', 'en']) {
+    $('#locales [lang=' + lang + ']').click()
+    const label = $('#navigation [data-t=platform]').textContent
+    await until(() => (platform.querySelector('.sr-only') || platform).textContent.trim() === label)
+    solutions.click()
+    await until(() => panel.hasAttribute('data-open'))
+    const destinations = (selector) =>
+      all(selector + ' a').map((a) => [a.textContent.trim(), a.hash, a.dataset.scope])
+    assert.deepEqual(destinations('#primaryLinks'), destinations('#solutionLinks'))
+    $('#primaryLinks a[data-scope="1"]').click()
+    await until(() => !panel.hasAttribute('data-open'))
+    assert.equal($('#scope [aria-pressed=true]'), all('#scope button')[1])
+    assert.equal(panel.hasAttribute('data-open'), false)
+  }
+})

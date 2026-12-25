@@ -1,4 +1,4 @@
-# KYRONIQ homepage handoff · V17
+# KYRONIQ homepage handoff · V18
 
 This package supplies three static homepages and a versioned asset directory. Use it to trial the design alongside the current site. The existing site still serves the product pages, demo and contact forms, legal pages and portal. The package makes no changes to DNS, databases or application services.
 

@@ -112,6 +112,7 @@
     if (!topic) return
     event.preventDefault()
     origin = link.closest('header') ? link.closest('.drop')?.querySelector('.down') || link : link
+    if (link.closest('#primaryLinks')) origin = document.getElementById($('#primaryLinks').getAttribute('aria-labelledby'))
     if (link.closest('header') && !desktop.matches) origin = $('.toggle')
     history.pushState({ guideOpen: true }, '', link.hash)
     read(topic)

@@ -265,10 +265,6 @@ document.addEventListener('click', (e) => {
     return
   }
   if (target?.matches('.down')) {
-    if (target.closest('nav') && desktop.matches) {
-      pickMenu(target, 'click')
-      return
-    }
     let show = target.getAttribute('aria-expanded') !== 'true'
     closeMenus(!target.closest('nav'))
     target.setAttribute('aria-expanded', show)

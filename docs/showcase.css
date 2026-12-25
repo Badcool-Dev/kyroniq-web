@@ -66,7 +66,7 @@
    two image widths. Rotating around that center keeps the light tangent
    to the photographed edge at every size without per-frame JS. */
 .sunrise {
-  --arc: 5.8deg;
+  --arc: 7.6deg;
   position: absolute;
   inset: 43.76% 0 auto;
   width: clamp(312px, 38%, 740px);
@@ -76,13 +76,13 @@
   transform-origin: 50% calc(50% + max(2460px, 200vw));
   transform-origin: 50% calc(50% + 200cqw);
   background:
-    radial-gradient(ellipse 11% 3% at 50% 50%, #fff, #f3fcffb8 24%, transparent),
+    radial-gradient(ellipse 12% 4% at 50% 50%, #fff, #f3fcffb8 24%, transparent),
     radial-gradient(ellipse 16% 12% at 50% 49%, #e8faffcf, #8cdcff60 37%, transparent),
-    radial-gradient(ellipse 46% 29% at 50% 49%, #5abaff94, #3e94ff30 51%, transparent),
-    radial-gradient(ellipse closest-side, #1877ff55, transparent);
+    radial-gradient(ellipse 46% 29% at 50% 49%, #77caffbd, #3e94ff53 51%, transparent),
+    radial-gradient(ellipse closest-side, #1877ff6b, transparent);
 }
-@media (max-width: 840px) { .sunrise { --arc: 3.6deg; } }
-@media (max-width: 575px) { .sunrise { --arc: 2.15deg; } }
+@media (max-width: 840px) { .sunrise { --arc: 4.7deg; } }
+@media (max-width: 575px) { .sunrise { --arc: 2.85deg; } }
 @media (prefers-reduced-motion: no-preference) {
   /* Use the same light cycle for the reflection in the top bevel. The
      moving strip is only as tall as the frame, leaving the image clear. */
@@ -102,20 +102,41 @@
     background:
       radial-gradient(ellipse 42% 33% at 50% 0, #e6f9ffbd, transparent),
       radial-gradient(ellipse 50% 100% at 50% 0, #75c4ff54, transparent);
-    --travel: min(20.2vw, 430px);
+    --travel: min(26.4vw, 530px);
     --west: translateX(calc(-1 * var(--travel)));
     --east: translateX(var(--travel));
   }
   .sunrise, #dashboard::before {
-    animation: daybreak 17s cubic-bezier(.39,0,.61,1) -5s infinite alternate paused;
+    animation: daybreak 11s cubic-bezier(.38,0,.62,1) -2.75s infinite alternate paused;
   }
-  .intro[data-daylight] .sunrise, .intro[data-daylight] + #dock #dashboard::before {
+  /* The first light rises from the same point as the moving rim. */
+  .sunrise::before {
+    content: "";
+    position: absolute;
+    inset: -25% -10%;
+    background:
+      radial-gradient(ellipse 32% 14%, #e1fbff95, #9adeff45 40%, transparent),
+      radial-gradient(ellipse closest-side, #3a91ff7a, transparent);
+    animation: firstLight 2s .12s cubic-bezier(.25,.55,.3,1) both paused;
+  }
+  @keyframes firstLight {
+    from { opacity:0; transform:translateY(12px) scale(.38,.16); }
+    38% { opacity:1; transform:translateY(-3px) scale(.92,.9); }
+    to { opacity:.22; transform:scale(1.15,1); }
+  }
+  #stars { animation: skyDrift 13s ease-in-out infinite alternate paused; }
+  @keyframes skyDrift {
+    from { transform:translate3d(-12px,4px,0); opacity:.58; }
+    to { transform:translate3d(12px,-7px,0); opacity:1; }
+  }
+  .intro[data-daylight] :is(#stars,.sunrise), .intro[data-daylight] .sunrise::before,
+  .intro[data-daylight] + #dock #dashboard::before {
     animation-play-state: running;
   }
   @keyframes daybreak {
-    from { transform: var(--west); opacity: .48; }
+    from { transform: var(--west); opacity: .7; }
     48% { opacity: 1; }
-    to { transform: var(--east); opacity: .6; }
+    to { transform: var(--east); opacity: .75; }
   }
   /* One quiet reading order, independent of the ambient light. The screen
      and its controls arrive as a single piece, without tilting the product. */

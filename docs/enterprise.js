@@ -147,14 +147,6 @@
     )
     sceneText(move)
   }
-  all('[data-scope]').forEach(
-    (a) =>
-      (a.onclick = () => {
-        const i = +a.dataset.scope
-        syncRail($('#scope'), i)
-        group(i)
-      })
-  )
   $('#sceneShot').onclick = () => showImage(examples[team].module, false, moduleOrder)
   function factRow(label, body, ico) {
     return (
@@ -328,6 +320,11 @@
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a')
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    if (a.hasAttribute('data-scope')) {
+      const i = Number(a.dataset.scope)
+      syncRail($('#scope'), i)
+      group(i)
+    }
     if (a.getAttribute('href') === '#demo') {
       e.preventDefault()
       planner.open(a)

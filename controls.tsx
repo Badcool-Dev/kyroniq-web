@@ -1,3 +1,4 @@
+import { PrimaryNav } from '@/components/header/PrimaryNav'
 import { useState, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createPortal } from 'react-dom'
@@ -97,8 +98,7 @@ function Panels({modules=false}:{modules?:boolean}){
  </GlassAccordion>
 }
 
-// Only the standalone language switch needs a glass anchor. The main
-// navigation uses one shared lens and the menu transition in liquid.js.
+// Use the original language links for both static and in-page language changes.
 function Navigation({button}:{button:HTMLButtonElement}){
  const panel=button.nextElementSibling as HTMLElement
  const [active,setActive]=useState(false)
@@ -174,11 +174,13 @@ function insert(element:HTMLElement,node:ReactNode,alt?:HTMLElement){
  root.render(node)
  return root
 }
-const headers=Array.from(document.querySelectorAll<HTMLButtonElement>('header button.lang'))
-const navHost=document.createElement('div')
-document.body.append(navHost)
-document.documentElement.setAttribute('data-popup-kit','')
-insert(navHost,<>{headers.map(button=><Navigation key={button.getAttribute('aria-controls')} button={button}/>)}</>)
+const primaryHost=document.createElement('div')
+primaryHost.id='primaryNav'
+id('navigation').append(primaryHost)
+insert(primaryHost,<PrimaryNav sprite={kySite.asset('ui.svg')}/>)
+const languageHost=document.createElement('div')
+document.body.append(languageHost)
+insert(languageHost,<Navigation button={document.querySelector<HTMLButtonElement>('header button.lang')!}/>)
 const groups=insert(id('moduleChoices'),<Panels key={lang} modules/>,id('modules'))
 const faq=insert(id('securityQuestions'),<Panels/>,id('faqs'))
 const provider=insert(id('providerChoice'),<Provider/>,id('vendor').parentElement!)
