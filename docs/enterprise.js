@@ -350,26 +350,6 @@
   window.addEventListener('hashchange', syncHash)
   init()
   syncHash()
-  const seen = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries)
-        if (entry.isIntersecting) {
-          seen.unobserve(entry.target)
-          if (canMove())
-            gsap.from(entry.target, {
-              opacity: 0.42,
-              y: 17,
-              duration: 0.72,
-              ease: 'power3.out',
-              clearProps: 'transform,opacity',
-            })
-        }
-    },
-    { threshold: 0.035 }
-  )
-  all(
-    '#solutions .row9,.landscape,#trust .row9,#trust .split9:first-of-type,#technical .row9,#company>div'
-  ).forEach((el) => seen.observe(el))
   const lightSurfaces = all('.landscape,.slab9')
   const motionVisibility = new IntersectionObserver((entries) => {
     for (const entry of entries) entry.target.toggleAttribute('data-in-view', entry.isIntersecting)

@@ -97,8 +97,8 @@ function Panels({modules=false}:{modules?:boolean}){
  </GlassAccordion>
 }
 
-// The existing links retain their semantics and the menu can still follow
-// the pointer across the bar. The Select surface handles the stretch.
+// Only the standalone language switch needs a glass anchor. The main
+// navigation uses one shared lens and the menu transition in liquid.js.
 function Navigation({button}:{button:HTMLButtonElement}){
  const panel=button.nextElementSibling as HTMLElement
  const [active,setActive]=useState(false)
@@ -174,7 +174,7 @@ function insert(element:HTMLElement,node:ReactNode,alt?:HTMLElement){
  root.render(node)
  return root
 }
-const headers=Array.from(document.querySelectorAll<HTMLButtonElement>('header button.down'))
+const headers=Array.from(document.querySelectorAll<HTMLButtonElement>('header button.lang'))
 const navHost=document.createElement('div')
 document.body.append(navHost)
 document.documentElement.setAttribute('data-popup-kit','')

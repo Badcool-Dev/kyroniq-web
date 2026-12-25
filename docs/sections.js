@@ -164,19 +164,16 @@
     const head = header.getBoundingClientRect().bottom
     const space = innerHeight - head
     if (space < 290) return
-    const radius = desk.matches ? clamp(space * 0.115, 40, 96) : clamp(space * 0.078, 28, 64)
+    const radius = desk.matches ? clamp(space * 0.06, 22, 46) : 18
     let shift = Infinity
     for (const section of sections) {
       const rect = section.getBoundingClientRect()
       if (rect.bottom < head || rect.top > innerHeight) continue
       const delta = resting(section).delta
       if (Math.abs(delta) > radius || Math.abs(delta) >= Math.abs(shift)) continue
-      // A few pixels of overshoot are fine. Never pull a reader back to a
-      // point they just scrolled away from.
-      const overshoot = desk.matches ? Math.min(48, radius * 0.7) : 10
-      if (travel * delta < 0 && (Math.abs(delta) > overshoot || Math.abs(delta + travel) < radius))
-        continue
-      if (Math.abs(delta + travel) <= Math.abs(delta)) continue
+      // Only settle in the direction of travel. An overshoot should never
+      // reverse a wheel gesture, even when it ends close to a section.
+      if (travel * delta < 0) continue
       shift = delta
     }
     if (!Number.isFinite(shift) || Math.abs(shift) < 2) return

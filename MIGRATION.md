@@ -1,4 +1,4 @@
-# KYRONIQ homepage handoff · V16
+# KYRONIQ homepage handoff · V17
 
 This package supplies three static homepages and a versioned asset directory. Use it to trial the design alongside the current site. The existing site still serves the product pages, demo and contact forms, legal pages and portal. The package makes no changes to DNS, databases or application services.
 
@@ -23,6 +23,7 @@ Preserve the current language selection at `/` and the trailing slash on the thr
 
 - Review copy, screenshots, translations and brand permissions with the product owner. The approval, model and deployment examples use sample data. The optional planner copies or downloads a brief locally. It does not send the text to the demo form.
 - On a laptop and phone, test keyboard navigation, the language switch, product tour, Microsoft 365 dialog, approvals, deployment panel, guide links and browser Back. Check `#guide-security` on a fresh page load.
+- Open Platform, move to Solutions and back, then use the arrow keys and Escape. Check for one highlight and one visible menu. Reopen with Down and check that focus enters the menu.
 - Pause the background with the control beside the horizon, then resume it. With reduced motion enabled, verify that the sky stays still and the control disappears.
 - Verify that demo, contact, sign-in and policy links open the intended destinations in each language. Confirm that existing deep links, redirects, cookies and signed-in sessions still behave as expected.
 - Test with scripts disabled. The static headline, demo link and localised product index should be usable. Check for blocked fonts, SVGs or scripts under the host's security headers. Fix incompatibilities before launch.

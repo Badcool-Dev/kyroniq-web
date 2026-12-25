@@ -11,7 +11,6 @@ header{background:linear-gradient(180deg,#040919d6,#060d1bbd);border-color:#b3d6
   box-shadow:inset 0 1px 1px #e4f3ff26,inset 0 -1px 2px #a0c9ff17,0 6px 21px #01040d42;
   border-color:#cfe7ff31;
  }
- #navigation .lens{background-color:#457ec746;box-shadow:var(--frost)}
  #navigation .down:after{margin:0 0 3px 1px;transition:transform .32s var(--settle),border-color .3s}
  #navigation [aria-expanded=true]:after{transform:translateY(3px) rotate(225deg);border-color:#d4eaff}
  #navigation .popover{top:calc(100% + 15px);animation:none;transform-origin:top left;min-width:236px}
@@ -208,12 +207,9 @@ header{background:linear-gradient(180deg,#040919d6,#060d1bbd);border-color:#b3d6
  opacity:0;transition:opacity .42s
 }
 @media(min-width:841px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .moduleGlass{
-  transform:perspective(1350px) rotateY(-7.5deg) rotateX(1.5deg);
-  transition:transform .82s cubic-bezier(.2,.8,.17,1),box-shadow .45s
- }
+ .moduleGlass{transition:translate .42s var(--settle),box-shadow .45s}
  .moduleStage:is(:hover,:focus-within) .moduleGlass{
-  transform:translateY(-3px);transition-duration:.59s,.45s;
+  translate:0 -2px;
   box-shadow:inset 0 0 0 1px #c7e4ff66,inset 0 1px 1px #deefff87,0 25px 55px -14px #010817c9
  }
  .moduleStage:hover .moduleGlass:after{opacity:1}

@@ -6,51 +6,66 @@ const kyGlass=(()=>{
  const press=(el,yes)=>el.classList.toggle('held',yes)
  const near=(a,b)=>Math.abs(a-b)<.01
 
- // The active dropdown moves from its previous geometry, even when the pointer
- // changes menus before the first one has finished opening.
- let current=null
+ // One surface moves between navigation labels. The standalone language
+ // switch uses the kit when available and this same fallback otherwise.
+ let current=null,closingPanel=null
  function menuMotion(){
-  if(document.documentElement.hasAttribute('data-popup-kit'))return
-  const next=$('header .down[aria-expanded=true]'),old=current
-  if(old===next)return
+  const selector=document.documentElement.hasAttribute('data-popup-kit')?'#navigation':'header'
+  const next=$(selector+' .down[aria-expanded=true]')
+  if(current===next)return
+  if(closingPanel){
+   closingPanel.removeAttribute('data-fold')
+   closingPanel.getAnimations().forEach(a=>a.cancel())
+   closingPanel=null
+  }
+  const old=current
   current=next
-  const p=old?.nextElementSibling,q=next?.nextElementSibling
-  let from=null
-  if(p){
-   p.inert=true
+  const previous=old?.nextElementSibling
+  let origin
+  if(previous){
+   previous.inert=true
    if(motion()&&(desktop.matches||old.matches('.lang'))){
-    p.setAttribute('data-fold','')
-    from=p.getBoundingClientRect()
-    p.getAnimations().forEach(x=>x.cancel())
-    if(!next){
-     const r=old.getBoundingClientRect(),box=p.getBoundingClientRect()
-     const scale=Math.min(1,r.width/box.width)
-     const end='translate('+(r.left-box.left)+'px,'+(r.top-box.top)+'px) scale('+scale+','+r.height/box.height+')'
-     const close=p.animate([{opacity:1,transform:'none'},{opacity:.66,offset:.46},{opacity:0,transform:end,borderRadius:'55px'}],{duration:225,easing:'cubic-bezier(.45,0,.42,1)'})
-     close.onfinish=()=>p.removeAttribute('data-fold')
-    }else p.removeAttribute('data-fold')
+    previous.setAttribute('data-fold','')
+    origin=previous.getBoundingClientRect()
+    previous.getAnimations({subtree:true}).forEach(a=>a.cancel())
+    if(next)previous.removeAttribute('data-fold')
+    else{
+     const close=previous.animate([
+      {opacity:1,transform:'none'},
+      {opacity:0,transform:'translateY(-6px) scale(.98)'}
+     ],{duration:150,easing:'ease-in'})
+     closingPanel=previous
+     close.onfinish=()=>{
+      previous.removeAttribute('data-fold')
+      if(closingPanel===previous)closingPanel=null
+     }
+    }
    }
   }
   if(!next)return
-  q.inert=false
-  q.removeAttribute('data-fold')
-  q.getAnimations({subtree:true}).forEach(a=>a.cancel())
+  const panel=next.nextElementSibling
+  panel.inert=false
+  panel.removeAttribute('data-fold')
+  panel.getAnimations({subtree:true}).forEach(a=>a.cancel())
   if(!motion())return
-  const jump=from&&desktop.matches&&old.closest('nav')&&next.closest('nav')&&from.width
-  const a=jump?from:next.getBoundingClientRect(),b=q.getBoundingClientRect()
-  if(!b.width)return
-  const x=a.left-b.left,y=a.top-b.top,sx=a.width/b.width,sy=a.height/b.height
-  const start='translate('+x+'px,'+y+'px) scale('+sx+','+sy+')'
-  const mobile=!desktop.matches&&!next.matches('.lang')
-  const keys=mobile?[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}]:[
-   {transform:start,opacity:jump?1:.15,borderRadius:jump?'22px':'80px'},
-   {transform:'translate('+(-x*.035)+'px,4px) scale(1.015,1.027)',opacity:1,offset:.69,borderRadius:'21px'},
-   {transform:'none',opacity:1,borderRadius:'22px'}]
-  q.animate(keys,{duration:jump?360:430,easing:ease})
-  Array.from(q.children).forEach((item,i)=>item.animate([
-   {opacity:0,transform:'translateY(-8px) scale(1.035)',filter:'blur(3px)'},
-   {opacity:1,transform:'none',filter:'blur(0px)'}],
-   {duration:255,delay:(jump?32:83)+17*i,fill:'backwards',easing:ease}))
+  const transfer=origin&&desktop.matches&&old.closest('nav')&&next.closest('nav')
+  const box=panel.getBoundingClientRect()
+  const dx=transfer?origin.left-box.left:0
+  const start=transfer
+   ? {translate:dx+'px 0',opacity:.93}
+   : {translate:'0 -8px',opacity:.14,scale:'.98 .94'}
+  const end={translate:'0 0',opacity:1,scale:'1'}
+  // The menu is absolutely positioned. Its edge can follow the old panel's
+  // height without scaling the text or shifting the header.
+  if(transfer){
+   Object.assign(start,{height:origin.height+'px',overflow:'clip'})
+   Object.assign(end,{height:box.height+'px',overflow:'clip'})
+  }
+  panel.animate([start,end],{duration:290,easing:ease})
+  Array.from(panel.children).forEach((item,i)=>item.animate([
+   {opacity:0,translate:'0 5px'},
+   {opacity:1,translate:'0 0'}],
+   {duration:215,delay:(transfer?15:35)+18*i,fill:'backwards',easing:ease}))
  }
  const menus=new MutationObserver(menuMotion)
  all('header .down').forEach(b=>menus.observe(b,{attributes:true,attributeFilter:['aria-expanded']}))

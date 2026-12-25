@@ -157,7 +157,7 @@ function generate(handoff) {
   write(files)
   if (handoff) {
     const archive = zipSync(files, { level: 6, mtime: new Date(2026, 0, 1) })
-    const name = 'KYRONIQ-V16.zip'
+    const name = 'KYRONIQ-V17.zip'
     write({ [name]: archive })
     console.log('Created out/' + name)
   }

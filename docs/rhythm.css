@@ -26,15 +26,13 @@ footer div+div{border:0}
  :root{--sectionSpace:48px;scroll-padding-top:64px}
  .end{padding-block:64px}
 }
-@media(prefers-reduced-motion:no-preference){
- @supports (animation-timeline:view()){
-  /* Very short edge fades. The readable part of a section stays at 100%. */
-  main>section:is(#workflow,#solutions,#platform,#trust,#technical,#company,.end):not(:focus-within){
-   animation:pageFade linear both;animation-timeline:view(block);
-   animation-range:entry 0% exit 100%
-  }
-  @keyframes pageFade{0%,100%{opacity:.52}8%,92%{opacity:1}}
- }
+/* Reveals finish once. The controls and body copy stay fully legible. */
+@media (prefers-reduced-motion:no-preference) {
+ .arrived { animation: arriveOnce .56s cubic-bezier(.16,.76,.22,1) backwards }
+ h2.arrived { animation-delay: 45ms }
+ .label.arrived i { transform-origin:left; animation: extendLine .62s var(--settle) backwards }
+ @keyframes extendLine { from { transform:scaleX(.22) } }
+ @keyframes arriveOnce { from { opacity:.62; translate:0 10px } }
 }
 /* An ordinary button opens the corresponding tool, even while the strip is paused. */
 #m365{display:inline-flex;align-items:center;gap:inherit;font:inherit;color:inherit;line-height:inherit;text-align:inherit;transition:color .25s}

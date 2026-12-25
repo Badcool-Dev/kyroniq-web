@@ -29,7 +29,7 @@ function reflect(el,e,key){
   for(const args of updates)light(...args)
  })
 }
-// Header and workflow controls have independent lenses. Width follows actual translated labels.
+// Workflow selections and tour thumbnails share the same spring.
 function glide(lens,x,width,animate=true,stretch=.08){
  const can=canMove()&&animate&&lens.offsetWidth>0
  if(!window.gsap){
@@ -61,20 +61,28 @@ function pickMenu(button,via){
  }
  closeMenus(false)
  followed=via==='hover'?button:null
+ // ArrowDown can focus the first link before mutation observers run.
+ button.nextElementSibling.inert=false
  button.setAttribute('aria-expanded','true')
 }
 nav.addEventListener('pointerover',e=>{
  if(!desktop.matches||e.pointerType!=='mouse')return
  clearTimeout(navTimeout)
- const opened=activeToggle(),b=e.target.closest('.down')
- if(!opened)return
- if(b&&b!==opened)pickMenu(b,'hover')
- else if(e.target.closest('#navigation > a'))navTimeout=setTimeout(()=>closeMenus(false),125)
+ const item=e.target.closest('.drop,a')
+ if(!item||!nav.contains(item))return
+ const button=item.closest('.drop')?.querySelector('.down')
+ hot=button||item
+ const opened=activeToggle()
+ if(opened&&button&&button!==opened)pickMenu(button,'hover')
+ else if(opened&&!button)navTimeout=setTimeout(()=>closeMenus(false),125)
+ showNav()
 })
 nav.addEventListener('pointerleave',e=>{
- if(e.pointerType!=='mouse'||!desktop.matches||!activeToggle())return
+ if(!desktop.matches||e.pointerType!=='mouse')return
+ hot=null
+ showNav()
  clearTimeout(navTimeout)
- navTimeout=setTimeout(()=>{if(!nav.matches(':hover'))closeMenus(false)},260)
+ if(activeToggle())navTimeout=setTimeout(()=>{if(!nav.matches(':hover'))closeMenus(false)},230)
 })
 nav.addEventListener('keydown',e=>{
  if(!desktop.matches||e.altKey||e.ctrlKey||e.metaKey)return
@@ -96,29 +104,27 @@ nav.addEventListener('keydown',e=>{
  }
 })
 function showNav(animate=true){
- if(!desktop.matches)return
- const active=hot||nav.querySelector('.down[aria-expanded=true]')||nav.querySelector(':scope > a:focus-visible, .down:focus-visible')
+ const focused=nav.querySelector(':scope > a:focus-visible, .down:focus-visible')
+ const active=desktop.matches?(hot||activeToggle()||focused):null
  if(active===currentNav&&animate)return
+ const target=active?.closest('.drop')||active
+ // Measure the stable layout box, independent of any pressed-button transform.
+ const x=target?.offsetLeft,width=target?.offsetWidth
+ lens.toggleAttribute('data-moving',!!(animate&&currentNav&&target))
+ lens.toggleAttribute('data-lit',!!target)
  currentNav=active
- if(!active){
-  if(canMove())gsap.to(lens,{opacity:0,duration:.22,overwrite:true})
-  else lens.style.opacity=0
-  return
- }
- const box=active.getBoundingClientRect()
- glide(lens,box.left-nav.getBoundingClientRect().left-nav.clientLeft,box.width,animate&&Number(lens.style.opacity)>0,.055)
+ if(!target)return
+ lens.style.translate=x+'px 0'
+ lens.style.width=width+'px'
 }
-function navTrack(e){
- if(!desktop.matches||e.pointerType==='touch')return
- const item=e.target.closest('.drop,a')
- if(!item||!nav.contains(item))return
- hot=item.closest('.drop')?.querySelector('.down')||item
- if(canMove())lens.style.setProperty('--px',Math.round(100*point(hot,e)[0])+'%')
+nav.addEventListener('focusin',e=>{
+ if(!e.target.matches(':focus-visible'))return
+ hot=null
+ const opened=activeToggle()
+ if(opened&&e.target.matches('#navigation > a'))closeMenus(false)
+ else if(opened&&e.target.matches('.down')&&e.target!==opened)pickMenu(e.target,'keyboard')
  showNav()
-}
-nav.addEventListener('pointermove',navTrack,{passive:true})
-nav.addEventListener('pointerleave',()=>{hot=null;showNav()})
-nav.addEventListener('focusin',()=>{hot=null;showNav()})
+})
 nav.addEventListener('focusout',()=>requestAnimationFrame(()=>showNav()))
 new MutationObserver(()=>showNav()).observe(nav,{attributes:true,attributeFilter:['aria-expanded'],subtree:true})
 desktop.addEventListener('change',()=>{closeMenus();hot=null;showNav(false)})
@@ -197,61 +203,32 @@ new ResizeObserver(()=>showNav(false)).observe(nav)
 document.fonts.ready.then(layout)
 layout()
 
-// Small magnetic displacement, light under the pointer, and a single expanding wave per press.
+// Keep hit areas stationary. Light follows the pointer once per frame,
+// and a bounded wave marks a press without chasing the pointer.
 const buttons='.btn,.circle,#openHero'
-const control=e=>e.target.closest?.(buttons)
-let pressed=null
-function rest(el){
- if(!el||!window.gsap)return
- if(!canMove()){gsap.killTweensOf(el);gsap.set(el,{clearProps:'transform,--spill,--lx,--ly'});return}
- gsap.to(el,{x:0,y:0,scaleX:1,scaleY:1,'--spill':0,duration:.37,overwrite:true,ease:'back.out(1.42)',clearProps:'transform,--spill,--lx,--ly'})
-}
-function hover(el,e){
- const [x,y]=point(el,e)
- light(el,x,y)
- if(pressed===el)return
- const strength=el.matches('.blue,.ink,.end .btn')?8:3
- gsap.to(el,{x:(x-.5)*strength,y:(y-.5)*4-1.6,scaleX:1.023,scaleY:1.026,'--spill':.71,duration:.24,overwrite:true,ease:'power3.out'})
-}
-document.addEventListener('pointerover',e=>{
- const el=control(e)
- if(!el||el.contains(e.relatedTarget)||e.pointerType==='touch'||!canMove())return
- hover(el,e)
-})
 document.addEventListener('pointermove',e=>{
- if(e.pointerType==='touch'||!canMove())return
- const el=control(e)
- if(el)hover(el,e)
+ if(e.pointerType!=='mouse'||!canMove())return
+ const button=e.target.closest(buttons)
+ if(button)reflect(button,e)
  const card=e.target.closest('.deploy>div,#modules button,#dashboard,#preview .viewerHead')
  if(card)reflect(card,e,'c')
 },{passive:true})
-document.addEventListener('pointerout',e=>{const el=control(e);if(el&&!el.contains(e.relatedTarget)&&pressed!==el)rest(el)})
-function press(el,e){
- if(!el||!canMove())return
- if(pressed&&pressed!==el)rest(pressed)
- pressed=el
- const [x,y]=e?point(el,e):[.5,.5]
- light(el,x,y)
+function pressFeedback(e){
+ const button=e.target.closest?.(buttons)
+ if(!button||!canMove()||button.matches(':disabled'))return
+ const [x,y]=e.type==='pointerdown'?point(button,e):[.5,.5]
+ const previous=button.querySelector('.splash')
+ if(previous){gsap.killTweensOf(previous);previous.remove()}
  const wave=document.createElement('span')
  wave.className='splash';wave.setAttribute('aria-hidden','true')
- const diameter=Math.hypot(el.offsetWidth,el.offsetHeight)*2
+ const diameter=Math.hypot(button.offsetWidth,button.offsetHeight)*2
  Object.assign(wave.style,{width:diameter+'px',left:x*100+'%',top:y*100+'%'})
- el.append(wave)
- gsap.fromTo(wave,{xPercent:-50,yPercent:-50,opacity:.9,scale:.025},{scale:1,opacity:0,duration:.65,ease:'power2.out',onComplete:()=>wave.remove()})
- gsap.to(el,{x:0,y:1,scaleX:.966,scaleY:.91,'--spill':.93,duration:.105,overwrite:true,ease:'power2.out'})
+ button.append(wave)
+ gsap.fromTo(wave,{xPercent:-50,yPercent:-50,opacity:.6,scale:.025},{scale:1,opacity:0,duration:.56,ease:'power2.out',onComplete:()=>wave.remove()})
 }
-function release(e){
- const el=pressed;pressed=null
- if(!el||!canMove())return
- if(!el.isConnected||e.type==='pointercancel'||!el.matches(':hover')||!fine.matches){rest(el);return}
- gsap.to(el,{x:0,y:-1.5,scaleX:1.02,scaleY:1.02,'--spill':.58,duration:.4,ease:'back.out(2)',overwrite:true})
-}
-document.addEventListener('pointerdown',e=>{if(e.button===0)press(control(e),e)})
-document.addEventListener('pointerup',release)
-document.addEventListener('pointercancel',release)
-document.addEventListener('keydown',e=>{if(!e.repeat&&['Enter',' '].includes(e.key))press(control(e))})
-document.addEventListener('keyup',release)
-window.addEventListener('blur',()=>{pressed=null;hot=null;showNav();all(buttons).forEach(rest)})
+document.addEventListener('pointerdown',e=>{if(e.button===0)pressFeedback(e)})
+document.addEventListener('keydown',e=>{if(!e.repeat&&['Enter',' '].includes(e.key))pressFeedback(e)})
+window.addEventListener('blur',()=>{clearTimeout(navTimeout);hot=null;closeMenus();showNav()})
 
 // Animate complete, unedited screens. Wait for decode before moving the old frame.
 const shotTransitions=new Map()
@@ -280,10 +257,12 @@ function transitionShot(img,src,dir){
   if(shotTransitions.get(img)!==item)return
   if(!canMove()||!img.naturalWidth){finishShot(img);return}
   img.style.removeProperty('opacity')
+  // Keep directional depth in the full tour. The smaller module view
+  // only needs a short cross-slide to keep dashboard text legible.
   const shape=(d,enter)=>inTour?
-   'perspective(1550px) translate3d('+d*(enter?20:14)+'%,0,-54px) rotateY('+(-d*10)+'deg)':
-   'perspective(1200px) translate3d('+d*(enter?5:3)+'%,'+d*1.4+'%,-18px) rotateY('+(-d*4.5)+'deg)'
-  const opts={duration:inTour?540:490,easing:'cubic-bezier(.21,.76,.21,1)',fill:'both'}
+   'perspective(1550px) translate3d('+d*(enter?14:10)+'%,0,-36px) rotateY('+(-d*7)+'deg)':
+   'translateX('+d*(enter?3:1.5)+'%)'
+  const opts={duration:inTour?510:400,easing:'cubic-bezier(.21,.76,.21,1)',fill:'both'}
   const leave=old.animate([{opacity:1,transform:'none'},{opacity:0,transform:shape(-dir,false)}],opts)
   const arrive=img.animate([{opacity:0,transform:shape(dir,true)},{opacity:1,offset:.71},{opacity:1,transform:'none'}],opts)
   item.animations=[leave,arrive]
@@ -333,7 +312,7 @@ document.addEventListener('slidechange',()=>{
  reveal($('#slideText'),{y:6},.38)
  reveal($('#imageName'),{y:3},.3)
 })
-// The frame catches light at the rim only. Its resting angle levels out for inspection.
+// The frame catches light at the rim only.
 const stage=$('.moduleStage')
 stage.addEventListener('pointermove',e=>{
  if(e.pointerType==='mouse'&&fine.matches&&canMove())reflect(stage,e,'rim')
@@ -357,27 +336,24 @@ function horizontalSwipe(surface,step){
 }
 horizontalSwipe(scroller,dir=>{playback(false);stepSlide(dir)})
 horizontalSwipe($('#enlarge'),dir=>stepModule(dir))
-const pageMotion=window.gsap?.matchMedia()
-pageMotion?.add('(prefers-reduced-motion: no-preference)',()=>{
- gsap.from('.intro h1,.intro p,.intro .buttons',{y:13,opacity:.08,duration:.64,stagger:.07,ease:'power3.out',clearProps:'opacity,transform'})
- gsap.from('#dashboard',{y:32,rotationX:4,scale:.98,opacity:0,duration:1.04,delay:.1,ease:'power3.out',clearProps:'opacity,transform'})
- gsap.from('.orbit img',{scale:1.055,opacity:.25,duration:1.32,ease:'power2.out',clearProps:'opacity,transform'})
- const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   observer.unobserve(entry.target)
-   if(entry.target===stage){
-    if(!stage.matches(':hover,:focus-within'))gsap.from(stage,{rotationY:-8,rotationX:3,transformPerspective:1250,y:14,scale:.97,duration:1.04,ease:'power3.out',clearProps:'transform'})
-   }else reveal(entry.target,{opacity:.3,y:15},.58)
+// One entrance per visual unit. No parent/child double reveals, no fades
+// while scrolling away, and no replay after a locale or preference change.
+const entrances = new IntersectionObserver(entries=>{
+ for(const {isIntersecting,target,boundingClientRect} of entries){
+  if(!isIntersecting)continue
+  entrances.unobserve(target)
+  if(!reduced.matches&&boundingClientRect.top>0&&!target.matches(':focus-within')){
+   target.classList.add('arrived')
   }
- }),{threshold:.04})
- all('.demo .desc,.example,.tour,.moduleStage,.deploy>div,#control>div,.end .wrap').forEach(el=>observer.observe(el))
- return ()=>observer.disconnect()
-})
+ }
+},{rootMargin:'0px 0px -24px 0px'})
+all('main section .label, main section:not(.integrations) h2, .example, .landscape, .moduleStage, #company>div+div')
+ .forEach(el=>entrances.observe(el))
 reduced.addEventListener('change',()=>{
  if(reduced.matches){
   playback(false)
   for(const img of shotTransitions.keys())finishShot(img)
   all('.splash').forEach(el=>{window.gsap?.killTweensOf(el);el.remove()})
  }
- all(buttons).forEach(rest);layout()
+ layout()
 })
